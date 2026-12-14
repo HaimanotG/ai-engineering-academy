@@ -1,0 +1,238 @@
+{
+  "code": "Module 02",
+  "number": 2,
+  "stageSlug": "foundations",
+  "slug": "composer-ecosystem",
+  "title": "Composer and the PHP Ecosystem",
+  "summary": "Autoloading, dependency management and the tooling that keeps a Laravel codebase honest as it grows.",
+  "description": "Composer is the substrate under every Laravel project. This module covers PSR-4 autoloading, version constraints, lockfiles, transitive dependency risk, internal packages, static analysis and the testing toolchain.",
+  "level": "intermediate",
+  "estimatedHours": 6,
+  "status": "available",
+  "prerequisites": [
+    "Module 01 — Modern PHP for Laravel Engineers"
+  ],
+  "objectives": [
+    "Explain PSR-4 autoloading and diagnose class-not-found failures.",
+    "Choose dependency constraints that are reproducible without freezing security updates.",
+    "Configure PHPStan and Laravel Pint as part of a repeatable quality gate.",
+    "Publish an internal package with its own tests and versioning strategy."
+  ],
+  "topics": [
+    "Composer architecture",
+    "PSR-4 autoloading",
+    "Semantic versioning and constraints",
+    "Lockfiles and reproducible installs",
+    "Dependency audits",
+    "Monorepo and path repositories",
+    "PHPStan and Pint",
+    "PHPUnit and Pest tooling"
+  ],
+  "lessons": [
+    {
+      "id": "m02-l01",
+      "slug": "autoloading-and-psr",
+      "title": "Autoloading, Namespaces and PSR-4",
+      "summary": "How Composer turns namespace paths into loaded classes, and how to debug it when it does not.",
+      "durationMinutes": 40,
+      "status": "available",
+      "type": "lesson",
+      "objectives": [
+        "Trace an autoload call through Composer's generated maps.",
+        "Apply PSR-4 rules to application and package namespaces.",
+        "Diagnose duplicate, stale and case-sensitive autoload failures."
+      ],
+      "file": "lesson-01.mdx",
+      "relatedConcepts": [
+        "PSR-4",
+        "ClassLoader",
+        "classmap authority",
+        "autoload-dev",
+        "OPcache"
+      ],
+      "references": [
+        {
+          "label": "Composer — Autoloading",
+          "url": "https://getcomposer.org/doc/04-schema.md#autoload"
+        },
+        {
+          "label": "PSR-4 autoloader specification",
+          "url": "https://www.php-fig.org/psr/psr-4/"
+        },
+        {
+          "label": "Composer — Autoloader optimization",
+          "url": "https://getcomposer.org/doc/articles/autoloader-optimization.md"
+        },
+        {
+          "label": "PHP Manual — Autoloading classes",
+          "url": "https://www.php.net/manual/en/language.oop5.autoload.php"
+        }
+      ]
+    },
+    {
+      "id": "m02-l02",
+      "slug": "dependency-management",
+      "title": "Dependency Management and Semantic Versioning",
+      "summary": "Make installs reproducible while keeping a credible upgrade and security path.",
+      "durationMinutes": 40,
+      "status": "available",
+      "type": "lesson",
+      "objectives": [
+        "Interpret caret, tilde and exact constraints in real upgrade scenarios.",
+        "Decide when to commit a lockfile and how to audit transitive risk.",
+        "Plan framework upgrades with a staging branch and automated tests."
+      ],
+      "file": "lesson-02.mdx",
+      "relatedConcepts": [
+        "semantic versioning",
+        "composer.lock",
+        "dependency resolution",
+        "composer audit",
+        "supply chain"
+      ],
+      "references": [
+        {
+          "label": "Composer — Versions and constraints",
+          "url": "https://getcomposer.org/doc/articles/versions.md"
+        },
+        {
+          "label": "Composer — Command-line interface",
+          "url": "https://getcomposer.org/doc/03-cli.md"
+        },
+        {
+          "label": "Composer — The lock file",
+          "url": "https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control"
+        },
+        {
+          "label": "Semantic Versioning 2.0.0",
+          "url": "https://semver.org/"
+        }
+      ]
+    },
+    {
+      "id": "m02-l03",
+      "slug": "static-analysis",
+      "title": "Static Analysis with PHPStan",
+      "summary": "Turn implicit assumptions into machine-checked contracts without drowning in noise.",
+      "durationMinutes": 35,
+      "status": "available",
+      "type": "lesson",
+      "objectives": [
+        "Configure a PHPStan baseline and ratchet levels safely.",
+        "Use generic annotations, array shapes and custom rules.",
+        "Integrate analysis into editor feedback and CI."
+      ],
+      "file": "lesson-03.mdx",
+      "relatedConcepts": [
+        "PHPStan levels",
+        "generics",
+        "array shapes",
+        "error identifiers",
+        "Larastan"
+      ],
+      "references": [
+        {
+          "label": "PHPStan — Getting started",
+          "url": "https://phpstan.org/user-guide/getting-started"
+        },
+        {
+          "label": "PHPStan — Rule levels",
+          "url": "https://phpstan.org/user-guide/rule-levels"
+        },
+        {
+          "label": "PHPStan — Custom rules",
+          "url": "https://phpstan.org/developing-extensions/rules"
+        },
+        {
+          "label": "Larastan",
+          "url": "https://github.com/larastan/larastan"
+        }
+      ]
+    },
+    {
+      "id": "m02-l04",
+      "slug": "testing-toolchain",
+      "title": "The PHP Testing Toolchain",
+      "summary": "Understand PHPUnit, Pest and Laravel's testing helpers as one coherent toolchain.",
+      "durationMinutes": 35,
+      "status": "available",
+      "type": "lesson",
+      "objectives": [
+        "Compare PHPUnit and Pest execution models and output.",
+        "Organise tests by risk rather than by file type.",
+        "Run focused, parallel and coverage-aware test commands."
+      ],
+      "file": "lesson-04.mdx",
+      "relatedConcepts": [
+        "PHPUnit lifecycle",
+        "Pest",
+        "RefreshDatabase",
+        "test doubles",
+        "mutation testing"
+      ],
+      "references": [
+        {
+          "label": "Laravel — Testing",
+          "url": "https://laravel.com/docs/testing"
+        },
+        {
+          "label": "PHPUnit documentation",
+          "url": "https://docs.phpunit.de/en/11.5/"
+        },
+        {
+          "label": "Pest documentation",
+          "url": "https://pestphp.com/docs"
+        },
+        {
+          "label": "Infection — Mutation testing",
+          "url": "https://infection.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "m02-l05",
+      "slug": "package-architecture",
+      "title": "Packaging and Internal Libraries",
+      "summary": "Extract shared code without creating a distributed monolith.",
+      "durationMinutes": 40,
+      "status": "available",
+      "type": "lesson",
+      "objectives": [
+        "Decide when an internal package is justified.",
+        "Set up a path repository with local development and CI installs.",
+        "Version and deprecate internal packages responsibly."
+      ],
+      "file": "lesson-05.mdx",
+      "relatedConcepts": [
+        "path repositories",
+        "Laravel package discovery",
+        "semantic versioning",
+        "backwards compatibility",
+        "distributed monolith"
+      ],
+      "references": [
+        {
+          "label": "Laravel — Package development",
+          "url": "https://laravel.com/docs/packages"
+        },
+        {
+          "label": "Composer — The composer.json schema",
+          "url": "https://getcomposer.org/doc/04-schema.md"
+        },
+        {
+          "label": "Composer — Repositories",
+          "url": "https://getcomposer.org/doc/05-repositories.md"
+        },
+        {
+          "label": "Orchestra Testbench",
+          "url": "https://packages.tools/testbench"
+        }
+      ]
+    }
+  ],
+  "labIds": [],
+  "assessmentId": "stage-1-assessment",
+  "milestoneIds": [
+    "project-bootstrap"
+  ]
+}
