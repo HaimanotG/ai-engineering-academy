@@ -1,21 +1,20 @@
 {
   "number": 4,
-  "slug": "testing-production",
-  "title": "Testing and Production Engineering",
-  "shortTitle": "Production",
-  "tagline": "Prove behavior, secure the surface and ship changes without holding your breath.",
-  "description": "Production engineering is a set of habits, not a deployment day. This stage builds a real test strategy, audits the security surface, profiles performance with evidence, and deploys a tuned Docker, Nginx and PHP-FPM stack through CI/CD.",
+  "slug": "retrieval",
+  "title": "Retrieval",
+  "shortTitle": "Retrieval",
+  "tagline": "Embeddings, pgvector, ingestion — and retrieval you can measure instead of hope about.",
+  "description": "Retrieval is where AI features quietly succeed or rot. This stage covers embeddings and similarity search in pgvector with tenant scoping as a first-class filter, ingestion pipelines that survive real-world PDFs and scans, and hybrid search with reranking. Every claim gets a number: recall@k and MRR before and after, cited answers, and an explicit decision on when RAG is the wrong tool.",
   "outcomes": [
-    "Design a test portfolio that catches regressions without becoming slow or brittle.",
-    "Audit and harden authentication, input handling, sessions and secrets.",
-    "Investigate performance with query plans, profiling and load tests.",
-    "Deploy with automated pipelines, safe migrations and recoverable backups."
+    "Store and query embeddings in pgvector with indexes and metadata filters that respect tenancy.",
+    "Ingest PDFs, images and OCR text incrementally, with chunking chosen for the questions asked.",
+    "Improve retrieval quality with hybrid search, reranking and query rewriting — measured, not vibes.",
+    "Return cited, grounded answers and decide when not to use RAG at all."
   ],
-  "estimatedWeeks": 4,
+  "estimatedWeeks": 2,
   "moduleSlugs": [
-    "testing",
-    "security",
-    "performance",
-    "deployment"
+    "embeddings-and-pgvector",
+    "ingestion",
+    "retrieval-quality"
   ]
 }

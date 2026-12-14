@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Backend Engineering Academy — master Laravel, PHP and production backend engineering by building RetailOS, a multi-tenant inventory and procurement platform."
+      content="AI Engineering Academy — master Python, FastAPI and production LLM systems by building RetailOS Copilot, the AI service for a multi-tenant inventory and procurement platform."
     />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)" />
-    <title>Backend Engineering Academy</title>
+    <title>AI Engineering Academy</title>
     <script>
       (function () {
         try {
-          var raw = localStorage.getItem("bea:state:v1");
+          var raw = localStorage.getItem("aiea:state:v1");
           var theme = raw ? JSON.parse(raw).theme : "system";
           if (!theme || theme === "system") {
             theme = window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -33,9 +33,9 @@
       // Restore the deep link recorded by 404.html on static hosts.
       (function () {
         try {
-          var target = sessionStorage.getItem("bea:redirect");
+          var target = sessionStorage.getItem("aiea:redirect");
           if (!target) return;
-          sessionStorage.removeItem("bea:redirect");
+          sessionStorage.removeItem("aiea:redirect");
           window.history.replaceState(null, "", "%BASE_URL%" + target.replace(/^\//, ""));
         } catch (error) {}
       })();

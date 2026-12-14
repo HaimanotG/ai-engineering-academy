@@ -7,9 +7,8 @@ import {
   KeyTakeaways,
   KnowledgeCheck,
   LayerDiagram,
-  LaravelPanel,
-  NestComparison,
-  NestPanel,
+  Comparison,
+  ComparisonPanel,
   SequenceDiagram,
   Step,
   Steps,
@@ -245,8 +244,8 @@ Node.js runs a single event loop per process and keeps the process alive. Module
 
 NestJS adds structure on top: a long-lived application context, dependency injection with singleton providers by default, request-scoped providers when needed, and lifecycle hooks such as `onModuleInit`. A NestJS service is normally a singleton; a Laravel singleton is normally per request. That difference explains a lot of cross-framework confusion.
 
-<NestComparison title="The same request, two state models">
-  <NestPanel>
+<Comparison title="The same request, two state models" leftLabel="NestJS" rightLabel="Laravel">
+  <ComparisonPanel label="NestJS" tone="bg-[#e0234e]">
     ```ts title="NestJS request flow"
     // app.module.ts is evaluated once per process.
     @Injectable()
@@ -266,8 +265,8 @@ NestJS adds structure on top: a long-lived application context, dependency injec
     }
     ```
     The process stays alive. Module-level state persists. Async concurrency shares one event loop.
-  </NestPanel>
-  <LaravelPanel>
+  </ComparisonPanel>
+  <ComparisonPanel label="Laravel" tone="bg-[#ff2d20]">
     ```php title="Laravel request flow"
     // public/index.php runs for every request.
     Route::post('/stock/reserve', ReserveStockController::class);
@@ -279,8 +278,8 @@ NestJS adds structure on top: a long-lived application context, dependency injec
     }
     ```
     The process is reused, but request memory is destroyed. Concurrency is separate processes.
-  </LaravelPanel>
-</NestComparison>
+  </ComparisonPanel>
+</Comparison>
 
 | Concern | PHP-FPM / Laravel | Node.js / NestJS |
 | --- | --- | --- |

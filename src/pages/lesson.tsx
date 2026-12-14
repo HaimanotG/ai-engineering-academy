@@ -77,8 +77,8 @@ export function LessonPage() {
               </h2>
               <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">
                 The curriculum specification for this lesson is complete — objectives, topics and
-                outcomes are fixed. The full body, code walkthroughs and exercises will be published
-                in a later release. Modules 01–10 are fully authored today.
+                outcomes are fixed. The full body, tested Python examples and exercises are authored
+                module by module and published as each module is finished.
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-md border border-border bg-surface-2/50 p-3">
@@ -116,8 +116,8 @@ export function LessonPage() {
                   </Link>
                 </Button>
                 <Button size="sm" variant="outline" asChild>
-                  <Link to="/learn/advanced-architecture/domain-architecture/solid">
-                    Study Module 10 instead
+                  <Link to="/learn/python-foundations/execution-model-and-tooling">
+                    Start at Module 01
                   </Link>
                 </Button>
               </div>

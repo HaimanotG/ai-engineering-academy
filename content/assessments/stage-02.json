@@ -1,24 +1,19 @@
 {
   "id": "stage-2-assessment",
-  "slug": "stage-2-database-api",
-  "title": "Stage 2 — Relational Databases and APIs",
-  "stageSlug": "database-api",
-  "summary": "Prove that you can model relational data, query it efficiently and expose a stable API.",
-  "description": "The Stage 2 assessment will combine schema-reading questions, SQL and Eloquent analysis, query-plan diagnosis, API contract decisions and a practical challenge to design and implement a procurement endpoint. It is being authored after the Stage 2 lesson bodies. The blueprint below defines its scope.",
+  "slug": "stage-2-production-fastapi",
+  "title": "Stage 2 — Production FastAPI Assessment",
+  "stageSlug": "fastapi",
+  "summary": "Defend the service shape: ASGI, dependencies, transactions, tenancy and idempotent writes.",
+  "description": "Code-reading and debugging across a FastAPI codebase: dependency lifetimes, session boundaries, a leaking tenant filter, and an idempotency flaw — plus short answers on error contracts and migration safety.",
   "status": "planned",
-  "durationMinutes": 90,
+  "durationMinutes": 60,
   "passScore": 70,
   "questions": [],
   "blueprint": [
-    "Relational modelling and constraint design",
-    "Normalisation versus deliberate denormalisation",
-    "Index selection and composite column order",
-    "Reading EXPLAIN ANALYZE output",
-    "Detecting and fixing N+1 queries",
-    "Eloquent relationship loading and serialization",
-    "Transaction boundaries in multi-step writes",
-    "REST resource design and status codes",
-    "Validation, error envelopes and pagination",
-    "Writing feature tests for contracts and query budgets"
+    "ASGI, routing and lifespan",
+    "Dependency injection and test overrides",
+    "SQLAlchemy 2 async sessions and transactions",
+    "Alembic expand-and-contract migrations",
+    "Auth, tenant scoping, idempotency and queues"
   ]
 }

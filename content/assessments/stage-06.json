@@ -1,24 +1,19 @@
 {
   "id": "stage-6-assessment",
-  "slug": "stage-6-capstone-review",
-  "title": "Stage 6 — Capstone Engineering Review",
-  "stageSlug": "final-project",
-  "summary": "Defend the RetailOS system as a production engineer, end to end.",
-  "description": "The final assessment is a structured review rather than a quiz: architecture defence, a production-readiness audit, an incident walkthrough and a live design exercise. It will be published with the capstone rubric so you can prepare against the same criteria used to evaluate the work.",
+  "slug": "stage-6-production-and-hiring",
+  "title": "Stage 6 — Production and Hiring Assessment",
+  "stageSlug": "production",
+  "summary": "Ship and defend it: eval gates, observability, deployment choices and the capstone review.",
+  "description": "A structured review rather than a quiz: an eval-gate design, an observability debugging scenario, deployment trade-offs (Dokploy vs AWS), and the capstone defence rubric.",
   "status": "planned",
-  "durationMinutes": 120,
-  "passScore": 75,
+  "durationMinutes": 90,
+  "passScore": 70,
   "questions": [],
   "blueprint": [
-    "Architecture defence: boundaries, transactions and failure domains",
-    "Data model review and invariant enforcement",
-    "Security and tenancy audit",
-    "Performance evidence and capacity assumptions",
-    "Deployment, migration and rollback plan",
-    "Observability and on-call readiness",
-    "Incident walkthrough with a real failure scenario",
-    "Live design exercise under new constraints",
-    "ADR quality and decision traceability",
-    "Written and verbal communication of trade-offs"
+    "Error analysis, datasets and judge calibration",
+    "Trajectory and online evals",
+    "Logs, traces and token/cost accounting",
+    "Docker, GitHub Actions, Dokploy/Hetzner and AWS placement",
+    "Capstone defence: ADRs, eval report and trade-offs"
   ]
 }

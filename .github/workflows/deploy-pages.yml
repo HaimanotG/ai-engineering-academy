@@ -32,6 +32,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Python example checks
+        working-directory: examples
+        run: |
+          uv run pytest
+          uv run ruff check .
+          uv run pyright
+
       - name: Validate content and run tests
         run: pnpm validate && pnpm test
 

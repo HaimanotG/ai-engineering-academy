@@ -1,848 +1,419 @@
 [
   {
     "id": "term-001",
-    "term": "zval",
-    "definition": "The C structure that stores a PHP value: type tag, value union and reference-counting metadata.",
-    "category": "PHP"
+    "term": "bytecode",
+    "definition": "The compiled instruction format CPython executes instead of source text. The interpreter caches it in .pyc files, which is why imports get faster after the first run.",
+    "category": "Python",
+    "related": [
+      "term-002"
+    ]
   },
   {
     "id": "term-002",
-    "term": "opcode",
-    "definition": "The compiled instruction the Zend Engine executes. OPcache stores these between requests.",
-    "category": "PHP"
+    "term": "GIL",
+    "definition": "The global interpreter lock: a mutex ensuring only one thread executes Python bytecode at a time. It serializes CPU-bound threads; IO-bound threads release it while waiting.",
+    "category": "Python",
+    "related": [
+      "term-001",
+      "term-006"
+    ]
   },
   {
     "id": "term-003",
-    "term": "OPcache",
-    "definition": "Shared-memory cache of compiled opcodes. Eliminates parsing and compilation on every request.",
-    "category": "PHP"
+    "term": "Protocol",
+    "definition": "A structural type describing an interface by its members. Any class with the right shape satisfies it without inheriting — Python's explicit duck typing.",
+    "category": "Python",
+    "related": [
+      "term-004"
+    ]
   },
   {
     "id": "term-004",
-    "term": "PHP-FPM",
-    "definition": "FastCGI process manager that maintains a pool of PHP workers and hands each one a request.",
-    "category": "PHP"
+    "term": "dataclass",
+    "definition": "A class whose boilerplate (__init__, __repr__, __eq__) is generated from field declarations. Frozen dataclasses give you immutable domain values cheaply.",
+    "category": "Python",
+    "related": [
+      "term-003",
+      "term-005"
+    ]
   },
   {
     "id": "term-005",
-    "term": "shared-nothing",
-    "definition": "The default PHP request model: no memory is shared between requests unless an external service stores it.",
-    "category": "PHP"
+    "term": "Pydantic model",
+    "definition": "A class that validates and coerces data at runtime against declared fields. The right tool at trust boundaries — API payloads, provider responses, tool arguments — not for internal domain objects.",
+    "category": "Python",
+    "related": [
+      "term-004"
+    ]
   },
   {
     "id": "term-006",
-    "term": "copy-on-write",
-    "definition": "Optimisation where arrays are shared until one copy is mutated, then duplicated.",
-    "category": "PHP"
+    "term": "TaskGroup",
+    "definition": "asyncio's structured-concurrency primitive: child tasks spawned in a group all finish or all cancel together. No fire-and-forget tasks leaking past the block that created them.",
+    "category": "Python",
+    "related": [
+      "term-002"
+    ]
   },
   {
     "id": "term-007",
-    "term": "reference",
-    "definition": "An alias to the same zval. Rarely needed; objects are already handles.",
-    "category": "PHP"
+    "term": "coroutine",
+    "definition": "A function that can suspend at await points and resume later — the unit asyncio schedules. Calling an async function creates a coroutine; it runs only when awaited or scheduled as a task.",
+    "category": "Python",
+    "related": [
+      "term-006"
+    ]
   },
   {
     "id": "term-008",
-    "term": "object handle",
-    "definition": "Objects are passed by handle, so two variables can point at the same instance.",
-    "category": "PHP"
+    "term": "fixture (pytest)",
+    "definition": "A function that sets up state for tests and tears it down after, injected by name. Fixtures replace setUp boilerplate and compose: a test server fixture can depend on a database fixture.",
+    "category": "Python"
   },
   {
     "id": "term-009",
-    "term": "strict_types",
-    "definition": "Per-file declaration that disables scalar type coercion at call sites.",
-    "category": "PHP"
+    "term": "uv",
+    "definition": "The Python toolchain for environments, dependency resolution (with a lockfile), project scripts and tool execution. It replaces pip, venv, pyenv and friends in one binary.",
+    "category": "Python",
+    "related": [
+      "term-010"
+    ]
   },
   {
     "id": "term-010",
-    "term": "union type",
-    "definition": "A declaration allowing more than one type, for example int|string.",
-    "category": "PHP"
+    "term": "pyright",
+    "definition": "A static type checker for Python. It verifies annotations, generics and Protocol conformance the runtime never will — which is why the course runs it in CI.",
+    "category": "Python",
+    "related": [
+      "term-003",
+      "term-005"
+    ]
   },
   {
     "id": "term-011",
-    "term": "readonly property",
-    "definition": "A property that can be written once from the declaring scope and never again.",
-    "category": "PHP"
+    "term": "ASGI",
+    "definition": "The async interface between a web server and a Python application (scope/receive/send callables). FastAPI and Starlette are ASGI apps; your server speaks ASGI to them.",
+    "category": "FastAPI",
+    "related": [
+      "term-012",
+      "term-013"
+    ]
   },
   {
     "id": "term-012",
-    "term": "enum",
-    "definition": "A first-class type with a fixed set of cases, optionally backed by int or string.",
-    "category": "PHP"
+    "term": "lifespan",
+    "definition": "The startup/shutdown protocol of an ASGI app. Code in lifespan runs once — opening pools and clients — instead of per request, and must clean up on shutdown.",
+    "category": "FastAPI",
+    "related": [
+      "term-011"
+    ]
   },
   {
     "id": "term-013",
-    "term": "match expression",
-    "definition": "Strict comparison switch that returns a value and throws UnhandledMatchError by default.",
-    "category": "PHP"
+    "term": "dependency injection (FastAPI)",
+    "definition": "FastAPI's Depends mechanism: a handler declares what it needs and FastAPI builds it, including sub-dependencies and yield-based teardown. Overrides make handlers trivially testable.",
+    "category": "FastAPI",
+    "related": [
+      "term-011",
+      "term-014"
+    ]
   },
   {
     "id": "term-014",
-    "term": "nullsafe operator",
-    "definition": "?-> short-circuits the whole chain when the receiver is null.",
-    "category": "PHP"
+    "term": "tenant scoping",
+    "definition": "The discipline of restricting every query, cache key and job to one tenant. Done by construction (a tenant-aware repository) it holds; done by remembering a WHERE clause it eventually leaks.",
+    "category": "FastAPI",
+    "related": [
+      "term-015"
+    ]
   },
   {
     "id": "term-015",
-    "term": "first-class callable",
-    "definition": "Syntax that turns a function or method reference into a Closure without strings.",
-    "category": "PHP"
+    "term": "idempotency",
+    "definition": "A property of an operation whose repeated execution has the same effect as one execution. Idempotency keys on writes make client retries and duplicate deliveries safe.",
+    "category": "FastAPI",
+    "related": [
+      "term-014"
+    ]
   },
   {
     "id": "term-016",
-    "term": "attribute",
-    "definition": "Structured metadata attached to declarations and read via reflection.",
-    "category": "PHP"
+    "term": "Alembic",
+    "definition": "Python's schema-migration tool for SQLAlchemy. Migrations should expand and contract in separate deploys so old and new code can run against the same database.",
+    "category": "FastAPI"
   },
   {
     "id": "term-017",
-    "term": "fiber",
-    "definition": "A cooperative coroutine primitive. Suspends and resumes PHP code but does not make blocking I/O non-blocking.",
-    "category": "PHP"
+    "term": "embedding",
+    "definition": "A vector produced by a model from text (or an image), positioned so semantically similar content lands close together. Similarity search over embeddings is retrieval's engine — and its usual failure source.",
+    "category": "Data & Retrieval",
+    "related": [
+      "term-018",
+      "term-019"
+    ]
   },
   {
     "id": "term-018",
-    "term": "generator",
-    "definition": "A function that yields values lazily, keeping memory flat for large sequences.",
-    "category": "PHP"
+    "term": "pgvector",
+    "definition": "A Postgres extension storing vectors and answering similarity queries in SQL. It keeps vector search inside your transactional database, filters and tenant isolation included.",
+    "category": "Data & Retrieval",
+    "related": [
+      "term-017",
+      "term-020"
+    ]
   },
   {
     "id": "term-019",
-    "term": "Throwable",
-    "definition": "The root interface of Error and Exception.",
-    "category": "PHP"
+    "term": "chunk",
+    "definition": "A piece of a document stored and retrieved as one unit. Chunk boundaries decide what the model can see together; they are a retrieval-quality decision, not a formatting detail.",
+    "category": "Data & Retrieval",
+    "related": [
+      "term-017",
+      "term-021"
+    ]
   },
   {
     "id": "term-020",
-    "term": "domain exception",
-    "definition": "An exception representing a violated business rule, safe to translate into a 4xx response.",
-    "category": "PHP"
+    "term": "hybrid search",
+    "definition": "Combining lexical full-text results (BM25) with vector results, usually fused by reciprocal rank. Exact identifiers and semantic paraphrases each cover the other's blind spots.",
+    "category": "Data & Retrieval",
+    "related": [
+      "term-018",
+      "term-021"
+    ]
   },
   {
     "id": "term-021",
-    "term": "value object",
-    "definition": "An immutable object defined by its values rather than identity.",
-    "category": "PHP"
+    "term": "reranking",
+    "definition": "A second-stage scorer (often a cross-encoder) that reorders the top candidates from first-stage retrieval. Buys precision with latency; measure whether the trade pays.",
+    "category": "Data & Retrieval",
+    "related": [
+      "term-020",
+      "term-022"
+    ]
   },
   {
     "id": "term-022",
-    "term": "named constructor",
-    "definition": "A static factory method that gives construction a domain-specific name.",
-    "category": "PHP"
+    "term": "recall@k",
+    "definition": "The share of relevant items appearing in the top k retrieved results. The headline honesty metric for retrieval: if the right chunk is not in the top k, no prompt can save the answer.",
+    "category": "Data & Retrieval",
+    "related": [
+      "term-023",
+      "term-021"
+    ]
   },
   {
     "id": "term-023",
-    "term": "late static binding",
-    "definition": "Resolution of static:: at runtime, allowing subclasses to influence inherited behaviour.",
-    "category": "PHP"
+    "term": "MRR",
+    "definition": "Mean reciprocal rank: the average of 1/rank of the first relevant result. Rewards putting the right answer first, not merely somewhere in the list.",
+    "category": "Data & Retrieval",
+    "related": [
+      "term-022"
+    ]
   },
   {
     "id": "term-024",
-    "term": "trait",
-    "definition": "Horizontal code reuse with methods and properties; not a type and not multiple inheritance.",
-    "category": "PHP"
+    "term": "token",
+    "definition": "The unit models read and bill for — subword pieces of text, not words or characters. Context windows, costs and latency are all budgeted in tokens.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-025",
+      "term-026"
+    ]
   },
   {
     "id": "term-025",
-    "term": "PSR-4",
-    "definition": "Autoloading standard mapping namespaces to directory paths.",
-    "category": "PHP"
+    "term": "context window",
+    "definition": "The maximum tokens a model accepts in one request, system prompt included. Everything the model 'knows' about your request must fit inside it — hence context assembly as a discipline.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-024",
+      "term-030"
+    ]
   },
   {
     "id": "term-026",
-    "term": "Composer",
-    "definition": "Dependency manager for PHP, including autoload generation and lock files.",
-    "category": "PHP"
+    "term": "sampling",
+    "definition": "Stochastic choices made when a model picks the next token, steered by parameters like temperature and top_p. A production dial per task — extraction and brainstorming want different settings.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-024"
+    ]
   },
   {
     "id": "term-027",
-    "term": "service container",
-    "definition": "The dependency injection registry that resolves classes and interface bindings.",
-    "category": "Laravel"
+    "term": "structured output",
+    "definition": "A model response constrained to a schema (typically JSON) and validated into a typed object, e.g. a Pydantic model. The cure for parsing free-text answers with regexes.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-028",
+      "term-005"
+    ]
   },
   {
     "id": "term-028",
-    "term": "service provider",
-    "definition": "The registration unit for bindings, events and bootstrapping logic.",
-    "category": "Laravel"
+    "term": "tool calling",
+    "definition": "A contract where the model requests function executions with typed arguments, your code runs them, and results return as messages. The model's hands; yours have the final say.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-027",
+      "term-032"
+    ]
   },
   {
     "id": "term-029",
-    "term": "HTTP kernel",
-    "definition": "The component that boots the framework, runs global middleware and dispatches the request.",
-    "category": "Laravel"
+    "term": "prompt caching",
+    "definition": "Provider-side reuse of a stable prompt prefix, billed at a discount. Works when the prefix truly is stable; measure hit rates instead of assuming savings.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-030"
+    ]
   },
   {
     "id": "term-030",
-    "term": "middleware",
-    "definition": "Layered request/response processing for auth, throttling, CORS and similar cross-cutting concerns.",
-    "category": "Laravel"
+    "term": "context assembly",
+    "definition": "Deliberately building what goes into the context window — instructions, examples, retrieved chunks, labelled by role and trust level — within a token budget. Prompts are code; assembly is its build step.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-025",
+      "term-031"
+    ]
   },
   {
     "id": "term-031",
-    "term": "form request",
-    "definition": "A dedicated class that validates and authorizes an incoming request before the controller runs.",
-    "category": "Laravel"
+    "term": "golden set",
+    "definition": "A small, fixed, representative set of examples with expected outputs used to measure prompt and model changes. Thirty honest examples beat a thousand unreviewed vibes.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-030",
+      "term-035"
+    ]
   },
   {
     "id": "term-032",
-    "term": "Eloquent model",
-    "definition": "Active-record style representation of a database row with relationships and lifecycle events.",
-    "category": "Laravel"
+    "term": "agent loop",
+    "definition": "The cycle underneath every agent framework: model proposes, tools execute, results return as messages, repeat until a stop condition or budget ends the run.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-028",
+      "term-033"
+    ]
   },
   {
     "id": "term-033",
-    "term": "eager loading",
-    "definition": "Loading relationships in a fixed number of queries with with() instead of lazily per row.",
-    "category": "Laravel"
+    "term": "MCP",
+    "definition": "Model Context Protocol: a standard for exposing tools and data to models via servers and clients. Your inventory service becomes an MCP server; agents connect as clients.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-028",
+      "term-032"
+    ]
   },
   {
     "id": "term-034",
-    "term": "N+1 query",
-    "definition": "A query executed once per parent row because a relationship was lazy-loaded in a loop.",
-    "category": "Laravel"
+    "term": "prompt injection",
+    "definition": "Text that tries to make a model treat data as instructions. Direct injection arrives from the user; indirect injection is planted in documents or tool outputs the agent reads.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-028"
+    ]
   },
   {
     "id": "term-035",
-    "term": "mass assignment",
-    "definition": "Filling a model from an array. Protect against unintended columns with validated input or guarded fields.",
-    "category": "Laravel"
+    "term": "LLM judge",
+    "definition": "A model scoring outputs against a rubric. Useful where deterministic checks cannot reach — after calibration against human labels proves the scores mean something.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-031"
+    ]
   },
   {
     "id": "term-036",
-    "term": "policy",
-    "definition": "A class that answers whether a user may perform an action on a resource.",
-    "category": "Laravel"
+    "term": "hallucination",
+    "definition": "A fluent, confident answer unsupported by the provided context or reality. In retrieval systems the defence is grounding: citations back to chunks, and abstention when support is absent.",
+    "category": "LLM & Agents",
+    "related": [
+      "term-030"
+    ]
   },
   {
     "id": "term-037",
-    "term": "gate",
-    "definition": "A closure-based authorization check, useful for actions without a model.",
-    "category": "Laravel"
+    "term": "eval gate",
+    "definition": "A CI check that fails a merge when eval scores regress beyond a threshold. The mechanism that keeps prompt changes from shipping regressions silently.",
+    "category": "Production",
+    "related": [
+      "term-031",
+      "term-035"
+    ]
   },
   {
     "id": "term-038",
-    "term": "job",
-    "definition": "A unit of work serialized to the queue and executed by a worker.",
-    "category": "Laravel"
+    "term": "trajectory evaluation",
+    "definition": "Scoring the steps an agent took — tool choices, order, efficiency — not only its final answer. A right answer reached by a reckless path is still a defect.",
+    "category": "Production",
+    "related": [
+      "term-032",
+      "term-037"
+    ]
   },
   {
     "id": "term-039",
-    "term": "queue worker",
-    "definition": "A long-running process that claims jobs, executes them and handles retries.",
-    "category": "Laravel"
+    "term": "online eval",
+    "definition": "Evaluation of live production traffic: sampled outputs scored automatically and by humans after launch. Catches drift and data the offline set never imagined.",
+    "category": "Production",
+    "related": [
+      "term-037"
+    ]
   },
   {
     "id": "term-040",
-    "term": "Horizon",
-    "definition": "Redis queue dashboard and supervisor for Laravel.",
-    "category": "Laravel"
+    "term": "OpenTelemetry",
+    "definition": "The vendor-neutral standard for traces, metrics and logs. One instrumented request path spans HTTP, database, queue and model provider spans in a single waterfall.",
+    "category": "Production",
+    "related": [
+      "term-041"
+    ]
   },
   {
     "id": "term-041",
-    "term": "domain event",
-    "definition": "A fact that something happened in the domain, dispatched after the state change.",
-    "category": "Laravel"
+    "term": "structured log",
+    "definition": "A machine-readable (JSON) log event with stable fields — correlation ID, tenant, model, prompt version, token counts. The raw material of debugging AI requests after the fact.",
+    "category": "Production",
+    "related": [
+      "term-040"
+    ]
   },
   {
     "id": "term-042",
-    "term": "listener",
-    "definition": "A handler subscribed to an event, synchronous or queued.",
-    "category": "Laravel"
+    "term": "token accounting",
+    "definition": "Recording token usage and computed cost on every model call, attributed to tenant, feature and prompt version. The control that catches runaway loops and surprise bills.",
+    "category": "Production",
+    "related": [
+      "term-024"
+    ]
   },
   {
     "id": "term-043",
-    "term": "Octane",
-    "definition": "Long-lived application workers that keep the framework booted between requests.",
-    "category": "Laravel"
+    "term": "quantisation",
+    "definition": "Storing model weights in fewer bits (e.g. INT8/INT4) to cut memory and raise throughput, at some quality cost. A serving trade-off to measure, not a free lunch.",
+    "category": "Production",
+    "related": [
+      "term-024"
+    ]
   },
   {
     "id": "term-044",
-    "term": "facade",
-    "definition": "A static proxy to a container binding, convenient but easy to overuse.",
-    "category": "Laravel"
+    "term": "vLLM",
+    "definition": "A high-throughput serving engine for open-weight models, using batched inference and KV-cache management behind an OpenAI-compatible API.",
+    "category": "Production",
+    "related": [
+      "term-043"
+    ]
   },
   {
     "id": "term-045",
-    "term": "API resource",
-    "definition": "A transformation layer that shapes model data into a stable JSON contract.",
-    "category": "Laravel"
-  },
-  {
-    "id": "term-046",
-    "term": "Pest",
-    "definition": "A testing framework with an expressive, expectation-based syntax built on PHPUnit.",
-    "category": "Laravel"
-  },
-  {
-    "id": "term-047",
-    "term": "factory",
-    "definition": "Test helper that generates model instances and related data.",
-    "category": "Laravel"
-  },
-  {
-    "id": "term-048",
-    "term": "seeder",
-    "definition": "A class that inserts baseline or demo data into the database.",
-    "category": "Laravel"
-  },
-  {
-    "id": "term-049",
-    "term": "Pint",
-    "definition": "Laravel's opinionated PHP code style fixer.",
-    "category": "Laravel"
-  },
-  {
-    "id": "term-050",
-    "term": "Larastan",
-    "definition": "PHPStan extension that understands Laravel magic and container bindings.",
-    "category": "Laravel"
-  },
-  {
-    "id": "term-051",
-    "term": "primary key",
-    "definition": "The column or composite that uniquely identifies a row and is indexed by default.",
-    "category": "Database"
-  },
-  {
-    "id": "term-052",
-    "term": "foreign key",
-    "definition": "A constraint enforcing that a value exists in another table, with optional cascade behaviour.",
-    "category": "Database"
-  },
-  {
-    "id": "term-053",
-    "term": "normalisation",
-    "definition": "Organising data to eliminate duplication and update anomalies.",
-    "category": "Database"
-  },
-  {
-    "id": "term-054",
-    "term": "denormalisation",
-    "definition": "Deliberately duplicating data to satisfy a read pattern, accepting consistency work.",
-    "category": "Database"
-  },
-  {
-    "id": "term-055",
-    "term": "B-tree index",
-    "definition": "The default PostgreSQL index. Good for equality, ranges and ordered reads.",
-    "category": "Database"
-  },
-  {
-    "id": "term-056",
-    "term": "composite index",
-    "definition": "An index over several columns; column order determines which queries it can serve.",
-    "category": "Database"
-  },
-  {
-    "id": "term-057",
-    "term": "covering index",
-    "definition": "An index containing every column a query needs, allowing an index-only scan.",
-    "category": "Database"
-  },
-  {
-    "id": "term-058",
-    "term": "partial index",
-    "definition": "An index over a subset of rows matched by a predicate.",
-    "category": "Database"
-  },
-  {
-    "id": "term-059",
-    "term": "transaction",
-    "definition": "A group of statements that either all commit or all roll back.",
-    "category": "Database"
-  },
-  {
-    "id": "term-060",
-    "term": "ACID",
-    "definition": "Atomicity, consistency, isolation, durability.",
-    "category": "Database"
-  },
-  {
-    "id": "term-061",
-    "term": "isolation level",
-    "definition": "How much concurrent transaction behaviour is hidden. READ COMMITTED is PostgreSQL's default.",
-    "category": "Database"
-  },
-  {
-    "id": "term-062",
-    "term": "MVCC",
-    "definition": "Multi-version concurrency control: readers see a snapshot without blocking writers.",
-    "category": "Database"
-  },
-  {
-    "id": "term-063",
-    "term": "lost update",
-    "definition": "Two transactions read the same value, then both write, losing one change.",
-    "category": "Database"
-  },
-  {
-    "id": "term-064",
-    "term": "write skew",
-    "definition": "Two transactions each read a consistent snapshot and write disjoint rows that together violate an invariant.",
-    "category": "Database"
-  },
-  {
-    "id": "term-065",
-    "term": "phantom read",
-    "definition": "A repeated query returns new rows inserted by another committed transaction.",
-    "category": "Database"
-  },
-  {
-    "id": "term-066",
-    "term": "row lock",
-    "definition": "FOR UPDATE locks selected rows until the transaction ends.",
-    "category": "Database"
-  },
-  {
-    "id": "term-067",
-    "term": "deadlock",
-    "definition": "Two transactions wait on locks the other holds; the database aborts one.",
-    "category": "Database"
-  },
-  {
-    "id": "term-068",
-    "term": "lock ordering",
-    "definition": "A consistent order of acquiring locks that prevents deadlocks.",
-    "category": "Database"
-  },
-  {
-    "id": "term-069",
-    "term": "advisory lock",
-    "definition": "A cooperative application-level lock keyed by an integer or two.",
-    "category": "Database"
-  },
-  {
-    "id": "term-070",
-    "term": "EXPLAIN ANALYZE",
-    "definition": "Executes a query and reports the actual plan, timings and row counts.",
-    "category": "Database"
-  },
-  {
-    "id": "term-071",
-    "term": "sequential scan",
-    "definition": "Reading every row. Correct but expensive on large tables when a selective index exists.",
-    "category": "Database"
-  },
-  {
-    "id": "term-072",
-    "term": "index-only scan",
-    "definition": "Answering a query from the index without visiting the heap.",
-    "category": "Database"
-  },
-  {
-    "id": "term-073",
-    "term": "selectivity",
-    "definition": "How well a predicate narrows rows; high selectivity makes indexes attractive.",
-    "category": "Database"
-  },
-  {
-    "id": "term-074",
-    "term": "connection pool",
-    "definition": "A bounded set of reusable database connections.",
-    "category": "Database"
-  },
-  {
-    "id": "term-075",
-    "term": "PgBouncer",
-    "definition": "A PostgreSQL connection pooler commonly used in transaction mode.",
-    "category": "Database"
-  },
-  {
-    "id": "term-076",
-    "term": "migration",
-    "definition": "Versioned schema change applied in order.",
-    "category": "Database"
-  },
-  {
-    "id": "term-077",
-    "term": "expand and contract",
-    "definition": "A migration pattern that adds compatible structures first and removes old ones later.",
-    "category": "Database"
-  },
-  {
-    "id": "term-078",
-    "term": "backfill",
-    "definition": "Populating a new column or table from existing data, usually in batches.",
-    "category": "Database"
-  },
-  {
-    "id": "term-079",
-    "term": "JSONB",
-    "definition": "Binary JSON storage in PostgreSQL with indexing and operators.",
-    "category": "Database"
-  },
-  {
-    "id": "term-080",
-    "term": "row-level security",
-    "definition": "PostgreSQL policies that restrict rows per session, enforced by the database.",
-    "category": "Database"
-  },
-  {
-    "id": "term-081",
-    "term": "materialized view",
-    "definition": "A stored query result refreshed on demand or on a schedule.",
-    "category": "Database"
-  },
-  {
-    "id": "term-082",
-    "term": "read replica",
-    "definition": "A read-only copy of the primary used to scale reads.",
-    "category": "Database"
-  },
-  {
-    "id": "term-083",
-    "term": "WAL",
-    "definition": "Write-ahead log: the durable record of changes used for recovery and replication.",
-    "category": "Database"
-  },
-  {
-    "id": "term-084",
-    "term": "cursor",
-    "definition": "A database-side pointer used to stream rows without loading all of them.",
-    "category": "Database"
-  },
-  {
-    "id": "term-085",
-    "term": "monolith",
-    "definition": "A single deployable application containing multiple modules.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-086",
-    "term": "modular monolith",
-    "definition": "A monolith with explicit, enforced module boundaries.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-087",
-    "term": "bounded context",
-    "definition": "A boundary within which a model and its language are consistent.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-088",
-    "term": "domain layer",
-    "definition": "Code containing business rules and invariants, ideally independent of frameworks.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-089",
-    "term": "application service",
-    "definition": "Orchestrates a use case: authorization, transaction boundary, domain calls and events.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-090",
-    "term": "repository",
-    "definition": "A contract for loading and saving aggregates, hiding persistence details.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-091",
-    "term": "aggregate",
-    "definition": "A cluster of objects treated as one consistency boundary.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-092",
-    "term": "anti-corruption layer",
-    "definition": "A translation boundary protecting your domain from an external model.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-093",
-    "term": "idempotency key",
-    "definition": "A client-supplied identifier that lets a retried request return the original outcome.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-094",
-    "term": "at-least-once delivery",
-    "definition": "A messaging guarantee where duplicates are possible and consumers must deduplicate.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-095",
-    "term": "exactly-once",
-    "definition": "An illusion built from at-least-once delivery plus idempotent processing.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-096",
-    "term": "deduplication store",
-    "definition": "Persistent record of processed message ids with a retention window.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-097",
-    "term": "outbox pattern",
-    "definition": "Writing events in the same transaction as state, then relaying them reliably.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-098",
-    "term": "circuit breaker",
-    "definition": "Stops calling a failing dependency for a cooldown period to allow recovery.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-099",
-    "term": "backoff",
-    "definition": "Increasing delay between retries to reduce pressure on a failing system.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-100",
-    "term": "jitter",
-    "definition": "Randomness added to retry delays to prevent synchronized retry storms.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-101",
-    "term": "timeout",
-    "definition": "A hard bound on waiting for an operation; without one, failure becomes a hang.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-102",
-    "term": "bulkhead",
-    "definition": "Isolating resources so one failing dependency cannot exhaust everything.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-103",
-    "term": "cache-aside",
-    "definition": "Read from cache, fall back to the database, then populate the cache.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-104",
-    "term": "cache stampede",
-    "definition": "Many requests recompute an expired cache entry simultaneously.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-105",
-    "term": "staleness budget",
-    "definition": "How old cached or replicated data is allowed to be for a given feature.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-106",
-    "term": "multi-tenancy",
-    "definition": "One system serving multiple isolated organisations.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-107",
-    "term": "tenant scope",
-    "definition": "The organisation identifier applied to every query and job.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-108",
-    "term": "shared schema",
-    "definition": "A tenancy model where rows carry a tenant id in one schema.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-109",
-    "term": "schema per tenant",
-    "definition": "A tenancy model with an isolated schema per organisation.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-110",
-    "term": "observability",
-    "definition": "The ability to infer internal state from logs, metrics and traces.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-111",
-    "term": "correlation id",
-    "definition": "An identifier propagated across requests, jobs and logs to reconstruct a workflow.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-112",
-    "term": "structured logging",
-    "definition": "Emitting logs as key-value data rather than free-form strings.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-113",
-    "term": "SLO",
-    "definition": "A target reliability level, for example 99.9% of requests under 300ms.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-114",
-    "term": "error budget",
-    "definition": "The allowed amount of unreliability implied by an SLO.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-115",
-    "term": "runbook",
-    "definition": "Step-by-step operational guidance for a failure scenario.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-116",
-    "term": "blue-green deploy",
-    "definition": "Deploying a parallel environment and switching traffic, allowing instant rollback.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-117",
-    "term": "rollback",
-    "definition": "Returning to a known-good version, including compatible data state.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-118",
-    "term": "feature flag",
-    "definition": "A runtime switch that decouples deployment from release.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-119",
-    "term": "backpressure",
-    "definition": "Slowing producers when consumers cannot keep up.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-120",
-    "term": "load shedding",
-    "definition": "Rejecting excess work deliberately to protect core traffic.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-121",
-    "term": "barrier",
-    "definition": "A failure that stops all progress; a single point of failure.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-122",
-    "term": "API contract",
-    "definition": "The observable promises of an API: shapes, errors, status codes and compatibility.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-123",
-    "term": "versioning",
-    "definition": "Managing change to a public contract without breaking existing clients.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-124",
-    "term": "cursor pagination",
-    "definition": "Pagination based on an ordered cursor instead of an offset.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-125",
-    "term": "rate limiting",
-    "definition": "Restricting request volume per key to protect the system and enforce fairness.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-126",
-    "term": "thundering herd",
-    "definition": "A large synchronized surge of retries or cache misses.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-127",
-    "term": "graceful degradation",
-    "definition": "Keeping core functionality available when a non-critical dependency fails.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-128",
-    "term": "production readiness",
-    "definition": "The evidence that a system can be operated, recovered and debugged.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-129",
-    "term": "restore drill",
-    "definition": "A rehearsed backup restore that proves recovery actually works.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-130",
-    "term": "runbook owner",
-    "definition": "The team accountable for keeping an operational procedure current.",
-    "category": "Architecture"
-  },
-  {
-    "id": "term-131",
-    "term": "health check",
-    "definition": "An endpoint or probe that reports whether a process can serve traffic.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-132",
-    "term": "readiness probe",
-    "definition": "A check that decides whether an instance should receive traffic.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-133",
-    "term": "liveness probe",
-    "definition": "A check that decides whether an instance should be restarted.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-134",
-    "term": "dead-letter queue",
-    "definition": "A destination for messages that repeatedly fail, preserving them for inspection.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-135",
-    "term": "graceful shutdown",
-    "definition": "Finishing in-flight work before a process exits.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-136",
-    "term": "canary release",
-    "definition": "Sending a small share of traffic to a new version before a full rollout.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-137",
-    "term": "incident commander",
-    "definition": "The person coordinating response and communication during an incident.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-138",
-    "term": "postmortem",
-    "definition": "A blameless review of an incident focused on systemic causes and follow-up actions.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-139",
-    "term": "p95 latency",
-    "definition": "The latency below which 95% of requests fall. More honest than an average.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-140",
-    "term": "cron",
-    "definition": "A scheduled task runner for periodic work.",
-    "category": "Operations"
-  },
-  {
-    "id": "term-141",
-    "term": "secret rotation",
-    "definition": "Regularly replacing credentials so a leak has a bounded lifetime.",
-    "category": "Operations"
+    "term": "Dokploy",
+    "definition": "A self-hosted deployment platform (PaaS) you run on your own server. In this course it deploys RetailOS Copilot on a Hetzner host with TLS, env secrets and rollback.",
+    "category": "Production"
   }
 ]

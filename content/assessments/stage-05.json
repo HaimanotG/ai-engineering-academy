@@ -1,24 +1,19 @@
 {
   "id": "stage-5-assessment",
-  "slug": "stage-5-distributed-systems",
-  "title": "Stage 5 — Multi-Tenancy, Reliability and Scale",
-  "stageSlug": "distributed-systems",
-  "summary": "Reason about isolation, failure, idempotency and scale under realistic constraints.",
-  "description": "Stage 5 is the hardest assessment: incident-style scenarios, reliability trade-offs, tenancy isolation and scaling decisions. You will be asked what you would do first, what you would measure and what you would refuse to build.",
+  "slug": "stage-5-agents",
+  "title": "Stage 5 — Agents Assessment",
+  "stageSlug": "agents",
+  "summary": "The loop, the framework choice, tool design under MCP, and security as architecture.",
+  "description": "Debug a runaway agent loop missing budgets, review tool descriptions a model keeps mis-calling, and short answers on direct vs indirect injection defences.",
   "status": "planned",
-  "durationMinutes": 90,
-  "passScore": 75,
+  "durationMinutes": 75,
+  "passScore": 70,
   "questions": [],
   "blueprint": [
-    "Tenancy models and isolation enforcement",
-    "Cross-tenant leakage scenarios and regression tests",
-    "Idempotency keys and duplicate webhook handling",
-    "Outbox pattern and reliable event publication",
-    "Timeouts, retries, circuit breakers and bulkheads",
-    "Retry storms, jitter and backpressure",
-    "PostgreSQL advanced indexing and row-level security",
-    "Read replicas, materialised views and staleness budgets",
-    "Capacity planning and load-test interpretation",
-    "Incident response and observability questions"
+    "Hand-built agent loop: state, stop conditions, budgets",
+    "Pydantic AI and LangGraph durability",
+    "Human approval for irreversible actions",
+    "MCP servers, clients, auth and tool design",
+    "Prompt injection, least privilege and sandboxing"
   ]
 }

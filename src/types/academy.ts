@@ -102,7 +102,7 @@ export interface LessonSection {
     | "problem"
     | "concepts"
     | "internals"
-    | "laravel"
+    | "python"
     | "comparison"
     | "implementation"
     | "code"
@@ -275,6 +275,7 @@ export interface ReferenceEntry {
   tags: string[];
   order: number;
   readingMinutes: number;
+  status: ContentStatus;
 }
 
 export interface CheatSheet {
@@ -285,13 +286,14 @@ export interface CheatSheet {
   category: string;
   order: number;
   file: string;
+  status: ContentStatus;
 }
 
 export interface GlossaryTerm {
   id: string;
   term: string;
   definition: string;
-  category: "PHP" | "Laravel" | "Database" | "Architecture" | "Operations";
+  category: "Python" | "FastAPI" | "Data & Retrieval" | "LLM & Agents" | "Production";
   related?: string[];
 }
 

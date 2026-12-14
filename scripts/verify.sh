@@ -15,8 +15,12 @@ pnpm typecheck
 pnpm build
 
 echo ""
+echo "Running Python example checks"
+(cd examples && uv run pytest && uv run ruff check . && uv run pyright)
+
+echo ""
 echo "Starting preview on $BASE"
-./node_modules/.bin/vite preview --port "$PORT" --strictPort > /private/var/folders/yt/1ryqll_d3y7802qc2_vfw6km0000gn/T/bea-preview.log 2>&1 &
+./node_modules/.bin/vite preview --port "$PORT" --strictPort > /private/var/folders/yt/1ryqll_d3y7802qc2_vfw6km0000gn/T/aiea-preview.log 2>&1 &
 PREVIEW_PID=$!
 trap 'kill "$PREVIEW_PID" 2>/dev/null || true' EXIT
 
@@ -27,7 +31,7 @@ done
 
 if ! curl -sf "$BASE" > /dev/null 2>&1; then
   echo "Preview server did not start; log follows:"
-  cat /private/var/folders/yt/1ryqll_d3y7802qc2_vfw6km0000gn/T/bea-preview.log
+  cat /private/var/folders/yt/1ryqll_d3y7802qc2_vfw6km0000gn/T/aiea-preview.log
   exit 1
 fi
 

@@ -17,7 +17,7 @@ import type {
   ThemePreference,
 } from "@/types/academy";
 
-export const STORAGE_KEY = "bea:state:v1";
+export const STORAGE_KEY = "aiea:state:v1";
 const VERSION = 1;
 
 const defaultState: PersistedState = {

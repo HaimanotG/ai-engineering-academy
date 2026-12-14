@@ -38,7 +38,7 @@ function makeAssessment(): Assessment {
     id: "assessment-test",
     slug: "assessment-test",
     title: "Test assessment",
-    stageSlug: "foundations",
+    stageSlug: "python-foundations",
     summary: "Fixture",
     description: "Fixture",
     status: "available",

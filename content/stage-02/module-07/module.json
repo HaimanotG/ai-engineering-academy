@@ -1,240 +1,129 @@
 {
   "code": "Module 07",
   "number": 7,
-  "stageSlug": "database-api",
-  "slug": "authentication",
-  "title": "Authentication and Identity",
-  "summary": "Sessions, tokens, password storage and account recovery — implemented without inventing cryptography.",
-  "description": "Authentication answers who is acting. This module covers Laravel's guards and providers, Sanctum's token and SPA modes, password hashing, verification, reset flows and the architecture RetailOS needs for users who belong to organizations.",
-  "level": "intermediate",
+  "stageSlug": "fastapi",
+  "slug": "auth-tenancy-background-work",
+  "title": "Auth, Tenancy and Background Work",
+  "summary": "Tokens, authorization, tenant scoping, idempotency and task queues — then attack your own isolation.",
+  "description": "Multi-tenancy is not a column; it is a discipline enforced at every layer. This module wires token authentication and authorization as FastAPI dependencies, scopes every query and background job to a tenant, and makes writes idempotent so retries are safe. The lab then turns adversarial: try to leak across tenants through every path you built, and fix what you find.",
+  "level": "advanced",
   "estimatedHours": 9,
-  "status": "available",
+  "status": "outline",
   "prerequisites": [
-    "Module 04 — Laravel Application Fundamentals",
-    "Module 05 — Relational Database Engineering"
+    "Module 05 — FastAPI Core",
+    "Module 06 — Data with SQLAlchemy 2"
   ],
-  "requiredAssessmentId": "stage-1-assessment",
   "objectives": [
-    "Explain session, token and SPA authentication modes and their threat models.",
-    "Implement Sanctum tokens with scopes, expiry and revocation.",
-    "Store and verify credentials using Laravel's hashing primitives.",
-    "Design account verification, reset and membership flows."
+    "Authenticate with tokens and authorize with explicit policy dependencies.",
+    "Scope queries, jobs and caches to a tenant — including failure paths.",
+    "Make mutating endpoints idempotent under retries and duplicate delivery.",
+    "Run background work on a queue with retries, and attack your own tenant isolation."
   ],
   "topics": [
-    "Guards and providers",
-    "Session lifecycle",
-    "Sanctum tokens",
-    "Token abilities and expiry",
-    "Password hashing",
-    "Email verification",
-    "Password reset",
-    "Organizations and memberships"
+    "Tokens",
+    "Authorization",
+    "Tenant scoping",
+    "Idempotency",
+    "Task queues",
+    "Row-level security"
   ],
   "lessons": [
     {
       "id": "m07-l01",
-      "slug": "identity-sessions",
-      "title": "Identity, Sessions and State",
-      "summary": "Understand what a session actually is and when stateful authentication is appropriate.",
-      "durationMinutes": 45,
-      "status": "available",
+      "slug": "tokens-and-authentication",
+      "title": "Tokens and Authentication",
+      "summary": "Identity propagation: bearer tokens, verification dependencies, and 401s that mean something.",
+      "durationMinutes": 50,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Explain cookie, session and CSRF relationships.",
-        "Choose stateless or stateful authentication per client type.",
-        "Model users, memberships and organization context."
+        "Verify identity in one dependency every route shares.",
+        "Distinguish unauthenticated (401) from unauthorized (403) consistently."
       ],
-      "file": "lesson-01.mdx",
-      "relatedConcepts": [
-        "session lifecycle",
-        "cookie attributes",
-        "CSRF",
-        "session fixation",
-        "memberships"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Authentication",
-          "url": "https://laravel.com/docs/authentication"
-        },
-        {
-          "label": "Laravel — Session",
-          "url": "https://laravel.com/docs/session"
-        },
-        {
-          "label": "Laravel — CSRF protection",
-          "url": "https://laravel.com/docs/csrf"
-        },
-        {
-          "label": "OWASP — Session management",
-          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
-        }
+      "topics": [
+        "bearer tokens",
+        "auth dependencies",
+        "401 vs 403"
       ]
     },
     {
       "id": "m07-l02",
-      "slug": "sanctum",
-      "title": "API Tokens with Sanctum",
-      "summary": "Implement first-party and third-party token access with explicit abilities.",
-      "durationMinutes": 45,
-      "status": "available",
+      "slug": "authorization-dependencies",
+      "title": "Authorization Dependencies",
+      "summary": "Capabilities checked at the boundary: role/capability models as dependencies, tested as a matrix.",
+      "durationMinutes": 50,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Issue, scope and revoke personal access tokens.",
-        "Configure token expiry and rotation.",
-        "Protect against token leakage and over-privileged clients."
+        "Encode permissions as capabilities checked in dependencies.",
+        "Cover the role-to-action matrix with parametrized tests."
       ],
-      "file": "lesson-02.mdx",
-      "relatedConcepts": [
-        "personal access tokens",
-        "token abilities",
-        "token expiry",
-        "rotation",
-        "SPA cookie mode"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Sanctum",
-          "url": "https://laravel.com/docs/sanctum"
-        },
-        {
-          "label": "Laravel — Token abilities",
-          "url": "https://laravel.com/docs/sanctum#token-abilities"
-        },
-        {
-          "label": "Laravel — Token expiration",
-          "url": "https://laravel.com/docs/sanctum#token-expiration"
-        },
-        {
-          "label": "RFC 6750 — Bearer token usage",
-          "url": "https://www.rfc-editor.org/rfc/rfc6750"
-        }
+      "topics": [
+        "capabilities",
+        "policies",
+        "permission matrix"
       ]
     },
     {
       "id": "m07-l03",
-      "slug": "password-security",
-      "title": "Password Security and Credential Handling",
-      "summary": "Use the right primitives and avoid the classic credential leaks.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "tenant-scoping",
+      "title": "Tenant Scoping",
+      "summary": "Every query carries the tenant: scoping helpers, background-job context and database-level backstops.",
+      "durationMinutes": 55,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Use Argon2id or bcrypt with correct cost parameters.",
-        "Implement rehashing and credential stuffing defenses.",
-        "Avoid logging, timing and enumeration leaks."
+        "Scope repositories so a missing tenant filter is impossible by construction.",
+        "Restore tenant context explicitly inside queued jobs."
       ],
-      "file": "lesson-03.mdx",
-      "relatedConcepts": [
-        "Argon2id",
-        "bcrypt",
-        "rehashing",
-        "credential stuffing",
-        "enumeration"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Hashing",
-          "url": "https://laravel.com/docs/hashing"
-        },
-        {
-          "label": "OWASP — Password storage",
-          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
-        },
-        {
-          "label": "OWASP — Authentication",
-          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-        },
-        {
-          "label": "NIST SP 800-63B",
-          "url": "https://pages.nist.gov/800-63-4/"
-        }
+      "topics": [
+        "tenant context",
+        "query scoping",
+        "RLS"
       ]
     },
     {
       "id": "m07-l04",
-      "slug": "account-recovery",
-      "title": "Verification, Reset and Account Recovery",
-      "summary": "Design flows that are usable and resistant to abuse.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "idempotency",
+      "title": "Idempotency",
+      "summary": "Idempotency keys, stored responses and conflict behaviour for retried submissions and webhooks.",
+      "durationMinutes": 45,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Implement signed, single-use verification and reset links.",
-        "Throttle recovery endpoints without leaking account existence.",
-        "Handle organization invitations and membership changes."
+        "Accept an idempotency key and replay the original result on retry.",
+        "Handle key reuse with a different payload as an explicit conflict."
       ],
-      "file": "lesson-04.mdx",
-      "relatedConcepts": [
-        "email verification",
-        "password reset",
-        "signed URLs",
-        "host header poisoning",
-        "invitations"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Password reset",
-          "url": "https://laravel.com/docs/passwords"
-        },
-        {
-          "label": "Laravel — Email verification",
-          "url": "https://laravel.com/docs/verification"
-        },
-        {
-          "label": "Laravel — Signed URLs",
-          "url": "https://laravel.com/docs/urls#signed-urls"
-        },
-        {
-          "label": "OWASP — Forgot password",
-          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
-        }
+      "topics": [
+        "idempotency keys",
+        "response replay",
+        "deduplication"
       ]
     },
     {
       "id": "m07-l05",
-      "slug": "auth-architecture",
-      "title": "Authentication Architecture for RetailOS",
-      "summary": "Fit identity into a multi-tenant platform without coupling every query to a session.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "task-queues",
+      "title": "Task Queues",
+      "summary": "Moving slow work off the request path: enqueue, retry with backoff, and surface dead jobs instead of hiding them.",
+      "durationMinutes": 50,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Separate authentication, identity and tenancy concerns.",
-        "Decide where tenant context is established.",
-        "Plan for SSO and future identity providers."
+        "Enqueue work from a request without blocking the response.",
+        "Make handlers idempotent so at-least-once delivery is safe."
       ],
-      "file": "lesson-05.mdx",
-      "relatedConcepts": [
-        "tenant context",
-        "middleware ordering",
-        "organization switching",
-        "SSO",
-        "audit"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Authentication",
-          "url": "https://laravel.com/docs/authentication"
-        },
-        {
-          "label": "Laravel — Authorization",
-          "url": "https://laravel.com/docs/authorization"
-        },
-        {
-          "label": "Laravel — Octane",
-          "url": "https://laravel.com/docs/octane"
-        },
-        {
-          "label": "OWASP — Authorization",
-          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
-        }
+      "topics": [
+        "background tasks",
+        "retries",
+        "dead-letter handling"
       ]
     }
   ],
-  "labIds": [],
+  "labIds": [
+    "lab-3"
+  ],
   "assessmentId": "stage-2-assessment",
   "milestoneIds": [
-    "auth-orgs"
+    "tenant-safe-data-layer"
   ]
 }

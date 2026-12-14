@@ -1,0 +1,110 @@
+{
+  "code": "Module 19",
+  "number": 19,
+  "stageSlug": "production",
+  "slug": "observability",
+  "title": "Observability",
+  "summary": "Structured logs, OpenTelemetry tracing, token and cost accounting, alerts and feedback loops.",
+  "description": "You cannot debug what you cannot see, and LLM systems fail in ways request logs alone do not explain. This module builds the observability stack for AI services: structured logs carrying tenant, model, prompt version and cost; OpenTelemetry traces spanning HTTP, queue and model spans; token/cost accounting per feature; and alerts tied to user-visible failure, not vanity metrics.",
+  "level": "intermediate",
+  "estimatedHours": 7,
+  "status": "outline",
+  "prerequisites": [
+    "Module 05 — FastAPI Core",
+    "Module 09 — Model APIs"
+  ],
+  "objectives": [
+    "Log structured events that reconstruct an AI request end to end.",
+    "Trace requests across API, jobs and model calls with OpenTelemetry.",
+    "Account tokens and cost per tenant, feature and prompt version.",
+    "Alert on user harm; close the loop with user feedback into evals."
+  ],
+  "topics": [
+    "Structured logging",
+    "OpenTelemetry",
+    "Tracing",
+    "Token accounting",
+    "Cost attribution",
+    "Alerts",
+    "Feedback loops"
+  ],
+  "lessons": [
+    {
+      "id": "m19-l01",
+      "slug": "structured-logs",
+      "title": "Structured Logs",
+      "summary": "JSON logs with correlation IDs and AI-specific fields: model, prompt version, token counts, tool calls.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Emit structured logs for an AI request with full attribution fields.",
+        "Redact secrets and personal data before they reach the log store."
+      ],
+      "topics": [
+        "structured logging",
+        "correlation IDs",
+        "redaction"
+      ]
+    },
+    {
+      "id": "m19-l02",
+      "slug": "opentelemetry-tracing",
+      "title": "OpenTelemetry Tracing",
+      "summary": "Spans across HTTP handlers, database, queues and provider calls — where did the 4 seconds go?",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Instrument a request path with traced spans and attributes.",
+        "Read a waterfall trace to find the dominant latency span."
+      ],
+      "topics": [
+        "OpenTelemetry",
+        "spans",
+        "trace waterfalls"
+      ]
+    },
+    {
+      "id": "m19-l03",
+      "slug": "token-and-cost-accounting",
+      "title": "Token and Cost Accounting",
+      "summary": "Every token attributed: per-tenant spend, per-feature cost, and the dashboard that catches a runaway loop early.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Record token usage and computed cost on every model call.",
+        "Alert when a tenant or feature blows its cost budget."
+      ],
+      "topics": [
+        "cost accounting",
+        "budgets",
+        "attribution"
+      ]
+    },
+    {
+      "id": "m19-l04",
+      "slug": "alerts-and-feedback-loops",
+      "title": "Alerts and Feedback Loops",
+      "summary": "Alerting on user-visible failure and cost anomalies, and routing thumbs-down feedback into the eval dataset.",
+      "durationMinutes": 40,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Define three alerts with thresholds drawn from real failure modes.",
+        "Pipe user feedback into eval sampling with consent handled."
+      ],
+      "topics": [
+        "alerting",
+        "feedback data",
+        "runbooks"
+      ]
+    }
+  ],
+  "labIds": [],
+  "assessmentId": "stage-6-assessment",
+  "milestoneIds": [
+    "production-deployment"
+  ]
+}

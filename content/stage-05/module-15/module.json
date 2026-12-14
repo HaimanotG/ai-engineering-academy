@@ -1,0 +1,128 @@
+{
+  "code": "Module 15",
+  "number": 15,
+  "stageSlug": "agents",
+  "slug": "frameworks-and-durability",
+  "title": "Frameworks and Durability",
+  "summary": "Pydantic AI, LangGraph, persistence, resumability, human approval — and when multi-agent is justified.",
+  "description": "With the loop understood by hand, frameworks become a choice instead of a crutch. This module uses Pydantic AI (typed agents and tools) and LangGraph (graph-based, durable execution) where they earn their keep: checkpointed state that survives a restart, resumable runs, and human approval gates before irreversible actions like placing a purchase order. It closes with the honest question: when is more than one agent actually justified?",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 14 — The Agent Loop from Scratch"
+  ],
+  "objectives": [
+    "Build a typed agent with Pydantic AI and know what it automates for you.",
+    "Model a durable workflow as a LangGraph graph with checkpoints.",
+    "Persist and resume runs across process restarts without duplicating side effects.",
+    "Gate irreversible actions behind human approval; justify multi-agent only with evidence."
+  ],
+  "topics": [
+    "Pydantic AI",
+    "LangGraph",
+    "Persistence",
+    "Resumability",
+    "Human approval",
+    "Multi-agent systems"
+  ],
+  "lessons": [
+    {
+      "id": "m15-l01",
+      "slug": "pydantic-ai",
+      "title": "Pydantic AI",
+      "summary": "Typed agents, tools and structured results in Python idioms — what it gives you over the hand-rolled loop.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Build an agent with typed tool outputs and deps.",
+        "Map framework concepts back to the loop you wrote in Module 14."
+      ],
+      "topics": [
+        "Pydantic AI",
+        "typed agents",
+        "tool outputs"
+      ]
+    },
+    {
+      "id": "m15-l02",
+      "slug": "langgraph",
+      "title": "LangGraph",
+      "summary": "State graphs, nodes and edges for workflows that branch, retry and wait — modelled explicitly.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Model the purchase-order workflow as a graph with clear states.",
+        "Route on tool outcomes instead of prompt-and-pray."
+      ],
+      "topics": [
+        "LangGraph",
+        "state graphs",
+        "nodes and edges"
+      ]
+    },
+    {
+      "id": "m15-l03",
+      "slug": "persistence-and-resumability",
+      "title": "Persistence and Resumability",
+      "summary": "Checkpoints, idempotent steps and resume-after-crash: durability is a property of your steps, not the framework's logo.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Checkpoint run state so a restart resumes mid-workflow.",
+        "Make each step idempotent so resume cannot double-apply."
+      ],
+      "topics": [
+        "checkpoints",
+        "idempotent steps",
+        "resume"
+      ]
+    },
+    {
+      "id": "m15-l04",
+      "slug": "human-approval",
+      "title": "Human Approval",
+      "summary": "Pause before irreversible actions: approval requests, timeouts, rejection paths and audit trails.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Insert an approval gate before placing a purchase order.",
+        "Record who approved what, when, with which inputs."
+      ],
+      "topics": [
+        "approval gates",
+        "audit trail",
+        "rejection paths"
+      ]
+    },
+    {
+      "id": "m15-l05",
+      "slug": "when-multi-agent-is-justified",
+      "title": "When Multi-Agent Is Justified",
+      "summary": "Specialization vs complexity: the evidence bar for splitting one agent into many, and the failure modes you import.",
+      "durationMinutes": 40,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "State a measured reason to split agents — or keep one loop.",
+        "Name the coordination failures multi-agent designs must survive."
+      ],
+      "topics": [
+        "multi-agent",
+        "coordination",
+        "complexity budget"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-7"
+  ],
+  "assessmentId": "stage-5-assessment",
+  "milestoneIds": [
+    "approval-gated-purchase-orders"
+  ]
+}

@@ -1,21 +1,21 @@
 {
   "number": 1,
-  "slug": "foundations",
-  "title": "PHP and Laravel Foundations",
-  "shortTitle": "Foundations",
-  "tagline": "Rebuild the PHP mental model Laravel assumes, then learn how the framework actually boots a request.",
-  "description": "Most Laravel bugs are PHP bugs wearing framework clothes. This stage rebuilds your understanding of the execution model, type system, object semantics and error design, then traces a request through Composer, the service container, providers and the HTTP kernel.",
+  "slug": "python-foundations",
+  "title": "Python for TypeScript Engineers",
+  "shortTitle": "Python Foundations",
+  "tagline": "Rebuild your mental model in Python terms: execution, types, async, and tests — before touching a framework.",
+  "description": "You already know how to program. This stage is about what is different: how CPython compiles and runs your code, how Python's type system constrains (and does not constrain) a design, how asyncio differs from the Node event loop you know, and how pytest replaces Jest as your safety net. Everything is exercised against the RetailOS inventory domain, in plain Python, with no framework doing hidden work for you.",
   "outcomes": [
-    "Explain how PHP compiles and executes a request, and why long-running workers behave differently from PHP-FPM.",
-    "Write type-safe, statically analysed PHP with modern language features and explicit failure modes.",
-    "Trace a Laravel request from front controller through the container, providers, middleware and controller.",
-    "Build a small but rigorously tested domain model in plain PHP before introducing the framework."
+    "Explain how CPython compiles, imports and executes code, and where the GIL does and does not matter.",
+    "Model a domain with type hints, Protocol, dataclasses and Pydantic v2 — and know what each one actually enforces at runtime.",
+    "Write structured async code with TaskGroup, cancellation and explicit backpressure.",
+    "Test Python code with pytest fixtures, async tests and property-based tests, without calling paid APIs."
   ],
-  "estimatedWeeks": 3,
+  "estimatedWeeks": 2,
   "moduleSlugs": [
-    "modern-php",
-    "composer-ecosystem",
-    "laravel-architecture",
-    "laravel-fundamentals"
+    "execution-model-and-tooling",
+    "types-and-data-model",
+    "async-python",
+    "testing-python"
   ]
 }

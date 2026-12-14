@@ -1,0 +1,127 @@
+{
+  "code": "Module 22",
+  "number": 22,
+  "stageSlug": "production",
+  "slug": "capstone-and-hiring",
+  "title": "Capstone and Hiring",
+  "summary": "Finish and deploy RetailOS Copilot: ADRs, eval report, portfolio write-up, and interview practice.",
+  "description": "The capstone closes every loop the course opened: invoice extraction, cited Q&A and the approval-gated purchase-order agent, deployed, evaluated and documented. You write the ADRs and the eval report a hiring manager can actually read, tell the system-design story end to end, and practise the two interview formats AI engineers face: system design and live coding.",
+  "level": "advanced",
+  "estimatedHours": 12,
+  "status": "outline",
+  "prerequisites": [
+    "Module 18 — Evals",
+    "Module 20 — Shipping"
+  ],
+  "objectives": [
+    "Finish and deploy RetailOS Copilot against the capstone acceptance criteria.",
+    "Write ADRs and an eval report that defend every major decision with evidence.",
+    "Present the system as a portfolio piece: architecture, metrics, trade-offs.",
+    "Practise AI system-design interviews and live coding under time pressure."
+  ],
+  "topics": [
+    "Capstone",
+    "ADRs",
+    "Eval report",
+    "Portfolio",
+    "System design interviews",
+    "Live coding"
+  ],
+  "lessons": [
+    {
+      "id": "m22-l01",
+      "slug": "finishing-retailos-copilot",
+      "title": "Finishing RetailOS Copilot",
+      "summary": "Integration week: extraction, cited Q&A and the agent working as one deployed system with evals green.",
+      "durationMinutes": 60,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Ship all three capabilities behind one deployable, monitored service.",
+        "Run the full eval suite against the deployed build."
+      ],
+      "topics": [
+        "integration",
+        "acceptance criteria"
+      ]
+    },
+    {
+      "id": "m22-l02",
+      "slug": "adrs-and-eval-report",
+      "title": "ADRs and the Eval Report",
+      "summary": "Decision records and measured results: the documents that turn a project into defensible engineering.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Write ADRs for tenancy, retrieval, agent framework and deployment choices.",
+        "Publish an eval report with before/after numbers and known limits."
+      ],
+      "topics": [
+        "ADRs",
+        "eval reports",
+        "evidence"
+      ]
+    },
+    {
+      "id": "m22-l03",
+      "slug": "portfolio-write-up",
+      "title": "The Portfolio Write-Up",
+      "summary": "Explaining RetailOS Copilot to a hiring manager in one page: problem, architecture, numbers, trade-offs.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Draft a one-page write-up anchored in measured results.",
+        "Rehearse the 60-second and 5-minute versions of the story."
+      ],
+      "topics": [
+        "portfolio",
+        "communication"
+      ]
+    },
+    {
+      "id": "m22-l04",
+      "slug": "ai-system-design-interviews",
+      "title": "AI System Design Interviews",
+      "summary": "Designing an AI system out loud: requirements, data, retrieval, evals, cost and failure modes in 45 minutes.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Drive a design interview with clarifying questions and trade-off tables.",
+        "Cover evals, cost and abuse cases unprompted."
+      ],
+      "topics": [
+        "system design",
+        "interviews",
+        "trade-offs"
+      ]
+    },
+    {
+      "id": "m22-l05",
+      "slug": "live-coding-interviews",
+      "title": "Live Coding Interviews",
+      "summary": "Building small pieces live and well: typed Python, async patterns, and talking while you code.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Solve a timed Python exercise with tests written as you go.",
+        "Narrate design choices and recover cleanly from mistakes."
+      ],
+      "topics": [
+        "live coding",
+        "Python fluency",
+        "tests"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-11"
+  ],
+  "assessmentId": "stage-6-assessment",
+  "milestoneIds": [
+    "capstone-launch"
+  ]
+}

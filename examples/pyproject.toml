@@ -1,0 +1,24 @@
+[project]
+name = "aiea-examples"
+version = "0.1.0"
+description = "Tested Python examples for AI Engineering Academy modules. Code lives in mNN/ (one directory per module); tests never call a paid API."
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "pyright>=1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.pyright]
+include = ["tests"]
+typeCheckingMode = "basic"

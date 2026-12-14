@@ -1,37 +1,454 @@
 [
-  { "id": "php-zend-engine", "handbookSlug": "php", "slug": "zend-engine-execution-model", "title": "The Zend Engine execution model", "summary": "How PHP turns source files into opcodes and executes a request, and why the lifecycle explains most performance surprises.", "tags": ["Zend Engine", "opcodes", "lifecycle", "OPcache"], "order": 1, "readingMinutes": 8 },
-  { "id": "php-types", "handbookSlug": "php", "slug": "type-system", "title": "PHP's type system in practice", "summary": "Coercion, strict types, unions, variance and the gaps static analysis has to fill.", "tags": ["types", "strict_types", "variance", "PHPStan"], "order": 2, "readingMinutes": 8 },
-  { "id": "php-objects", "handbookSlug": "php", "slug": "object-semantics", "title": "Object handles, references and cloning", "summary": "Why arrays copy, objects share, and references are almost never the tool you want.", "tags": ["objects", "references", "copy-on-write", "cloning"], "order": 3, "readingMinutes": 7 },
-  { "id": "php-modern", "handbookSlug": "php", "slug": "modern-language-features", "title": "Modern PHP language features", "summary": "Enums, readonly, match, attributes, property hooks and fibers — with the misuse modes.", "tags": ["enums", "readonly", "match", "attributes", "fibers"], "order": 4, "readingMinutes": 9 },
-  { "id": "php-errors", "handbookSlug": "php", "slug": "exceptions-and-errors", "title": "Exceptions, errors and failure design", "summary": "A practical hierarchy that separates programmer mistakes, domain failures and infrastructure faults.", "tags": ["exceptions", "Throwable", "retryability", "error design"], "order": 5, "readingMinutes": 8 },
-  { "id": "php-memory", "handbookSlug": "php", "slug": "memory-and-copy-on-write", "title": "Memory, arrays and copy-on-write", "summary": "What actually happens when you pass arrays around, and how to avoid accidental memory spikes.", "tags": ["memory", "arrays", "copy-on-write", "generators"], "order": 6, "readingMinutes": 7 },
-  { "id": "php-fpm", "handbookSlug": "php", "slug": "php-fpm-and-opcache", "title": "PHP-FPM, OPcache and the request lifecycle", "summary": "Process management, opcode caching and the configuration that determines throughput and failure behaviour.", "tags": ["PHP-FPM", "OPcache", "JIT", "process model"], "order": 7, "readingMinutes": 8 },
-  { "id": "php-static-analysis", "handbookSlug": "php", "slug": "static-analysis-phpstan", "title": "Static analysis with PHPStan", "summary": "How to reach level 8 without suppressing the signal, and what types cannot express.", "tags": ["PHPStan", "Larastan", "generics", "baseline"], "order": 8, "readingMinutes": 7 },
-
-  { "id": "laravel-lifecycle", "handbookSlug": "laravel", "slug": "request-lifecycle", "title": "The Laravel request lifecycle", "summary": "From public/index.php through the HTTP kernel, router, middleware and response — including where Octane differs.", "tags": ["kernel", "routing", "middleware", "Octane"], "order": 9, "readingMinutes": 8 },
-  { "id": "laravel-container", "handbookSlug": "laravel", "slug": "service-container", "title": "The service container", "summary": "Binding, resolution, contextual injection, singletons and the lifecycle traps they create.", "tags": ["container", "bindings", "singletons", "DI"], "order": 10, "readingMinutes": 8 },
-  { "id": "laravel-providers", "handbookSlug": "laravel", "slug": "service-providers", "title": "Service providers and bootstrapping", "summary": "Register versus boot, deferred providers and how package configuration actually reaches the app.", "tags": ["providers", "bootstrap", "packages", "registration"], "order": 11, "readingMinutes": 7 },
-  { "id": "laravel-eloquent", "handbookSlug": "laravel", "slug": "eloquent-internals", "title": "Eloquent internals", "summary": "Models, query builders, hydration, relationship loading and the identity map you do not have.", "tags": ["Eloquent", "hydration", "relationships", "N+1"], "order": 12, "readingMinutes": 9 },
-  { "id": "laravel-middleware", "handbookSlug": "laravel", "slug": "middleware-and-validation", "title": "Middleware, requests and validation", "summary": "The HTTP boundary: ordering, terminable middleware, form requests and authorization timing.", "tags": ["middleware", "validation", "form requests", "HTTP"], "order": 13, "readingMinutes": 7 },
-  { "id": "laravel-queues", "handbookSlug": "laravel", "slug": "queues-and-horizon", "title": "Queues, retries and Horizon", "summary": "How jobs are serialized, retried and failed — and what at-least-once delivery means for your handlers.", "tags": ["queues", "jobs", "Horizon", "retries"], "order": 14, "readingMinutes": 8 },
-  { "id": "laravel-events", "handbookSlug": "laravel", "slug": "events-and-listeners", "title": "Events, listeners and model events", "summary": "Synchronous versus queued listeners, transaction ordering and the danger of silent side effects.", "tags": ["events", "listeners", "model events", "transactions"], "order": 15, "readingMinutes": 7 },
-  { "id": "laravel-testing", "handbookSlug": "laravel", "slug": "testing-laravel", "title": "Testing Laravel applications", "summary": "Feature versus unit tests, database isolation, factories, time travel and HTTP assertions that catch real bugs.", "tags": ["Pest", "PHPUnit", "factories", "database testing"], "order": 16, "readingMinutes": 8 },
-
-  { "id": "db-modeling", "handbookSlug": "database", "slug": "relational-modeling", "title": "Relational modelling for real domains", "summary": "Keys, constraints, normalisation and the deliberate denormalisations that keep a domain honest.", "tags": ["schema", "constraints", "normalisation", "keys"], "order": 17, "readingMinutes": 9 },
-  { "id": "db-indexes", "handbookSlug": "database", "slug": "indexing-strategies", "title": "Indexing strategies", "summary": "B-tree mechanics, composite column order, covering indexes and the write cost of reading faster.", "tags": ["indexes", "B-tree", "composite", "covering"], "order": 18, "readingMinutes": 8 },
-  { "id": "db-transactions", "handbookSlug": "database", "slug": "transactions-and-isolation", "title": "Transactions and isolation levels", "summary": "ACID in practice: what each isolation level prevents, what it allows, and what it costs.", "tags": ["transactions", "ACID", "isolation", "MVCC"], "order": 19, "readingMinutes": 9 },
-  { "id": "db-locking", "handbookSlug": "database", "slug": "row-locking-and-deadlocks", "title": "Row locking and deadlocks", "summary": "FOR UPDATE, SKIP LOCKED, lock ordering and how to design retries that actually converge.", "tags": ["locking", "deadlocks", "SKIP LOCKED", "retries"], "order": 20, "readingMinutes": 8 },
-  { "id": "db-plans", "handbookSlug": "database", "slug": "query-plans", "title": "Reading query plans", "summary": "EXPLAIN ANALYZE without superstition: scans, joins, estimates, buffers and the queries worth fixing.", "tags": ["EXPLAIN", "planner", "statistics", "performance"], "order": 21, "readingMinutes": 8 },
-  { "id": "db-n-plus-one", "handbookSlug": "database", "slug": "n-plus-one", "title": "The N+1 query problem", "summary": "Why ORMs make it easy, how to detect it in tests and production, and the fixes that scale.", "tags": ["N+1", "eager loading", "ORM", "query budget"], "order": 22, "readingMinutes": 7 },
-  { "id": "db-migrations", "handbookSlug": "database", "slug": "migrations-safely", "title": "Migrations without downtime", "summary": "Expand-and-contract, online index creation, backfills and the migration that locks a busy table.", "tags": ["migrations", "zero downtime", "backfill", "locking"], "order": 23, "readingMinutes": 8 },
-  { "id": "db-postgres", "handbookSlug": "database", "slug": "postgres-specific-features", "title": "PostgreSQL features worth using", "summary": "JSONB, partial and expression indexes, generated columns, advisory locks and row-level security.", "tags": ["PostgreSQL", "JSONB", "RLS", "advisory locks"], "order": 24, "readingMinutes": 9 },
-
-  { "id": "arch-modular", "handbookSlug": "architecture", "slug": "modular-monolith", "title": "The modular monolith", "summary": "Why a single deployable with enforced boundaries beats premature services for most products.", "tags": ["monolith", "modules", "boundaries", "deployment"], "order": 25, "readingMinutes": 8 },
-  { "id": "arch-domain", "handbookSlug": "architecture", "slug": "domain-boundaries", "title": "Finding domain boundaries", "summary": "Bounded contexts, invariants and the seams that make future extraction cheap without splitting transactions today.", "tags": ["DDD", "bounded context", "invariants", "seams"], "order": 26, "readingMinutes": 9 },
-  { "id": "arch-tenancy", "handbookSlug": "architecture", "slug": "multi-tenancy-strategies", "title": "Multi-tenancy strategies", "summary": "Shared schema, schema-per-tenant and database-per-tenant — with the enforcement each one demands.", "tags": ["multi-tenancy", "isolation", "RLS", "operations"], "order": 27, "readingMinutes": 9 },
-  { "id": "arch-idempotency", "handbookSlug": "architecture", "slug": "idempotency-design", "title": "Idempotency by design", "summary": "Keys, deduplication stores, exactly-once illusions and the retry semantics your API should promise.", "tags": ["idempotency", "retries", "webhooks", "deduplication"], "order": 28, "readingMinutes": 8 },
-  { "id": "arch-caching", "handbookSlug": "architecture", "slug": "caching-strategies", "title": "Caching without lying", "summary": "Cache-aside, invalidation, stampedes and the staleness budgets a product can actually tolerate.", "tags": ["cache", "invalidation", "Redis", "staleness"], "order": 29, "readingMinutes": 8 },
-  { "id": "arch-observability", "handbookSlug": "architecture", "slug": "observability", "title": "Observability that answers questions", "summary": "Structured logs, metrics and traces organised around the questions on-call actually asks.", "tags": ["logging", "metrics", "tracing", "alerting"], "order": 30, "readingMinutes": 8 },
-  { "id": "arch-api", "handbookSlug": "architecture", "slug": "api-contract-design", "title": "API contracts that age well", "summary": "Versioning, error envelopes, pagination, idempotency and compatibility as a product promise.", "tags": ["API", "versioning", "errors", "pagination"], "order": 31, "readingMinutes": 8 },
-  { "id": "arch-production", "handbookSlug": "architecture", "slug": "production-readiness", "title": "Production readiness", "summary": "The checklist that separates a demo from a system you can operate: backups, limits, runbooks and rollback.", "tags": ["production", "runbooks", "backups", "rollback"], "order": 32, "readingMinutes": 9 }
+  {
+    "id": "python-execution-model",
+    "handbookSlug": "python",
+    "slug": "execution-model",
+    "title": "The Python execution model",
+    "summary": "From source file to bytecode to the evaluation loop — and why the loop explains most Python performance surprises.",
+    "tags": [
+      "bytecode",
+      "interpreter",
+      "GIL"
+    ],
+    "order": 1,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "python-type-system",
+    "handbookSlug": "python",
+    "slug": "type-system",
+    "title": "Python's type system in practice",
+    "summary": "Annotations, generics and Protocol: what pyright proves, what the runtime ignores, and where Pydantic takes over.",
+    "tags": [
+      "types",
+      "Protocol",
+      "generics",
+      "pyright"
+    ],
+    "order": 2,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "python-data-model",
+    "handbookSlug": "python",
+    "slug": "data-model",
+    "title": "Dataclasses, dunders and iterators",
+    "summary": "The data-model protocol: equality, representation, iteration and context managers as the language's real extensibility points.",
+    "tags": [
+      "dataclasses",
+      "dunder methods",
+      "iterators"
+    ],
+    "order": 3,
+    "readingMinutes": 7,
+    "status": "outline"
+  },
+  {
+    "id": "python-async-model",
+    "handbookSlug": "python",
+    "slug": "async-model",
+    "title": "Asyncio: tasks, TaskGroup and cancellation",
+    "summary": "Structured concurrency in asyncio: owned tasks, cooperative cancellation, timeouts and backpressure.",
+    "tags": [
+      "asyncio",
+      "TaskGroup",
+      "cancellation"
+    ],
+    "order": 4,
+    "readingMinutes": 9,
+    "status": "outline"
+  },
+  {
+    "id": "python-exceptions",
+    "handbookSlug": "python",
+    "slug": "exceptions-and-context-managers",
+    "title": "Exceptions and context managers",
+    "summary": "Failure design in Python: exception groups, cleanup guarantees and when to raise, chain or suppress.",
+    "tags": [
+      "exceptions",
+      "context managers",
+      "__exit__"
+    ],
+    "order": 5,
+    "readingMinutes": 7,
+    "status": "outline"
+  },
+  {
+    "id": "python-pydantic",
+    "handbookSlug": "python",
+    "slug": "pydantic-v2",
+    "title": "Pydantic v2 models",
+    "summary": "Runtime validation at boundaries: strict models, error mapping and the boundary discipline Pydantic rewards.",
+    "tags": [
+      "Pydantic",
+      "validation",
+      "BaseModel"
+    ],
+    "order": 6,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "python-testing",
+    "handbookSlug": "python",
+    "slug": "testing-with-pytest",
+    "title": "Testing Python with pytest",
+    "summary": "Fixtures, parametrize, async tests and property-based testing — suites that stay fast and honest.",
+    "tags": [
+      "pytest",
+      "fixtures",
+      "Hypothesis"
+    ],
+    "order": 7,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "python-tooling",
+    "handbookSlug": "python",
+    "slug": "tooling-uv-ruff-pyright",
+    "title": "uv, ruff and pyright",
+    "summary": "The three-tool workflow: reproducible environments, lint/format, and type checking you can defend in review.",
+    "tags": [
+      "uv",
+      "ruff",
+      "pyright"
+    ],
+    "order": 8,
+    "readingMinutes": 7,
+    "status": "outline"
+  },
+  {
+    "id": "fastapi-asgi-lifespan",
+    "handbookSlug": "fastapi",
+    "slug": "asgi-and-lifespan",
+    "title": "ASGI, lifespan and app state",
+    "summary": "The contract under FastAPI and where startup/shutdown work belongs — plus what must never live on app.state.",
+    "tags": [
+      "ASGI",
+      "lifespan",
+      "app.state"
+    ],
+    "order": 9,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "fastapi-dependency-injection",
+    "handbookSlug": "fastapi",
+    "slug": "dependency-injection",
+    "title": "Dependency injection without magic",
+    "summary": "Depends as explicit composition: sub-dependencies, yield teardown and test overrides.",
+    "tags": [
+      "Depends",
+      "yield dependencies",
+      "overrides"
+    ],
+    "order": 10,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "fastapi-validation-errors",
+    "handbookSlug": "fastapi",
+    "slug": "validation-and-errors",
+    "title": "Validation and error contracts",
+    "summary": "One error envelope for validation, domain and infrastructure failures — with stable codes clients can branch on.",
+    "tags": [
+      "error contracts",
+      "validation",
+      "problem details"
+    ],
+    "order": 11,
+    "readingMinutes": 7,
+    "status": "outline"
+  },
+  {
+    "id": "fastapi-sqlalchemy-async",
+    "handbookSlug": "fastapi",
+    "slug": "sqlalchemy-async",
+    "title": "SQLAlchemy 2 async sessions",
+    "summary": "Engines, pools and session-per-operation: transaction boundaries that match the business promise.",
+    "tags": [
+      "SQLAlchemy",
+      "AsyncSession",
+      "transactions"
+    ],
+    "order": 12,
+    "readingMinutes": 9,
+    "status": "outline"
+  },
+  {
+    "id": "fastapi-alembic",
+    "handbookSlug": "fastapi",
+    "slug": "alembic-migrations",
+    "title": "Alembic migrations that do not lock the table",
+    "summary": "Expand-and-contract, concurrent index builds and downgrade paths for live Postgres tables.",
+    "tags": [
+      "Alembic",
+      "migrations",
+      "zero downtime"
+    ],
+    "order": 13,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "fastapi-auth-tenancy",
+    "handbookSlug": "fastapi",
+    "slug": "auth-and-tenancy",
+    "title": "Auth and tenant scoping in FastAPI",
+    "summary": "Tokens, capability dependencies and tenant context that survives into background jobs.",
+    "tags": [
+      "auth",
+      "tenant scoping",
+      "capabilities"
+    ],
+    "order": 14,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "fastapi-streaming-sse",
+    "handbookSlug": "fastapi",
+    "slug": "streaming-and-sse",
+    "title": "Streaming responses and SSE",
+    "summary": "Token-by-token responses with Server-Sent Events: keepalive, disconnect handling and honest backpressure.",
+    "tags": [
+      "SSE",
+      "streaming",
+      "disconnect"
+    ],
+    "order": 15,
+    "readingMinutes": 7,
+    "status": "outline"
+  },
+  {
+    "id": "llm-tokens-sampling",
+    "handbookSlug": "llm-agents",
+    "slug": "tokens-and-sampling",
+    "title": "Tokens, sampling and context windows",
+    "summary": "The budgets every feature lives inside: counting tokens, setting sampling per task, and designing for the window.",
+    "tags": [
+      "tokens",
+      "temperature",
+      "context window"
+    ],
+    "order": 16,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "llm-structured-outputs",
+    "handbookSlug": "llm-agents",
+    "slug": "structured-outputs",
+    "title": "Structured outputs and tool calling",
+    "summary": "Schemas the model must obey, validated into Pydantic — and tool contracts your code owns end to end.",
+    "tags": [
+      "structured outputs",
+      "tool calling",
+      "JSON schema"
+    ],
+    "order": 17,
+    "readingMinutes": 9,
+    "status": "outline"
+  },
+  {
+    "id": "llm-caching-retries",
+    "handbookSlug": "llm-agents",
+    "slug": "prompt-caching-retries",
+    "title": "Prompt caching, retries and fallbacks",
+    "summary": "Cacheable prefixes, bounded retries with jitter, and provider fallback without duplicate side effects.",
+    "tags": [
+      "prompt caching",
+      "retries",
+      "fallbacks"
+    ],
+    "order": 18,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "llm-context-engineering",
+    "handbookSlug": "llm-agents",
+    "slug": "context-engineering",
+    "title": "Context engineering and prompt versioning",
+    "summary": "Assembling instructions, examples and retrieved data as versioned, reviewed, tested artefacts.",
+    "tags": [
+      "context assembly",
+      "prompt versioning",
+      "golden set"
+    ],
+    "order": 19,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "llm-embeddings-pgvector",
+    "handbookSlug": "llm-agents",
+    "slug": "embeddings-and-pgvector",
+    "title": "Embeddings and pgvector search",
+    "summary": "Similarity search in Postgres: indexes, metadata filters and tenant isolation inside the query.",
+    "tags": [
+      "pgvector",
+      "HNSW",
+      "similarity"
+    ],
+    "order": 20,
+    "readingMinutes": 9,
+    "status": "outline"
+  },
+  {
+    "id": "llm-ingestion-chunking",
+    "handbookSlug": "llm-agents",
+    "slug": "ingestion-and-chunking",
+    "title": "Ingestion, OCR and chunking",
+    "summary": "From PDF or scan to retrievable chunks: extraction choices, chunk sizing and incremental re-indexing.",
+    "tags": [
+      "OCR",
+      "chunking",
+      "ingestion"
+    ],
+    "order": 21,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "llm-agent-loop",
+    "handbookSlug": "llm-agents",
+    "slug": "agent-loop",
+    "title": "The agent loop: state, budgets, stop conditions",
+    "summary": "The hand-rolled loop every framework compiles to — with budgets that end runaway runs cheaply.",
+    "tags": [
+      "agent loop",
+      "budgets",
+      "stop conditions"
+    ],
+    "order": 22,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "llm-mcp-tools",
+    "handbookSlug": "llm-agents",
+    "slug": "mcp-and-tool-design",
+    "title": "MCP and designing tools models can use",
+    "summary": "Servers, clients, auth — and the descriptions and errors that make tools work first time.",
+    "tags": [
+      "MCP",
+      "tool design",
+      "tools/call"
+    ],
+    "order": 23,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "prod-evals-judges",
+    "handbookSlug": "ai-production",
+    "slug": "evals-and-judges",
+    "title": "Evals, LLM judges and calibration",
+    "summary": "Error analysis first, deterministic checks second, calibrated judges third — measurement you can gate merges on.",
+    "tags": [
+      "evals",
+      "LLM judges",
+      "calibration"
+    ],
+    "order": 24,
+    "readingMinutes": 9,
+    "status": "outline"
+  },
+  {
+    "id": "prod-rag-vs-finetuning",
+    "handbookSlug": "ai-production",
+    "slug": "prompting-rag-finetuning",
+    "title": "Prompting vs RAG vs fine-tuning",
+    "summary": "Three levers with three cost shapes: choosing on evidence, not fashion, with the eval that proves it.",
+    "tags": [
+      "fine-tuning",
+      "RAG",
+      "prompting"
+    ],
+    "order": 25,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "prod-observability",
+    "handbookSlug": "ai-production",
+    "slug": "observability",
+    "title": "Logs, traces and cost accounting",
+    "summary": "Structured logs, OpenTelemetry spans and per-tenant token spend: seeing an AI request end to end.",
+    "tags": [
+      "OpenTelemetry",
+      "structured logs",
+      "cost accounting"
+    ],
+    "order": 26,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "prod-agent-security",
+    "handbookSlug": "ai-production",
+    "slug": "agent-security",
+    "title": "Prompt injection and agent security",
+    "summary": "Direct and indirect injection, exfiltration paths, least-privilege tools and sandboxing that holds.",
+    "tags": [
+      "prompt injection",
+      "least privilege",
+      "sandboxing"
+    ],
+    "order": 27,
+    "readingMinutes": 9,
+    "status": "outline"
+  },
+  {
+    "id": "prod-deployment",
+    "handbookSlug": "ai-production",
+    "slug": "deployment",
+    "title": "Docker, Dokploy and AWS basics",
+    "summary": "Images built from the lockfile, CI that gates on evals, and a single-host deploy with an AWS shape that fits.",
+    "tags": [
+      "Docker",
+      "Dokploy",
+      "AWS",
+      "GitHub Actions"
+    ],
+    "order": 28,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "prod-open-weight",
+    "handbookSlug": "ai-production",
+    "slug": "open-weight-models",
+    "title": "Open-weight models, vLLM and quantisation",
+    "summary": "Serving your own models: licences, throughput, KV cache and the quality/memory/speed trade of fewer bits.",
+    "tags": [
+      "vLLM",
+      "quantisation",
+      "open weights"
+    ],
+    "order": 29,
+    "readingMinutes": 8,
+    "status": "outline"
+  },
+  {
+    "id": "prod-readiness",
+    "handbookSlug": "ai-production",
+    "slug": "production-readiness",
+    "title": "Production readiness for AI services",
+    "summary": "The checklist that separates a demo from a system: budgets, fallbacks, eval gates, rollback and runbooks.",
+    "tags": [
+      "production readiness",
+      "runbooks",
+      "rollback"
+    ],
+    "order": 30,
+    "readingMinutes": 8,
+    "status": "outline"
+  }
 ]

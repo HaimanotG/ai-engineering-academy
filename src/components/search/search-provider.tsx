@@ -239,12 +239,12 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                     <Command.Item
                       value="suggested:start"
                       onSelect={() =>
-                        go("/learn/foundations/modern-php/php-execution-model")
+                        go("/learn/python-foundations/execution-model-and-tooling/interpreter-and-bytecode")
                       }
                       className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-[12.5px] text-foreground-muted outline-none transition-colors data-[selected=true]:bg-surface-2 data-[selected=true]:text-foreground"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-accent" />
-                      Start Module 01 · The PHP execution model
+                      Start Module 01 · The interpreter and bytecode
                     </Command.Item>
                     <Command.Item
                       value="suggested:labs"

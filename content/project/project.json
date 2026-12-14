@@ -1,656 +1,478 @@
 {
-  "name": "RetailOS",
-  "tagline": "Multi-tenant inventory and procurement platform",
-  "overview": "RetailOS is the project you build across the entire academy. It is a multi-tenant inventory and procurement platform for retail operators: product catalog, stock ledgers, purchase orders, goods receiving, supplier integrations, reporting and audit. The domain is intentionally unglamorous. Inventory is where correctness matters: quantities are money, reservations are concurrency, and a duplicated purchase order is a real business loss.\n\nYou start with a plain PHP domain to learn the language, then introduce Laravel and a database, then add authentication, tenancy, background work, integrations and observability. Every stage adds one production concern. By the final capstone you will have a system you can explain end to end — not a tutorial CRUD app, but a defensible backend with explicit invariants, tests, ADRs and operational runbooks.",
+  "name": "RetailOS Copilot",
+  "tagline": "AI service for a multi-tenant inventory and procurement platform",
+  "overview": "RetailOS Copilot is the AI service you build across the entire academy, attached to RetailOS — the multi-tenant inventory and procurement platform from the sister backend course. Copilot adds three capabilities to that platform: extracting structured data from supplier invoices, answering questions over company documents with citations, and drafting purchase orders through an approval-gated agent.\n\nYou start with plain Python: execution model, types, async and tests against a typed inventory domain. Then the service becomes a production FastAPI application with tenant-safe data access. Only then do models arrive — first as budgeted API calls, then retrieval over pgvector, then agents with tools, durability and human approval. Every stage adds one production concern, and the final capstone is a deployed system with an eval report and ADRs you can defend. The domain is deliberately unglamorous: invoices, stock and purchase orders are where correctness, cost and trust actually hurt.",
   "stack": [
     {
-      "name": "PHP",
-      "version": "8.4+",
-      "purpose": "Runtime and language. Strict types, readonly classes, enums, property hooks."
+      "name": "Python",
+      "version": "3.13+",
+      "purpose": "Runtime and language. Typed, async-first service code with a strict test suite."
     },
     {
-      "name": "Laravel",
-      "version": "12",
-      "purpose": "HTTP kernel, container, Eloquent, queues, validation, testing."
+      "name": "uv",
+      "version": "pinned via lockfile",
+      "purpose": "Environments, dependency resolution and reproducible builds for every module's examples."
     },
     {
-      "name": "PostgreSQL",
-      "version": "17",
-      "purpose": "Primary datastore. Transactions, row locks, partial indexes, JSONB."
+      "name": "FastAPI",
+      "version": "pinned in examples/",
+      "purpose": "HTTP layer: ASGI routing, dependency injection, lifespan and SSE streaming."
     },
     {
-      "name": "Redis",
-      "version": "7",
-      "purpose": "Cache, rate limiting, locks and queue backend in production."
+      "name": "Pydantic v2",
+      "version": "pinned in examples/",
+      "purpose": "Boundary validation for API payloads, provider responses and tool arguments."
     },
     {
-      "name": "Laravel Horizon",
-      "version": "5",
-      "purpose": "Queue supervision, retries and failed-job visibility."
+      "name": "PostgreSQL + pgvector",
+      "version": "16+",
+      "purpose": "Transactional store and vector index for tenant-scoped retrieval."
     },
     {
-      "name": "Pest",
-      "version": "4",
-      "purpose": "Feature and unit testing with a readable, expressive API."
+      "name": "SQLAlchemy 2 + Alembic",
+      "version": "pinned in examples/",
+      "purpose": "Async data access and expand-and-contract schema migrations."
     },
     {
-      "name": "PHPStan",
-      "version": "2",
-      "purpose": "Static analysis at level 8 with Larastan extensions."
+      "name": "pytest + Hypothesis",
+      "version": "pinned in examples/",
+      "purpose": "Unit, async, HTTP-mocked and property-based tests. No test calls a paid API."
     },
     {
-      "name": "Docker Compose",
-      "version": "2",
-      "purpose": "Reproducible local environment for app, database, Redis and mail."
+      "name": "Model providers",
+      "version": "behind one client layer",
+      "purpose": "Hosted LLM APIs first; open-weight serving with vLLM where the course measures it."
     },
     {
-      "name": "GitHub Actions",
+      "name": "Docker + GitHub Actions",
       "version": "—",
-      "purpose": "CI pipeline: static analysis, tests, migrations and image build."
+      "purpose": "Lockfile-built images and CI with lint, types, tests and the eval gate."
+    },
+    {
+      "name": "Dokploy on Hetzner",
+      "version": "—",
+      "purpose": "Single-host production deployment with TLS, secrets and rollback; AWS placement by ADR."
     }
   ],
   "architecture": {
-    "style": "Modular monolith",
-    "summary": "One deployable Laravel application with explicit module boundaries: Catalog, Inventory, Procurement, Identity, Reporting and Platform. Modules communicate through application services and domain events, never by reaching into each other's Eloquent models. The monolith is deliberate: transactions are local, refactoring is cheap and the operational surface stays small until scale proves otherwise.",
+    "style": "Modular AI service beside the platform",
+    "summary": "Copilot is a separate FastAPI service with explicit module boundaries: HTTP interface, application services (extraction, Q&A, purchasing agent), a typed domain layer (schemas, prompts, evals) and infrastructure adapters (Postgres/pgvector, model providers, queues, MCP servers). Prompts and eval sets are versioned artefacts in the repo, and every model call flows through one client layer that owns timeouts, retries, fallbacks and cost accounting. The platform of record stays where it is; Copilot reads and drafts, humans approve, systems of record commit.",
     "layers": [
       {
         "name": "Interface",
-        "description": "HTTP controllers, form requests, API resources, console commands and queued jobs.",
+        "description": "FastAPI routers, SSE streams, MCP servers and queue consumers.",
         "components": [
-          "Controllers",
-          "Requests",
-          "Resources",
-          "Commands",
-          "Jobs"
+          "Routers",
+          "SSE streaming",
+          "MCP servers",
+          "Job handlers"
         ]
       },
       {
         "name": "Application",
-        "description": "Use-case orchestration. Transaction boundaries, authorization checks and event dispatch.",
+        "description": "Use-case orchestration: extraction runs, cited Q&A, durable agent workflows with approval gates.",
         "components": [
-          "Actions",
-          "Services",
-          "DTOs",
-          "Policies",
-          "Listeners"
+          "Extraction service",
+          "Retrieval service",
+          "Agent workflows",
+          "Approval gate"
         ]
       },
       {
         "name": "Domain",
-        "description": "Entities, value objects, invariants and repository contracts. Framework-free where practical.",
+        "description": "Typed schemas, prompt templates with versions, tool contracts and evaluation artefacts.",
         "components": [
-          "Models",
-          "Value objects",
-          "Enums",
-          "Exceptions",
-          "Contracts"
+          "Pydantic schemas",
+          "Prompt templates",
+          "Tool contracts",
+          "Golden sets"
         ]
       },
       {
         "name": "Infrastructure",
-        "description": "Eloquent repositories, external supplier clients, mail, storage and cache adapters.",
+        "description": "Postgres/pgvector, model-provider clients, object storage, queues and observability.",
         "components": [
-          "Repositories",
-          "Clients",
-          "Adapters",
-          "Migrations",
-          "Seeders"
+          "pgvector index",
+          "Provider clients",
+          "Object storage",
+          "Traces and cost ledger"
         ]
       }
     ]
   },
   "milestones": [
     {
-      "id": "project-bootstrap",
+      "id": "python-tooling-bootstrap",
       "order": 1,
-      "title": "Bootstrap the RetailOS repository",
-      "summary": "Create the repository, tooling and framework-free PHP domain skeleton.",
-      "description": "Establish the project before adding framework features: a clean repository, a documented local environment, strict static analysis and a test runner. The first domain code is plain PHP so the language is learned without framework magic.",
-      "stageSlug": "foundations",
+      "title": "Bootstrap the Python toolchain",
+      "summary": "A uv project with ruff, pyright and pytest that a fresh clone can run in one command.",
+      "description": "Establish the RetailOS Copilot repository before any feature code: pyproject.toml with pinned tooling, a lockfile, ruff and pyright configurations, and the first pytest suite. Every later module builds on this foundation being boring and reproducible.",
+      "stageSlug": "python-foundations",
       "moduleSlugs": [
-        "modern-php",
-        "composer-ecosystem"
+        "execution-model-and-tooling",
+        "testing-python"
       ],
       "acceptanceCriteria": [
-        "A fresh clone can run the test suite with a single documented command.",
-        "PHPStan runs at level 8 with zero ignored errors in domain code.",
-        "The inventory domain has Pest tests covering Money, Quantity, SKU and stock invariants."
+        "A fresh clone runs pytest, ruff and pyright green with uv sync.",
+        "The lockfile is committed; environments reproduce exactly.",
+        "No test in the suite touches a network or a paid API."
       ],
       "deliverables": [
-        "README with setup steps",
-        "composer.json with pinned tooling",
-        "tests/ domain suite"
+        "pyproject.toml + uv.lock",
+        "ruff/pyright config",
+        "Initial pytest suite"
       ]
     },
     {
-      "id": "catalog-schema",
+      "id": "typed-inventory-domain",
       "order": 2,
-      "title": "Design the product catalog schema",
-      "summary": "Model products, variants, categories and supplier references with real constraints.",
-      "description": "Translate the catalog into a relational schema: stable identifiers, natural keys, soft deletion policy, category trees and supplier SKUs. Constraints belong in the database, not only in validation.",
-      "stageSlug": "database-api",
+      "title": "Port the inventory domain to typed Python",
+      "summary": "Money, Quantity, SKU and stock movements as typed, tested domain models.",
+      "description": "Translate the RetailOS inventory domain into Python: frozen dataclasses for values, Protocol for repositories, Pydantic only at boundaries. The domain is framework-free so its invariants can be tested at full speed.",
+      "stageSlug": "python-foundations",
       "moduleSlugs": [
-        "relational-database"
+        "types-and-data-model"
       ],
       "acceptanceCriteria": [
-        "Every table has a primary key, documented ownership and a deletion policy.",
-        "Unique constraints prevent duplicate SKUs within a tenant.",
-        "Migrations run forward and backward cleanly on an empty database."
+        "pyright reports no errors in domain code at the project's strictness.",
+        "Domain invariants (non-negative stock, valid SKU) are unrepresentable or loudly rejected.",
+        "Boundary schemas reject malformed payloads with useful errors."
       ],
       "deliverables": [
-        "Migration set",
-        "ER diagram",
-        "Schema documentation"
-      ]
-    },
-    {
-      "id": "inventory-schema",
-      "order": 3,
-      "title": "Build the stock ledger schema",
-      "summary": "Model stock as an append-only ledger with derived balances and reservations.",
-      "description": "Stock is not a single mutable number. Model movements as immutable facts, balances as a derived read model, and reservations with explicit expiry. This is the schema that every later concurrency decision depends on.",
-      "stageSlug": "database-api",
-      "moduleSlugs": [
-        "relational-database",
-        "transactions-concurrency"
-      ],
-      "acceptanceCriteria": [
-        "Stock movements are append-only and include a reason and source reference.",
-        "Balances are reproducible from movements with a single documented query.",
-        "Reservation expiry is represented explicitly, not inferred from deleted rows."
-      ],
-      "deliverables": [
-        "Ledger migrations",
-        "Balance query/view",
+        "Domain package",
+        "Repository protocol + in-memory fake",
         "Invariant tests"
       ]
     },
     {
-      "id": "auth-orgs",
+      "id": "concurrent-supplier-sync",
+      "order": 3,
+      "title": "Sync suppliers concurrently, within limits",
+      "summary": "A rate-limited async sync that isolates per-supplier failures and respects provider limits.",
+      "description": "Fan out to many suppliers with TaskGroup, bound concurrency with semaphores, enforce per-attempt and per-operation timeouts, and produce a run summary that separates success, retryable failure and hard failure.",
+      "stageSlug": "python-foundations",
+      "moduleSlugs": [
+        "async-python"
+      ],
+      "acceptanceCriteria": [
+        "Concurrency stays inside the configured rate limit under load.",
+        "One supplier's failure never cancels or corrupts the others' results.",
+        "Cancellation leaves no orphan tasks or half-applied writes."
+      ],
+      "deliverables": [
+        "Async sync service",
+        "Rate-limit policy",
+        "Failure-isolation tests"
+      ]
+    },
+    {
+      "id": "fastapi-service-skeleton",
       "order": 4,
-      "title": "Authentication and organisation tenancy",
-      "summary": "Add authenticated users, organisations and tenant scoping.",
-      "description": "Introduce identity and tenancy with a deliberate boundary: every tenant-owned record carries an organisation identifier, and every query is scoped by it. Authentication answers who; tenancy answers where.",
-      "stageSlug": "advanced-architecture",
+      "title": "Ship the FastAPI service skeleton",
+      "summary": "Routers, DI, lifespan and one error contract — the honest HTTP shell of RetailOS Copilot.",
+      "description": "Stand up the ASGI service: domain-shaped routers, explicit dependencies, lifespan-managed clients, generated OpenAPI you would defend, and SSE streaming ready for model output.",
+      "stageSlug": "fastapi",
       "moduleSlugs": [
-        "authentication",
-        "multi-tenancy"
+        "fastapi-core"
       ],
       "acceptanceCriteria": [
-        "Unauthenticated requests to protected routes return 401 consistently.",
-        "A user can belong to more than one organisation with distinct roles.",
-        "Cross-tenant reads are impossible through the application layer and covered by tests."
+        "Handlers are thin; dependencies carry database, auth and settings.",
+        "Every error returns the single documented envelope with a stable code.",
+        "Shutdown drains cleanly with no leaked connections."
       ],
       "deliverables": [
-        "Auth endpoints",
-        "Organisation membership schema",
-        "Tenant scope tests"
+        "FastAPI app",
+        "Error contract",
+        "OpenAPI review"
       ]
     },
     {
-      "id": "roles-permissions",
+      "id": "tenant-safe-data-layer",
       "order": 5,
-      "title": "Implement roles and permissions",
-      "summary": "Enforce authorisation at the policy boundary, not in controllers.",
-      "description": "Define roles for owner, admin, buyer, warehouse operator and viewer. Encode permissions as capabilities, map them to policies, and test the permission matrix as data rather than as scattered conditionals.",
-      "stageSlug": "advanced-architecture",
+      "title": "Make the data layer tenant-safe",
+      "summary": "Async SQLAlchemy with tenant scoping, idempotent writes and queued background work.",
+      "description": "All persistence flows through tenant-aware repositories; mutating endpoints accept idempotency keys; slow work moves to a queue whose jobs restore tenant context explicitly. The lab attacks this milestone from the outside.",
+      "stageSlug": "fastapi",
       "moduleSlugs": [
-        "authorization"
+        "data-sqlalchemy",
+        "auth-tenancy-background-work"
       ],
       "acceptanceCriteria": [
-        "Policies gate every state-changing endpoint.",
-        "A parameterised test covers each role against each protected action.",
-        "Permission failures return 403 with a stable error code."
+        "Cross-tenant access fails at the repository layer and is covered by tests.",
+        "Replaying a submission with the same idempotency key returns the original result.",
+        "Queued jobs carry tenant context and fail loudly without it."
       ],
       "deliverables": [
-        "Roles/permissions migration",
-        "Policies",
-        "Matrix test suite"
+        "Repositories + migrations",
+        "Idempotency store",
+        "Queue workers",
+        "Tenant-isolation tests"
       ]
     },
     {
-      "id": "catalog-api",
+      "id": "invoice-extraction",
       "order": 6,
-      "title": "Ship the catalog API",
-      "summary": "Build paginated, filterable product and category endpoints.",
-      "description": "Implement the first real API surface: list, show, create and update products with validation, consistent error envelopes, pagination and eager-loaded relationships. No N+1 queries.",
-      "stageSlug": "database-api",
+      "title": "Extract supplier invoices within budget",
+      "summary": "Structured-output extraction with caching, bounded retries and a measured cost per invoice.",
+      "description": "Call model providers behind one internal interface: streaming where useful, strict Pydantic outputs, prompt caching on stable prefixes, retries within a total budget, and fallback routing that preserves the caller's contract.",
+      "stageSlug": "llm-engineering",
       "moduleSlugs": [
-        "eloquent",
-        "rest-api-design"
+        "model-behaviour",
+        "model-apis"
       ],
       "acceptanceCriteria": [
-        "List endpoints support filtering, sorting and cursor or page pagination.",
-        "Query count is asserted in tests; no endpoint exceeds its budget.",
-        "API errors follow one documented envelope with stable codes."
+        "Extraction accuracy meets the golden-set bar at a stated cost per invoice.",
+        "Latency p95 stays inside the lab budget; timeouts are per-attempt and total.",
+        "Provider failures map to retryable vs terminal outcomes, never raw leaks."
       ],
       "deliverables": [
-        "Controllers and requests",
-        "API resources",
-        "Feature tests",
-        "OpenAPI notes"
+        "Model client layer",
+        "Invoice schema",
+        "Cost/latency report"
       ]
     },
     {
-      "id": "procurement-api",
+      "id": "golden-set-evals",
       "order": 7,
-      "title": "Build the purchase order API",
-      "summary": "Create, submit and receive purchase orders with domain invariants.",
-      "description": "Purchase orders move through draft, submitted, partially received, received and cancelled. Transitions are explicit domain operations, not arbitrary status updates from a controller.",
-      "stageSlug": "database-api",
+      "title": "Version prompts against a golden set",
+      "summary": "Context assembly as code: versioned prompts gated by 30 honest examples.",
+      "description": "Prompts live in git as templates with versions. A 30-example golden set with deterministic checks scores every change; merges require a before/after verdict, not a feeling.",
+      "stageSlug": "llm-engineering",
       "moduleSlugs": [
-        "eloquent",
-        "rest-api-design",
-        "transactions-concurrency"
+        "context-engineering-and-first-evals"
       ],
       "acceptanceCriteria": [
-        "Only legal state transitions are possible; illegal ones throw domain exceptions.",
-        "Order totals are computed from line items in one place.",
-        "Submitting an order and reserving stock happen in one transaction."
+        "Every production prompt has a version and a changelog entry.",
+        "The golden set covers the known error classes, not just happy paths.",
+        "A prompt change that regresses the set does not ship."
       ],
       "deliverables": [
-        "Purchase order endpoints",
-        "State transition tests",
-        "Domain exceptions"
+        "Prompt templates + versions",
+        "Golden set",
+        "Scoring harness"
       ]
     },
     {
-      "id": "stock-reservations",
+      "id": "cited-qa-retrieval",
       "order": 8,
-      "title": "Make stock reservations concurrency-safe",
-      "summary": "Prevent overselling under concurrent requests using explicit locking.",
-      "description": "Reserve stock with row-level locks or optimistic versioning, prove the behaviour with parallel tests, and document the isolation level and retry policy. This milestone is about correctness under contention.",
-      "stageSlug": "advanced-architecture",
+      "title": "Answer from documents, with citations",
+      "summary": "pgvector retrieval over ingested supplier documents, measured before and after.",
+      "description": "Ingest PDFs and scans incrementally, embed and index in pgvector with tenant filters, then improve retrieval — hybrid search, reranking, rewriting — reporting recall@k and MRR at each step. Answers cite chunks or abstain.",
+      "stageSlug": "retrieval",
       "moduleSlugs": [
-        "transactions-concurrency",
-        "queues"
+        "embeddings-and-pgvector",
+        "ingestion",
+        "retrieval-quality"
       ],
       "acceptanceCriteria": [
-        "Two concurrent reservations for the last unit cannot both succeed.",
-        "Deadlocks are retried with bounded backoff and observable metrics.",
-        "A load test demonstrates the invariant under at least 20 concurrent workers."
+        "recall@k and MRR are reported before/after each retrieval change.",
+        "Every factual claim in an answer traces to a retrieved chunk.",
+        "Another tenant's documents are unreachable through search or filters."
       ],
       "deliverables": [
-        "Reservation service",
-        "Concurrency tests",
-        "Runbook note on lock ordering"
+        "Ingestion pipeline",
+        "Vector index",
+        "Cited Q&A endpoint",
+        "Metrics report"
       ]
     },
     {
-      "id": "audit-log",
+      "id": "agent-from-scratch",
       "order": 9,
-      "title": "Add an audit log",
-      "summary": "Record who changed what, when and from where.",
-      "description": "Append-only audit records for sensitive actions: stock adjustments, order transitions, permission changes and supplier configuration. Audit writing must not be silently skipped on failure.",
-      "stageSlug": "advanced-architecture",
+      "title": "Build the purchasing agent by hand",
+      "summary": "A framework-free agent loop with state, budgets and honest failure exits.",
+      "description": "Implement the loop yourself: typed messages, validated tool calls, a persisted transcript, and distinct budget-exhaustion exits. This is the reference implementation every framework later gets compared against.",
+      "stageSlug": "agents",
       "moduleSlugs": [
-        "events",
-        "observability"
+        "agent-loop-from-scratch"
       ],
       "acceptanceCriteria": [
-        "Sensitive mutations produce an audit record with actor, tenant and correlation ID.",
-        "Audit records cannot be updated or deleted through the application.",
-        "Audit writes are covered by tests including failure behaviour."
+        "Runs terminate with a named reason: done, budget, or unrecoverable error.",
+        "Tool arguments are validated before any execution.",
+        "A full run can be replayed from its transcript for debugging."
       ],
       "deliverables": [
-        "Audit table and writer",
-        "Event listeners",
-        "Retention policy"
+        "Agent loop",
+        "Tool registry",
+        "Transcript replay"
       ]
     },
     {
-      "id": "notifications",
+      "id": "approval-gated-purchase-orders",
       "order": 10,
-      "title": "Notify operators asynchronously",
-      "summary": "Send email and in-app notifications through queued jobs.",
-      "description": "Move notification work off the request path. Use queued jobs with retries, idempotency keys and a dead-letter path. Notifications are a product feature and an operational signal.",
-      "stageSlug": "advanced-architecture",
+      "title": "Gate purchase orders behind human approval",
+      "summary": "Durable agent runs that pause before irreversible actions and resume cleanly.",
+      "description": "Rebuild the agent on a durable framework: checkpointed state, resumable runs, and an approval step before a purchase order is placed — with the approver, inputs and decision in an audit trail.",
+      "stageSlug": "agents",
       "moduleSlugs": [
-        "queues",
-        "events"
+        "frameworks-and-durability"
       ],
       "acceptanceCriteria": [
-        "No HTTP request sends mail synchronously.",
-        "Failed notifications retry with backoff and surface in Horizon.",
-        "Duplicate events do not produce duplicate notifications."
+        "Killing the process mid-run resumes without duplicating side effects.",
+        "No purchase order is placed without a recorded human approval.",
+        "Rejection returns the run to the agent with the reason attached."
       ],
       "deliverables": [
-        "Notification classes",
-        "Queued listeners",
-        "Retry/failure tests"
+        "LangGraph workflow",
+        "Approval gate",
+        "Audit trail"
       ]
     },
     {
-      "id": "goods-receiving",
+      "id": "inventory-mcp-server",
       "order": 11,
-      "title": "Implement goods receiving",
-      "summary": "Receive stock against purchase order lines with partial deliveries.",
-      "description": "Receiving is where procurement meets the ledger. Support partial receipts, over-receipt policy, discrepancy reasons and a single transaction that updates order state and posts stock movements.",
-      "stageSlug": "database-api",
+      "title": "Expose inventory as MCP tools",
+      "summary": "An authenticated MCP server whose tools a model can call correctly the first time.",
+      "description": "Publish stock levels, supplier lead times and draft purchase orders as MCP tools. Descriptions are written for a model reader; errors tell the model what to do next; every invocation is authenticated and logged.",
+      "stageSlug": "agents",
       "moduleSlugs": [
-        "transactions-concurrency",
-        "eloquent"
+        "mcp-and-tool-design"
       ],
       "acceptanceCriteria": [
-        "Partial and over-receipts follow the documented policy.",
-        "A receipt updates order lines, order status and stock in one transaction.",
-        "Discrepancies require a reason and appear in reporting."
+        "A fresh agent calls the tools correctly without per-tool prompt hacks.",
+        "Unauthenticated or wrongly-scoped calls are rejected and logged.",
+        "Tool errors produce recovery instead of retries against the same mistake."
       ],
       "deliverables": [
-        "Receiving endpoint",
-        "Receipt schema",
-        "Discrepancy report query"
+        "MCP server",
+        "Tool descriptions",
+        "Invocation audit log"
       ]
     },
     {
-      "id": "procurement-integrations",
+      "id": "agent-security-review",
       "order": 12,
-      "title": "Integrate with supplier systems",
-      "summary": "Pull supplier catalogues and push purchase orders over unreliable networks.",
-      "description": "Build an anti-corruption layer around supplier APIs. Handle timeouts, partial failures, rate limits and schema drift. Persist raw payloads for replay and reconciliation.",
-      "stageSlug": "distributed-systems",
+      "title": "Red-team the agent and close the holes",
+      "summary": "Direct and indirect injection against your own agent, documented and fixed.",
+      "description": "Attack the Module 15 agent with planted instructions in documents and tool outputs. Fix by least privilege, sandboxing and approval gates — then re-run the attacks and publish the before/after.",
+      "stageSlug": "agents",
       "moduleSlugs": [
-        "caching-integrations",
-        "distributed-reliability"
+        "agent-security"
       ],
       "acceptanceCriteria": [
-        "Supplier responses are validated before entering the domain.",
-        "Transient failures retry; permanent failures are quarantined with context.",
-        "Raw payloads are stored for audit and replay."
+        "Red-team cases are documented with severity and reproduction steps.",
+        "Exploitable injection paths are closed or gated by human approval.",
+        "Least-privilege scoping is provable from tool credentials, not intentions."
       ],
       "deliverables": [
-        "Supplier client",
-        "DTO mapping layer",
-        "Replay command"
+        "Red-team report",
+        "Hardening changes",
+        "Regression attacks in tests"
       ]
     },
     {
-      "id": "modular-monolith",
+      "id": "eval-gate",
       "order": 13,
-      "title": "Enforce module boundaries",
-      "summary": "Turn the modular monolith from a diagram into an enforced structure.",
-      "description": "Organise code by module, define public contracts and add an architectural test that fails when one module reaches into another's internals.",
-      "stageSlug": "advanced-architecture",
+      "title": "Gate merges on eval scores",
+      "summary": "Error analysis, calibrated judges and a CI gate that blocks regressions.",
+      "description": "Turn the golden set into a system: error classes from real failures, deterministic checks, a judge calibrated against human labels, and a GitHub Actions gate with explicit regression thresholds.",
+      "stageSlug": "production",
       "moduleSlugs": [
-        "domain-architecture"
+        "evals"
       ],
       "acceptanceCriteria": [
-        "Each module exposes a small public surface; internals are not imported across modules.",
-        "Architecture tests fail on boundary violations.",
-        "Cross-module workflows use application services or domain events."
+        "Judge-human agreement is measured and meets the stated bar.",
+        "A deliberately regressed prompt fails CI with a readable diff.",
+        "Thresholds and their rationale are documented in the repo."
       ],
       "deliverables": [
-        "Module directory structure",
-        "Contract interfaces",
-        "Architecture test"
+        "Eval datasets",
+        "Calibrated judge",
+        "CI eval gate"
       ]
     },
     {
-      "id": "quality-gates",
+      "id": "production-deployment",
       "order": 14,
-      "title": "Install quality gates in CI",
-      "summary": "Make the pipeline the definition of done.",
-      "description": "Add static analysis, formatting, unit and feature tests, migration checks and a coverage floor to CI. A pull request that fails a gate cannot merge.",
-      "stageSlug": "testing-production",
+      "title": "Deploy with observability attached",
+      "summary": "Docker image, CI pipeline, Dokploy on Hetzner, traces and cost accounting live.",
+      "description": "Ship the service from a lockfile-built image through GitHub Actions to Dokploy on Hetzner. Structured logs, OpenTelemetry traces and per-tenant token accounting go live with it, and the AWS placement decision is written down.",
+      "stageSlug": "production",
       "moduleSlugs": [
-        "testing",
-        "deployment"
-      ],
-      "acceptanceCriteria": [
-        "CI runs on every pull request and blocks merge on failure.",
-        "PHPStan level 8, Pint, Pest and migration checks are all required.",
-        "The suite finishes within a documented time budget."
-      ],
-      "deliverables": [
-        "GitHub Actions workflow",
-        "Makefile targets",
-        "Branch protection notes"
-      ]
-    },
-    {
-      "id": "security-hardening",
-      "order": 15,
-      "title": "Harden the application surface",
-      "summary": "Address the OWASP risks that actually apply to RetailOS.",
-      "description": "Review authentication, authorization, mass assignment, injection, SSRF, file uploads, rate limiting and secret handling. Record accepted risks explicitly.",
-      "stageSlug": "testing-production",
-      "moduleSlugs": [
-        "security",
-        "authorization"
-      ],
-      "acceptanceCriteria": [
-        "Every state-changing route is authorized and rate limited where appropriate.",
-        "Mass assignment is restricted by explicit validated DTOs.",
-        "Secrets are never committed; configuration fails fast when missing."
-      ],
-      "deliverables": [
-        "Security checklist",
-        "Threat model",
-        "Hardening commits"
-      ]
-    },
-    {
-      "id": "reporting",
-      "order": 16,
-      "title": "Build operational reporting",
-      "summary": "Deliver stock valuation, reorder suggestions and procurement spend.",
-      "description": "Reporting queries are read models. Design indexes for them, avoid loading whole tables into PHP, and make the cost of each report explicit.",
-      "stageSlug": "database-api",
-      "moduleSlugs": [
-        "performance",
-        "relational-database"
-      ],
-      "acceptanceCriteria": [
-        "Reports use aggregate SQL, not PHP-side aggregation.",
-        "Every report has an EXPLAIN plan reviewed for sequential scans.",
-        "Large reports are exportable without exhausting memory."
-      ],
-      "deliverables": [
-        "Report queries",
-        "Indexes",
-        "Export endpoint"
-      ]
-    },
-    {
-      "id": "deployment",
-      "order": 17,
-      "title": "Deploy to a production-like environment",
-      "summary": "Containerise the app and document a repeatable deployment.",
-      "description": "Build an immutable image, run migrations safely, configure workers and health checks, and write a rollback procedure. Deployment is a product feature.",
-      "stageSlug": "testing-production",
-      "moduleSlugs": [
-        "deployment"
-      ],
-      "acceptanceCriteria": [
-        "A tagged commit deploys without manual file edits.",
-        "Migrations are backward compatible for one release window.",
-        "Health, readiness and worker checks are monitored."
-      ],
-      "deliverables": [
-        "Dockerfile",
-        "Compose/production config",
-        "Deployment runbook"
-      ]
-    },
-    {
-      "id": "multi-tenant-hardening",
-      "order": 18,
-      "title": "Harden multi-tenant isolation",
-      "summary": "Prove that tenants cannot see or affect each other's data.",
-      "description": "Review every query path, add database-level protections where possible, and build a regression suite that attempts cross-tenant access for each resource.",
-      "stageSlug": "testing-production",
-      "moduleSlugs": [
-        "multi-tenancy",
-        "security"
-      ],
-      "acceptanceCriteria": [
-        "Every tenant-owned table has an organisation constraint or policy.",
-        "Cross-tenant access tests cover reads, writes and deletes.",
-        "Background jobs restore tenant context explicitly."
-      ],
-      "deliverables": [
-        "Tenant isolation test suite",
-        "Scope audit",
-        "Job context helper"
-      ]
-    },
-    {
-      "id": "idempotent-procurement",
-      "order": 19,
-      "title": "Make procurement idempotent",
-      "summary": "Survive retries and duplicate supplier callbacks without double-ordering.",
-      "description": "Introduce idempotency keys for order submission and supplier webhooks, deduplicate events, and store processed message IDs with a retention window.",
-      "stageSlug": "distributed-systems",
-      "moduleSlugs": [
-        "distributed-reliability",
-        "queues"
-      ],
-      "acceptanceCriteria": [
-        "Replaying the same submission returns the original result.",
-        "Duplicate webhooks are ignored and recorded.",
-        "Idempotency records have a documented retention policy."
-      ],
-      "deliverables": [
-        "Idempotency middleware",
-        "Processed-message store",
-        "Replay tests"
-      ]
-    },
-    {
-      "id": "analytics-scale",
-      "order": 20,
-      "title": "Scale reporting and analytics",
-      "summary": "Move heavy reads off the transactional path.",
-      "description": "Introduce read replicas, materialised views or a warehouse boundary for analytics. Keep the transactional database fast under reporting load.",
-      "stageSlug": "distributed-systems",
-      "moduleSlugs": [
-        "performance",
-        "caching-integrations"
-      ],
-      "acceptanceCriteria": [
-        "Analytical queries do not run against the primary during peak traffic.",
-        "Refresh strategy and staleness budget are documented.",
-        "Benchmarks show the transactional p95 is unaffected."
-      ],
-      "deliverables": [
-        "Read model",
-        "Refresh job",
-        "Benchmark results"
-      ]
-    },
-    {
-      "id": "observability",
-      "order": 21,
-      "title": "Instrument the system",
-      "summary": "Logs, metrics and traces that answer real operational questions.",
-      "description": "Add structured logs with correlation IDs, request and queue metrics, and traces across the request boundary. Define the alerts you would actually page on.",
-      "stageSlug": "testing-production",
-      "moduleSlugs": [
-        "observability"
-      ],
-      "acceptanceCriteria": [
-        "Every request and job carries a correlation ID into logs.",
-        "Dashboards cover latency, error rate, queue depth and failed jobs.",
-        "At least three alerts have documented thresholds and runbooks."
-      ],
-      "deliverables": [
-        "Structured logging config",
-        "Metrics/dashboard definitions",
-        "Alert runbooks"
-      ]
-    },
-    {
-      "id": "production-hardening",
-      "order": 22,
-      "title": "Run a production readiness review",
-      "summary": "Audit the system against a real launch checklist.",
-      "description": "Review backups and restore drills, failure modes, rate limits, data retention, on-call ownership and rollback. Fix the gaps you find rather than documenting them away.",
-      "stageSlug": "final-project",
-      "moduleSlugs": [
-        "production-hardening",
         "observability",
-        "security"
+        "shipping"
       ],
       "acceptanceCriteria": [
-        "A restore from backup has been performed and timed.",
-        "Known single points of failure are listed with mitigation or accepted risk.",
-        "The on-call runbook covers the top five failure scenarios."
+        "A tagged commit deploys without manual edits; rollback is rehearsed.",
+        "Any AI request can be reconstructed from logs and traces.",
+        "Cost anomalies alert before they become surprise bills."
       ],
       "deliverables": [
-        "Readiness review",
-        "Restore drill notes",
-        "On-call runbook"
+        "Dockerfile + CI",
+        "Dokploy deployment",
+        "Dashboards/alerts",
+        "AWS placement ADR"
       ]
     },
     {
-      "id": "capstone",
-      "order": 23,
-      "title": "Ship the RetailOS capstone",
-      "summary": "Deliver the complete platform with documentation and a demo.",
-      "description": "Finish the product: a working deployment, seeded demo data, end-to-end procurement and inventory flows, documentation, ADRs and a recorded walkthrough explaining the architecture and its trade-offs.",
-      "stageSlug": "final-project",
+      "id": "capstone-launch",
+      "order": 15,
+      "title": "Launch the RetailOS Copilot capstone",
+      "summary": "Extraction, cited Q&A and the approval-gated agent as one defended portfolio system.",
+      "description": "Integrate every capability behind the deployed service, run the full eval suite against the release build, and publish the ADRs and eval report. The capstone is complete when a stranger can run it, measure it, and read why it is built this way.",
+      "stageSlug": "production",
       "moduleSlugs": [
-        "final-assessment",
-        "production-hardening"
+        "model-layer-literacy",
+        "capstone-and-hiring"
       ],
       "acceptanceCriteria": [
-        "A new user can complete a procurement-to-receipt flow in the deployed system.",
-        "The repository contains an architecture overview, ADR log and runbook.",
-        "You can defend every major technical decision in a 30-minute review."
+        "A new user can extract an invoice, ask a cited question, and approve a purchase order.",
+        "ADRs and the eval report defend the major decisions with numbers.",
+        "You can explain the whole system — and its known limits — in 30 minutes."
       ],
       "deliverables": [
-        "Deployed application",
-        "Demo dataset",
-        "Architecture documentation",
-        "Recorded walkthrough"
+        "Deployed release",
+        "ADR log",
+        "Eval report",
+        "Portfolio write-up"
       ]
     }
   ],
   "adrTemplates": [
     {
       "id": "adr-001",
-      "title": "Data isolation strategy for multi-tenancy",
-      "question": "Do we use a shared schema with tenant columns, schema-per-tenant, or database-per-tenant?",
-      "contextHint": "Consider number of tenants, isolation requirements, operational cost, migration complexity and noisy-neighbour risk.",
-      "decisionHint": "State the strategy, the enforcement mechanism and what is explicitly out of scope.",
-      "consequencesHint": "What becomes easier? What becomes harder? What failure mode do we accept?",
-      "alternativesHint": "List the rejected options and the reason each was insufficient."
+      "title": "Model provider and routing strategy",
+      "question": "Which providers and models serve which tasks, and how do we fall back?",
+      "contextHint": "Latency, cost per successful task, rate limits, data-residency needs and eval results per candidate.",
+      "decisionHint": "State the routing table, budgets and fallback behaviour as policy, not code accidents.",
+      "consequencesHint": "What becomes cheaper, what becomes fragile, and what you will measure monthly.",
+      "alternativesHint": "Single-provider simplicity vs multi-provider resilience — and what evidence would change the decision."
     },
     {
       "id": "adr-002",
-      "title": "Stock reservation concurrency model",
-      "question": "How do we prevent overselling when multiple requests reserve the same stock?",
-      "contextHint": "Expected concurrency, transaction length, deadlock risk, retry budget and user-visible behaviour.",
-      "decisionHint": "Choose row locks, optimistic versioning or a queue-serialised approach, with the exact isolation level.",
-      "consequencesHint": "Throughput impact, retry behaviour, monitoring needs and failure modes.",
-      "alternativesHint": "Compare the alternatives you tested, including measured results if available."
+      "title": "Prompting vs RAG vs fine-tuning",
+      "question": "For each AI feature, which lever carries the knowledge and the behaviour?",
+      "contextHint": "Data freshness, corpus size, behaviour stability, eval gaps and operational cost of each lever.",
+      "decisionHint": "Assign each feature a lever with the eval that justifies it.",
+      "consequencesHint": "Index maintenance, retraining cadence and the failure modes you accept.",
+      "alternativesHint": "What the rejected lever would have cost, and the measured reason you rejected it."
     },
     {
       "id": "adr-003",
-      "title": "Module boundaries in the monolith",
-      "question": "Where are the seams between Catalog, Inventory, Procurement and Identity?",
-      "contextHint": "Team structure, change frequency, transaction needs and the cost of a future extraction.",
-      "decisionHint": "Define each module's public contract and what other modules may not import.",
-      "consequencesHint": "Enforcement mechanism, duplication accepted, and how boundaries will be tested.",
-      "alternativesHint": "Why not microservices now? Why not one flat app namespace?"
+      "title": "Agent framework vs hand-rolled loop",
+      "question": "Where does a framework earn its place over the loop from Module 14?",
+      "contextHint": "Durability needs, approval gates, observability and how much magic you are willing to debug at 2 a.m.",
+      "decisionHint": "Name the boundary: framework for persistence/routing, hand-written code for tool contracts and budgets.",
+      "consequencesHint": "Lock-in, upgrade risk and the concepts every future maintainer must learn.",
+      "alternativesHint": "Staying hand-rolled, or adopting more of the framework — with the trigger that would flip the decision."
     },
     {
       "id": "adr-004",
-      "title": "Idempotency and retry strategy",
-      "question": "How do we make purchase order submission and supplier webhooks safe to retry?",
-      "contextHint": "Client retry behaviour, at-least-once delivery, duplicate cost and storage retention.",
-      "decisionHint": "Specify the idempotency key, storage, response replay and conflict behaviour.",
-      "consequencesHint": "Storage growth, cleanup policy, clock skew and edge cases.",
-      "alternativesHint": "Why not rely on database unique constraints alone?"
+      "title": "Eval gates and judge calibration",
+      "question": "What blocks a merge, and how much do we trust the judge that says so?",
+      "contextHint": "Golden-set coverage, deterministic checks available, judge-human agreement and regression tolerance.",
+      "decisionHint": "Set thresholds per error class with the rationale and the review cadence.",
+      "consequencesHint": "CI time, false alarms and the gaming behaviours a gate incentivises.",
+      "alternativesHint": "Human review of every change vs sampled review — and where the gate sits between them."
     },
     {
       "id": "adr-005",
-      "title": "Reporting and read scaling",
-      "question": "Where do heavy reports run, and how fresh must their data be?",
-      "contextHint": "Report frequency, data volume, acceptable staleness and impact on transactional p95.",
-      "decisionHint": "Choose replicas, materialised views or a warehouse boundary, with a refresh schedule.",
-      "consequencesHint": "Staleness budget, operational complexity, cost and failure handling.",
-      "alternativesHint": "Why not run reports directly against the primary with indexes?"
+      "title": "Deployment target: Dokploy on Hetzner vs AWS",
+      "question": "What runs where, and what would move it?",
+      "contextHint": "Workload shape (GPU? burst? compliance?), cost per month, operational hours and team familiarity.",
+      "decisionHint": "Place each component deliberately: app host, database, object storage, secrets.",
+      "consequencesHint": "Vendor lock-in, on-call burden and the migration path you are keeping open.",
+      "alternativesHint": "Managed-everything vs single-host simplicity — priced honestly, both directions."
     }
   ]
 }

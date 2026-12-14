@@ -136,6 +136,7 @@ interface ReferenceEntryFile {
   handbookSlug: string;
   slug: string;
   title: string;
+  status?: string;
 }
 
 interface CheatSheetFile {
@@ -143,6 +144,7 @@ interface CheatSheetFile {
   slug: string;
   title: string;
   file: string;
+  status?: string;
 }
 
 interface GlossaryFile {
@@ -300,7 +302,7 @@ for (const lab of labs) {
   }
   if (!lab.file) {
     fail(`Lab "${lab.slug}" has no file`);
-  } else {
+  } else if (lab.status === "available") {
     requireFile(`content/labs/${lab.file}`, `lab body ${lab.slug}`);
   }
 }
@@ -419,10 +421,12 @@ for (const entry of entries) {
   if (!handbookSlugs.has(entry.handbookSlug)) {
     fail(`Reference entry "${entry.id}" references unknown handbook "${entry.handbookSlug}"`);
   }
-  requireFile(
-    `content/reference/${entry.handbookSlug}/${entry.slug}.mdx`,
-    `reference body ${entry.handbookSlug}/${entry.slug}`,
-  );
+  if (entry.status === "available" || !entry.status) {
+    requireFile(
+      `content/reference/${entry.handbookSlug}/${entry.slug}.mdx`,
+      `reference body ${entry.handbookSlug}/${entry.slug}`,
+    );
+  }
 }
 
 /* ------------------------------- Cheat sheets ------------------------------ */
@@ -437,7 +441,7 @@ if (new Set(cheatsheets.map((sheet) => sheet.slug)).size !== cheatsheets.length)
 for (const sheet of cheatsheets) {
   if (!sheet.file) {
     fail(`Cheat sheet "${sheet.slug}" has no file`);
-  } else {
+  } else if (sheet.status === "available" || !sheet.status) {
     requireFile(`content/cheatsheets/${sheet.file}`, `cheat sheet body ${sheet.slug}`);
   }
 }

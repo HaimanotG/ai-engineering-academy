@@ -114,12 +114,12 @@ export function SearchPage() {
       {!query.trim() ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            ["Zend Engine", "How PHP compiles and executes code"],
-            ["PHP-FPM", "Process management and request lifecycle"],
-            ["copy-on-write", "Array value semantics and memory"],
-            ["N+1 queries", "The database performance trap"],
-            ["idempotency", "Safe retries in procurement workflows"],
-            ["row locking", "Concurrency and stock reservations"],
+            ["uv", "Environments, lockfiles and reproducible projects"],
+            ["TaskGroup", "Structured concurrency in asyncio"],
+            ["pgvector", "Vector search inside Postgres"],
+            ["structured outputs", "Schemas a model must obey"],
+            ["prompt injection", "When data tries to become instructions"],
+            ["recall@k", "The honesty metric for retrieval"],
           ].map(([term, description]) => (
             <button
               key={term}

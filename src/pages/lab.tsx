@@ -152,7 +152,7 @@ export function LabPage() {
                   id="lab-repo"
                   value={repoUrl}
                   onChange={(event) => setRepoUrl(event.target.value)}
-                  placeholder="https://github.com/you/retailos/pull/…"
+                  placeholder="https://github.com/you/retailos-copilot/pull/…"
                   className="mt-1"
                 />
               </div>

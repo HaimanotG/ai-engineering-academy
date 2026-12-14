@@ -1,240 +1,134 @@
 {
   "code": "Module 03",
   "number": 3,
-  "stageSlug": "foundations",
-  "slug": "laravel-architecture",
-  "title": "Laravel Architecture and Internals",
-  "summary": "What actually happens between the front controller and your controller — and how to use the container deliberately.",
-  "description": "This module removes the magic. You will follow the bootstrap sequence, inspect bindings and resolution, write providers, understand facade resolution and see where configuration and environment handling fit into the request lifecycle.",
-  "level": "intermediate",
-  "estimatedHours": 8,
-  "status": "available",
+  "stageSlug": "python-foundations",
+  "slug": "async-python",
+  "title": "Async Python",
+  "summary": "The asyncio event loop vs Node, TaskGroup, cancellation, timeouts and backpressure under load.",
+  "description": "Node gave you one event loop and a simple story. asyncio is the same story with more sharp edges: tasks are coroutines you must schedule, cancellation is cooperative, and a blocking call silently freezes every other coroutine on the loop. This module builds the asyncio model precisely — structured concurrency with TaskGroup, timeouts, semaphores — and applies it to a rate-limited concurrent supplier sync that cannot hammer an external API.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
   "prerequisites": [
-    "Module 01 — Modern PHP for Laravel Engineers",
-    "Module 02 — Composer and the PHP Ecosystem"
+    "Module 01 — Execution Model and Tooling",
+    "Module 02 — Types and Data Model"
   ],
   "objectives": [
-    "Trace Laravel's bootstrap sequence from public/index.php to the HTTP kernel.",
-    "Explain container resolution, contextual binding and lifecycle scopes.",
-    "Write providers that register and boot without hidden ordering dependencies.",
-    "Use facades and configuration with full knowledge of their resolution cost."
+    "Contrast the asyncio loop with Node's, including what 'non-blocking' really obligates you to do.",
+    "Use TaskGroup so concurrent work has one owner and one failure surface.",
+    "Apply timeouts, cancellation and semaphores as explicit policies, not accidents.",
+    "Move blocking work to threads/processes deliberately and prove the loop stays responsive."
   ],
   "topics": [
-    "Front controller",
-    "Bootstrap and kernels",
-    "Service container",
-    "Binding and resolution",
-    "Contextual and tagged bindings",
-    "Service providers",
-    "Facades",
-    "Configuration and environment",
-    "Octane lifecycle differences"
+    "Event loop",
+    "Coroutines and tasks",
+    "TaskGroup",
+    "Cancellation",
+    "Timeouts",
+    "Semaphores and rate limiting",
+    "Blocking calls",
+    "Threads and processes"
   ],
   "lessons": [
     {
       "id": "m03-l01",
-      "slug": "application-anatomy",
-      "title": "Laravel Application Anatomy",
-      "summary": "Map the directories, kernels, providers and bootstrap files to the responsibilities they actually own.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "event-loop-vs-node",
+      "title": "The Event Loop vs Node",
+      "summary": "Same shape, different obligations: scheduling, fairness and why one blocking call stalls everything.",
+      "durationMinutes": 50,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Identify which files participate in every request.",
-        "Distinguish framework, application and package responsibilities.",
-        "Navigate a large Laravel codebase by intent rather than directory name."
+        "Explain what the loop runs, in what order, when nothing awaits.",
+        "Demonstrate a blocking call stalling a heartbeat task — then remove it."
       ],
-      "file": "lesson-01.mdx",
-      "relatedConcepts": [
-        "front controller",
-        "bootstrap/app.php",
-        "providers",
-        "bootstrap cache",
-        "directory layout"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Application structure",
-          "url": "https://laravel.com/docs/structure"
-        },
-        {
-          "label": "Laravel — Lifecycle",
-          "url": "https://laravel.com/docs/lifecycle"
-        },
-        {
-          "label": "Laravel — Configuration",
-          "url": "https://laravel.com/docs/configuration"
-        },
-        {
-          "label": "Laravel — Deployment",
-          "url": "https://laravel.com/docs/deployment"
-        }
+      "topics": [
+        "event loop",
+        "coroutines",
+        "await",
+        "blocking calls"
       ]
     },
     {
       "id": "m03-l02",
-      "slug": "request-lifecycle",
-      "title": "The Request Lifecycle",
-      "summary": "Follow a request through index.php, the kernel, providers, middleware, routing and response handling.",
+      "slug": "taskgroup-and-cancellation",
+      "title": "TaskGroup and Structured Concurrency",
+      "summary": "Spawn child tasks that cannot outlive their parent, and cancel the tree cleanly on failure.",
       "durationMinutes": 50,
-      "status": "available",
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Trace the full request path with concrete breakpoints.",
-        "Explain where exceptions, middleware and terminators intervene.",
-        "Compare HTTP, console and queue entry points."
+        "Replace fire-and-forget create_task with TaskGroup scopes.",
+        "Propagate cancellation to children and observe cleanup in finally blocks."
       ],
-      "file": "lesson-02.mdx",
-      "relatedConcepts": [
-        "HTTP kernel",
-        "middleware pipeline",
-        "route model binding",
-        "exception rendering",
-        "queue worker"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Lifecycle",
-          "url": "https://laravel.com/docs/lifecycle"
-        },
-        {
-          "label": "Laravel — Middleware",
-          "url": "https://laravel.com/docs/middleware"
-        },
-        {
-          "label": "Laravel — Routing",
-          "url": "https://laravel.com/docs/routing"
-        },
-        {
-          "label": "Laravel — Errors and logging",
-          "url": "https://laravel.com/docs/errors"
-        }
+      "topics": [
+        "TaskGroup",
+        "structured concurrency",
+        "CancelledError"
       ]
     },
     {
       "id": "m03-l03",
-      "slug": "service-container",
-      "title": "The Service Container",
-      "summary": "Dependency injection as a resolution algorithm, including the edge cases that cause production surprises.",
+      "slug": "timeouts-semaphores-and-backpressure",
+      "title": "Timeouts, Semaphores and Backpressure",
+      "summary": "Bound concurrency and time as policy: asyncio.timeout, Semaphore, and queues between producers and consumers.",
       "durationMinutes": 50,
-      "status": "available",
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Explain autowiring and constructor resolution.",
-        "Use interfaces, contextual bindings and tagged services correctly.",
-        "Recognise singleton state leakage under Octane and workers."
+        "Bound parallel supplier calls with a semaphore sized from the provider limit.",
+        "Apply timeouts per attempt and per operation, with different jobs for each."
       ],
-      "file": "lesson-03.mdx",
-      "relatedConcepts": [
-        "autowiring",
-        "singleton",
-        "scoped bindings",
-        "contextual binding",
-        "service locator"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Service container",
-          "url": "https://laravel.com/docs/container"
-        },
-        {
-          "label": "Laravel — Octane",
-          "url": "https://laravel.com/docs/octane"
-        },
-        {
-          "label": "Laravel — Queues",
-          "url": "https://laravel.com/docs/queues"
-        },
-        {
-          "label": "Laravel source — Container",
-          "url": "https://github.com/laravel/framework/blob/12.x/src/Illuminate/Container/Container.php"
-        }
+      "topics": [
+        "asyncio.timeout",
+        "Semaphore",
+        "Queue",
+        "backpressure"
       ]
     },
     {
       "id": "m03-l04",
-      "slug": "service-providers",
-      "title": "Service Providers and Bootstrapping",
-      "summary": "Register, boot and defer without creating invisible coupling or ordering bugs.",
-      "durationMinutes": 45,
-      "status": "available",
+      "slug": "blocking-calls-threads-and-processes",
+      "title": "Blocking Calls, Threads and Processes",
+      "summary": "Finding blocking code (sync IO, CPU work, slow libraries) and choosing thread pool, process pool or rewrite.",
+      "durationMinutes": 50,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Separate registration from boot-time side effects.",
-        "Use deferred providers to reduce per-request cost.",
-        "Debug provider ordering and configuration access."
+        "Detect blocking calls with async debugging and careful measurement.",
+        "Offload to threads or processes with to_thread/run_in_executor correctly."
       ],
-      "file": "lesson-04.mdx",
-      "relatedConcepts": [
-        "register",
-        "boot",
-        "deferred providers",
-        "package discovery",
-        "publishing"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Service providers",
-          "url": "https://laravel.com/docs/providers"
-        },
-        {
-          "label": "Laravel — Package development",
-          "url": "https://laravel.com/docs/packages"
-        },
-        {
-          "label": "Laravel source — ServiceProvider",
-          "url": "https://github.com/laravel/framework/blob/12.x/src/Illuminate/Support/ServiceProvider.php"
-        },
-        {
-          "label": "Laravel source — ProviderRepository",
-          "url": "https://github.com/laravel/framework/blob/12.x/src/Illuminate/Foundation/ProviderRepository.php"
-        }
+      "topics": [
+        "run_in_executor",
+        "ThreadPoolExecutor",
+        "ProcessPoolExecutor",
+        "GIL"
       ]
     },
     {
       "id": "m03-l05",
-      "slug": "facades-and-config",
-      "title": "Facades, Configuration and Environment",
-      "summary": "Understand what facades resolve, what config caching changes and where environment access belongs.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "structuring-concurrent-sync",
+      "title": "Structuring a Concurrent Sync",
+      "summary": "Assemble the pieces into a rate-limited supplier sync with per-item failure isolation and a summary report.",
+      "durationMinutes": 55,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Explain facade root resolution and testability trade-offs.",
-        "Structure configuration for cacheability and deploy safety.",
-        "Keep environment access out of domain code."
+        "Sync many suppliers concurrently under a global rate limit.",
+        "Isolate one supplier's failure from the run's overall result."
       ],
-      "file": "lesson-05.mdx",
-      "relatedConcepts": [
-        "facade accessor",
-        "real-time facades",
-        "config cache",
-        "environment variables",
-        "secrets"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Facades",
-          "url": "https://laravel.com/docs/facades"
-        },
-        {
-          "label": "Laravel — Configuration",
-          "url": "https://laravel.com/docs/configuration"
-        },
-        {
-          "label": "Laravel — Deployment",
-          "url": "https://laravel.com/docs/deployment"
-        },
-        {
-          "label": "The Twelve-Factor App",
-          "url": "https://12factor.net/"
-        }
+      "topics": [
+        "rate limiting",
+        "fan-out/fan-in",
+        "partial failure"
       ]
     }
   ],
-  "labIds": [],
+  "labIds": [
+    "lab-2"
+  ],
   "assessmentId": "stage-1-assessment",
   "milestoneIds": [
-    "project-bootstrap"
+    "concurrent-supplier-sync"
   ]
 }

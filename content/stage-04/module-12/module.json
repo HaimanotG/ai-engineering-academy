@@ -1,0 +1,126 @@
+{
+  "code": "Module 12",
+  "number": 12,
+  "stageSlug": "retrieval",
+  "slug": "ingestion",
+  "title": "Ingestion",
+  "summary": "PDF and image parsing, OCR and multimodal models, chunking, and incremental re-indexing.",
+  "description": "Retrieval quality is decided at ingestion time. This module builds the pipeline: extracting text and layout from PDFs and images, using OCR or multimodal models where scans demand it, chunking documents around the questions users actually ask, and re-indexing incrementally so a changed invoice does not trigger a full corpus rebuild.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 11 — Embeddings and pgvector"
+  ],
+  "objectives": [
+    "Parse PDFs and images into text with structure preserved well enough to retrieve.",
+    "Choose OCR vs multimodal extraction by document type and measured accuracy.",
+    "Chunk by question shape, and store the metadata retrieval will filter on.",
+    "Re-index incrementally: detect changes, embed deltas, delete stale vectors."
+  ],
+  "topics": [
+    "PDF parsing",
+    "OCR",
+    "Multimodal models",
+    "Chunking",
+    "Incremental indexing",
+    "Document metadata"
+  ],
+  "lessons": [
+    {
+      "id": "m12-l01",
+      "slug": "pdf-and-document-parsing",
+      "title": "PDF and Document Parsing",
+      "summary": "Extracting text, tables and headings from real supplier PDFs — including the malformed ones.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Parse a supplier PDF into structured sections with provenance.",
+        "Handle scanned/image PDFs by routing them to OCR or a multimodal model."
+      ],
+      "topics": [
+        "PDF extraction",
+        "layout",
+        "tables"
+      ]
+    },
+    {
+      "id": "m12-l02",
+      "slug": "ocr-and-multimodal-models",
+      "title": "OCR and Multimodal Models",
+      "summary": "When pixels beat text layers: OCR pipelines vs vision models, costed per document.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Measure OCR accuracy on your invoice corpus against ground truth.",
+        "Pick OCR or multimodal extraction per document class with numbers."
+      ],
+      "topics": [
+        "OCR",
+        "multimodal",
+        "accuracy measurement"
+      ]
+    },
+    {
+      "id": "m12-l03",
+      "slug": "chunking-strategies",
+      "title": "Chunking Strategies",
+      "summary": "Fixed, recursive and structure-aware chunking — sized by the questions, with overlap where it earns its keep.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Chunk documents on section boundaries and keep source offsets.",
+        "Tune chunk size against retrieval recall on your benchmark questions."
+      ],
+      "topics": [
+        "chunking",
+        "overlap",
+        "source offsets"
+      ]
+    },
+    {
+      "id": "m12-l04",
+      "slug": "ingestion-pipeline-design",
+      "title": "The Ingestion Pipeline",
+      "summary": "Object storage to embeddings as a resumable pipeline: idempotent steps, manifests and failure isolation per document.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Design ingestion steps that can rerun without duplicating vectors.",
+        "Isolate one bad document's failure from the rest of the batch."
+      ],
+      "topics": [
+        "pipeline design",
+        "idempotent steps",
+        "manifests"
+      ]
+    },
+    {
+      "id": "m12-l05",
+      "slug": "incremental-reindexing",
+      "title": "Incremental Re-indexing",
+      "summary": "Content hashes, delta embedding and stale-vector deletion so the index tracks the corpus.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Detect changed documents by hash and re-embed only deltas.",
+        "Delete vectors for removed documents atomically with the source change."
+      ],
+      "topics": [
+        "content hashing",
+        "delta indexing",
+        "stale vectors"
+      ]
+    }
+  ],
+  "labIds": [],
+  "assessmentId": "stage-4-assessment",
+  "milestoneIds": [
+    "cited-qa-retrieval"
+  ]
+}

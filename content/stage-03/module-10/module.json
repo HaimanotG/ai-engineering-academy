@@ -1,239 +1,127 @@
 {
   "code": "Module 10",
   "number": 10,
-  "stageSlug": "advanced-architecture",
-  "slug": "domain-architecture",
-  "title": "Application and Domain Architecture",
-  "summary": "SOLID, DDD and clean architecture applied with judgment — including when not to use them.",
-  "description": "Architecture is the art of making change cheap. This module examines layering, dependency direction, domain boundaries, actions, services and repositories in the context of a modular monolith, with explicit trade-offs instead of dogma.",
-  "level": "advanced",
-  "estimatedHours": 10,
-  "status": "available",
+  "stageSlug": "llm-engineering",
+  "slug": "context-engineering-and-first-evals",
+  "title": "Context Engineering and First Evals",
+  "summary": "Instructions, examples, context assembly, prompt versioning — and a 30-example golden set.",
+  "description": "Prompts are code: they need structure, versioning and tests. This module treats context assembly as an engineering surface — system instructions, few-shot examples, retrieved data, each with a defined job — then versions prompts like code and measures every change against a golden set of 30 examples before it ships. This is the habit that separates prompt tweaking from LLM engineering.",
+  "level": "intermediate",
+  "estimatedHours": 7,
+  "status": "outline",
   "prerequisites": [
-    "Module 09 — Professional REST API Design"
+    "Module 08 — Model Behaviour",
+    "Module 09 — Model APIs"
   ],
-  "requiredAssessmentId": "stage-2-assessment",
   "objectives": [
-    "Apply SOLID principles without producing indirection for its own sake.",
-    "Identify aggregates, invariants and domain boundaries in RetailOS.",
-    "Choose between actions, services and repositories for a given use case.",
-    "Design a modular monolith with enforceable module boundaries."
+    "Assemble context from named parts with a stated purpose for each.",
+    "Version prompts in the repo like code, with changelogs a reviewer can diff.",
+    "Build a golden set of 30 examples covering the cases that matter.",
+    "Gate prompt changes on golden-set results before deployment."
   ],
   "topics": [
-    "SOLID",
-    "DDD building blocks",
-    "Aggregates and invariants",
-    "Clean and hexagonal architecture",
-    "Actions and application services",
-    "Repository trade-offs",
-    "Module boundaries",
-    "Architecture tests"
+    "Instructions",
+    "Few-shot examples",
+    "Context assembly",
+    "Prompt versioning",
+    "Golden sets",
+    "Code-based checks"
   ],
   "lessons": [
     {
       "id": "m10-l01",
-      "slug": "solid",
-      "title": "SOLID in Practical Laravel Code",
-      "summary": "Use the principles as heuristics for change, not as a folder taxonomy.",
+      "slug": "instructions-and-examples",
+      "title": "Instructions and Examples",
+      "summary": "Saying what to do, and showing it: few-shot examples that carry format, tone and edge cases prompts cannot state.",
       "durationMinutes": 45,
-      "status": "available",
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Recognise single-responsibility violations in controllers and models.",
-        "Apply dependency inversion at real seams.",
-        "Avoid speculative abstractions."
+        "Write instructions that survive paraphrasing by the model.",
+        "Select examples that cover the failure modes, not the happy path."
       ],
-      "file": "lesson-01.mdx",
-      "relatedConcepts": [
-        "single responsibility",
-        "open/closed",
-        "dependency inversion",
-        "Liskov substitution",
-        "cohesion"
-      ],
-      "references": [
-        {
-          "label": "Robert C. Martin — Principles of OOD",
-          "url": "http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod"
-        },
-        {
-          "label": "Laravel — Service container",
-          "url": "https://laravel.com/docs/container"
-        },
-        {
-          "label": "Martin Fowler — Inversion of control",
-          "url": "https://martinfowler.com/bliki/InversionOfControl.html"
-        },
-        {
-          "label": "Book — A Philosophy of Software Design",
-          "url": "https://web.stanford.edu/~ouster/cgi-bin/book.php"
-        }
+      "topics": [
+        "system instructions",
+        "few-shot",
+        "examples"
       ]
     },
     {
       "id": "m10-l02",
-      "slug": "ddd-blocks",
-      "title": "DDD Building Blocks",
-      "summary": "Entities, value objects, aggregates and domain services without ceremonial overhead.",
+      "slug": "context-assembly",
+      "title": "Context Assembly",
+      "summary": "Building the context window deliberately: retrieved chunks, user data, tool results — ordered, labelled, truncated on purpose.",
       "durationMinutes": 50,
-      "status": "available",
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Define aggregate boundaries around invariants.",
-        "Model value objects that encode domain rules.",
-        "Keep domain code independent of HTTP and Eloquent."
+        "Assemble context from labelled sections with a token budget.",
+        "Label untrusted retrieved text so instructions and data cannot be confused."
       ],
-      "file": "lesson-02.mdx",
-      "relatedConcepts": [
-        "entities",
-        "value objects",
-        "aggregates",
-        "invariants",
-        "domain services"
-      ],
-      "references": [
-        {
-          "label": "Martin Fowler — Anemic domain model",
-          "url": "https://martinfowler.com/bliki/AnemicDomainModel.html"
-        },
-        {
-          "label": "Martin Fowler — Value object",
-          "url": "https://martinfowler.com/bliki/ValueObject.html"
-        },
-        {
-          "label": "Laravel — Custom casts",
-          "url": "https://laravel.com/docs/eloquent-mutators#custom-casts"
-        },
-        {
-          "label": "Book — Domain-Driven Design Distilled",
-          "url": "https://www.oreilly.com/library/view/domain-driven-design-distilled/9780134434964/"
-        }
+      "topics": [
+        "context assembly",
+        "token budgets",
+        "untrusted content"
       ]
     },
     {
       "id": "m10-l03",
-      "slug": "clean-architecture",
-      "title": "Clean and Hexagonal Architecture",
-      "summary": "Control dependency direction while keeping Laravel's strengths.",
-      "durationMinutes": 45,
-      "status": "available",
+      "slug": "prompt-versioning",
+      "title": "Prompt Versioning",
+      "summary": "Prompts live in git with versions, templates and diffs — the review workflow that makes changes safe.",
+      "durationMinutes": 40,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Map ports and adapters onto Laravel components.",
-        "Decide where framework types are allowed.",
-        "Test domain logic without booting the framework."
+        "Template prompts with named slots and version identifiers.",
+        "Review a prompt diff the way you review a code diff."
       ],
-      "file": "lesson-03.mdx",
-      "relatedConcepts": [
-        "ports and adapters",
-        "dependency rule",
-        "hexagonal architecture",
-        "mapping tax",
-        "framework-free domain"
-      ],
-      "references": [
-        {
-          "label": "Alistair Cockburn — Hexagonal architecture",
-          "url": "https://alistair.cockburn.us/hexagonal-architecture/"
-        },
-        {
-          "label": "Martin Fowler — Presentation domain data layering",
-          "url": "https://martinfowler.com/bliki/PresentationDomainDataLayering.html"
-        },
-        {
-          "label": "Laravel — Service container",
-          "url": "https://laravel.com/docs/container"
-        },
-        {
-          "label": "Book — Get Your Hands Dirty on Clean Architecture",
-          "url": "https://www.packtpub.com/product/get-your-hands-dirty-on-clean-architecture/9781839211966"
-        }
+      "topics": [
+        "prompt templates",
+        "versioning",
+        "reviews"
       ]
     },
     {
       "id": "m10-l04",
-      "slug": "actions-services-repos",
-      "title": "Actions, Services and Repositories",
-      "summary": "Choose orchestration patterns based on lifecycle and transaction boundaries.",
-      "durationMinutes": 50,
-      "status": "available",
+      "slug": "golden-set-evals",
+      "title": "A 30-Example Golden Set",
+      "summary": "A small, fixed, representative eval set with expected outputs and code checks that run in seconds.",
+      "durationMinutes": 55,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Compare single-purpose actions with cohesive services.",
-        "Evaluate repository abstraction costs and benefits.",
-        "Place transaction boundaries at use-case edges."
+        "Curate 30 examples that represent real supplier invoices and questions.",
+        "Score outputs with deterministic checks before reaching for a judge."
       ],
-      "file": "lesson-04.mdx",
-      "relatedConcepts": [
-        "actions",
-        "application services",
-        "repositories",
-        "transaction boundaries",
-        "use cases"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Database transactions",
-          "url": "https://laravel.com/docs/database#database-transactions"
-        },
-        {
-          "label": "Martin Fowler — Repository",
-          "url": "https://martinfowler.com/eaaCatalog/repository.html"
-        },
-        {
-          "label": "Laravel — Service container",
-          "url": "https://laravel.com/docs/container"
-        },
-        {
-          "label": "Book — Patterns of Enterprise Application Architecture",
-          "url": "https://martinfowler.com/books/eaa.html"
-        }
+      "topics": [
+        "golden set",
+        "expected outputs",
+        "deterministic checks"
       ]
     },
     {
       "id": "m10-l05",
-      "slug": "modular-monolith",
-      "title": "Designing RetailOS as a Modular Monolith",
-      "summary": "Split by business capability, not by technical layer.",
-      "durationMinutes": 45,
-      "status": "available",
+      "slug": "measuring-prompt-changes",
+      "title": "Measuring Prompt Changes",
+      "summary": "Before/after on the golden set: what improved, what regressed, and the decision rule for shipping.",
+      "durationMinutes": 40,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Define module boundaries for catalog, inventory and procurement.",
-        "Enforce boundaries with namespaces and dependency rules.",
-        "Plan for extraction without premature microservices."
+        "Compare a prompt change on the golden set with a written verdict.",
+        "Revert changes that trade one failure class for a worse one."
       ],
-      "file": "lesson-05.mdx",
-      "relatedConcepts": [
-        "modular monolith",
-        "module boundaries",
-        "public contracts",
-        "table ownership",
-        "architecture tests"
-      ],
-      "references": [
-        {
-          "label": "Martin Fowler — Microservice premium",
-          "url": "https://martinfowler.com/bliki/MicroservicePremium.html"
-        },
-        {
-          "label": "Pest — Architecture testing",
-          "url": "https://pestphp.com/docs/arch-testing"
-        },
-        {
-          "label": "Laravel — Package development",
-          "url": "https://laravel.com/docs/packages"
-        },
-        {
-          "label": "Book — Monolith to Microservices",
-          "url": "https://samnewman.io/books/monolith-to-microservices/"
-        }
+      "topics": [
+        "before/after",
+        "regressions",
+        "ship criteria"
       ]
     }
   ],
   "labIds": [],
   "assessmentId": "stage-3-assessment",
   "milestoneIds": [
-    "modular-monolith"
+    "golden-set-evals"
   ]
 }

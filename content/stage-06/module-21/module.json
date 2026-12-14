@@ -1,0 +1,109 @@
+{
+  "code": "Module 21",
+  "number": 21,
+  "stageSlug": "production",
+  "slug": "model-layer-literacy",
+  "title": "Model Layer Literacy",
+  "summary": "Fine-tuning vs RAG vs prompting, open-weight models, vLLM, quantisation, and just enough PyTorch.",
+  "description": "Senior AI engineers are expected to know the layer below the API. This module draws the decision boundaries: when prompting suffices, when retrieval is the answer, and when fine-tuning earns its operational cost. Then the open-weight world: serving models with vLLM, quantisation trade-offs, and the PyTorch fundamentals underneath — enough to reason, not to become an ML researcher.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 08 — Model Behaviour",
+    "Module 13 — Retrieval Quality"
+  ],
+  "objectives": [
+    "Choose prompting, RAG or fine-tuning with explicit criteria and costs.",
+    "Serve an open-weight model with vLLM and measure throughput/latency.",
+    "Explain quantisation trade-offs in quality, memory and speed.",
+    "Read PyTorch code well enough to follow a fine-tuning run's essentials."
+  ],
+  "topics": [
+    "Fine-tuning",
+    "RAG vs prompting",
+    "Open-weight models",
+    "vLLM",
+    "Quantisation",
+    "PyTorch"
+  ],
+  "lessons": [
+    {
+      "id": "m21-l01",
+      "slug": "prompting-vs-rag-vs-fine-tuning",
+      "title": "Prompting vs RAG vs Fine-Tuning",
+      "summary": "Three levers, three cost shapes: teach behaviour, supply knowledge, or change weights — chosen on evidence.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Classify a requirement into the right lever with a cost estimate.",
+        "State the eval that would prove fine-tuning beat prompting."
+      ],
+      "topics": [
+        "fine-tuning",
+        "RAG",
+        "decision criteria"
+      ]
+    },
+    {
+      "id": "m21-l02",
+      "slug": "open-weight-models-and-vllm",
+      "title": "Open-Weight Models and vLLM",
+      "summary": "Licences, model choice and high-throughput serving: batching, KV cache and what vLLM actually buys.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Serve a small open-weight model behind an OpenAI-compatible endpoint.",
+        "Measure tokens/sec and time-to-first-token under load."
+      ],
+      "topics": [
+        "open weights",
+        "vLLM",
+        "serving"
+      ]
+    },
+    {
+      "id": "m21-l03",
+      "slug": "quantisation",
+      "title": "Quantisation",
+      "summary": "Fewer bits per weight: memory, speed and quality trade-offs, and when the savings are real.",
+      "durationMinutes": 40,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Compare a model at two precisions on quality and memory.",
+        "Decide if quantised serving fits your latency budget."
+      ],
+      "topics": [
+        "quantisation",
+        "INT8/INT4",
+        "memory"
+      ]
+    },
+    {
+      "id": "m21-l04",
+      "slug": "pytorch-essentials",
+      "title": "Just Enough PyTorch",
+      "summary": "Tensors, autograd and a training loop read end to end — the minimum needed to follow fine-tuning honestly.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Trace a minimal PyTorch training loop step by step.",
+        "Name the parts of a fine-tune config that change outcomes."
+      ],
+      "topics": [
+        "PyTorch",
+        "tensors",
+        "training loops"
+      ]
+    }
+  ],
+  "labIds": [],
+  "assessmentId": "stage-6-assessment",
+  "milestoneIds": [
+    "capstone-launch"
+  ]
+}

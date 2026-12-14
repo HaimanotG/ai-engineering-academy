@@ -668,7 +668,7 @@ export function ProjectPage() {
             </section>
             <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-2/40 p-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-[9px] font-semibold text-muted-foreground">
-                {initials("RetailOS Team")}
+                {initials("RetailOS Copilot Team")}
               </span>
               <p className="text-[10.5px] leading-relaxed text-muted-foreground">
                 Treat these as the project's living decision log.

@@ -1,22 +1,20 @@
 {
   "number": 2,
-  "slug": "database-api",
-  "title": "Database and API Engineering",
-  "shortTitle": "Data & API",
-  "tagline": "Design schemas, queries and HTTP contracts that survive real traffic and real change.",
-  "description": "The database is where backend correctness is won or lost. This stage covers PostgreSQL modelling, integrity, indexing and query plans, then builds professional API layers with Eloquent, Sanctum, policies, resources and versioning.",
+  "slug": "fastapi",
+  "title": "Production FastAPI",
+  "shortTitle": "FastAPI",
+  "tagline": "The FastAPI way: ASGI, dependency injection, async SQLAlchemy, and tenant-safe request handling.",
+  "description": "FastAPI looks simple until production asks questions: where does state live, what happens on shutdown, how do you scope every query to a tenant, and what does a duplicate request do to your data? This stage builds RetailOS Copilot's HTTP service the production way — explicit dependencies, async database access, and auth/tenancy enforced at the boundary. Concepts you already own from the Laravel academy are shown as differences, not re-taught.",
   "outcomes": [
-    "Model normalized PostgreSQL schemas with constraints that make invalid states unrepresentable.",
-    "Read query plans and design indexes for the access paths RetailOS actually uses.",
-    "Implement token authentication and tenancy-aware authorization.",
-    "Design stable REST contracts with pagination, filtering and explicit error semantics."
+    "Trace a request through ASGI, routing, dependencies and the response — and place lifespan work correctly.",
+    "Use SQLAlchemy 2 async sessions, transactions and Alembic migrations without N+1 surprises.",
+    "Enforce authentication, authorization and tenant scoping on every path, including background jobs.",
+    "Make writes idempotent and move slow work to a queue with explicit retry semantics."
   ],
-  "estimatedWeeks": 4,
+  "estimatedWeeks": 2,
   "moduleSlugs": [
-    "relational-database",
-    "eloquent",
-    "authentication",
-    "authorization",
-    "rest-api-design"
+    "fastapi-core",
+    "data-sqlalchemy",
+    "auth-tenancy-background-work"
   ]
 }

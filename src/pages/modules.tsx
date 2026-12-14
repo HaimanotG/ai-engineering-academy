@@ -55,7 +55,7 @@ export function ModulesPage() {
           All modules
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
-          The full RetailOS curriculum. Modules marked as outline have complete lesson
+          The full RetailOS Copilot curriculum. Modules marked as outline have complete lesson
           specifications, objectives and outcomes, but their lesson bodies are still being written.
         </p>
       </header>

@@ -37,9 +37,9 @@ export function ReferenceIndexPage() {
           Curated engineering handbooks
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
-          Four focused handbooks written for the problems RetailOS actually creates: the PHP runtime,
-          Laravel internals, database engineering and backend architecture. Not exhaustive API
-          documentation — the entries that change how you reason.
+          Four focused handbooks written for the problems RetailOS Copilot actually creates: the
+          Python runtime, FastAPI internals, LLM and agent engineering, and AI production. Not
+          exhaustive API documentation — the entries that change how you reason.
         </p>
         <div className="relative mt-5 max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -94,7 +94,10 @@ export function ReferenceIndexPage() {
               >
                 <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[12.5px] font-medium text-foreground">{entry.title}</p>
+                  <p className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-foreground">
+                    {entry.title}
+                    {entry.status !== "available" ? <Badge variant="muted">Outline</Badge> : null}
+                  </p>
                   <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">{entry.summary}</p>
                 </div>
                 <span className="hidden shrink-0 font-mono text-[9.5px] text-muted-foreground/70 sm:inline">
@@ -142,7 +145,10 @@ export function HandbookPage() {
               {String(index + 1).padStart(2, "0")}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[13.5px] font-medium text-foreground">{entry.title}</p>
+              <p className="flex flex-wrap items-center gap-2 text-[13.5px] font-medium text-foreground">
+                {entry.title}
+                {entry.status !== "available" ? <Badge variant="muted">Outline</Badge> : null}
+              </p>
               <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">{entry.summary}</p>
               <div className="mt-1.5 flex flex-wrap gap-1">
                 {entry.tags.slice(0, 5).map((tag) => (

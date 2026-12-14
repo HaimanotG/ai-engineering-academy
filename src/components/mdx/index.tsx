@@ -60,13 +60,17 @@ export function Callout({
   );
 }
 
-/* ---------------------------- Nest comparison ----------------------------- */
+/* ------------------------------ Comparison -------------------------------- */
 
-export function NestComparison({
+export function Comparison({
   title,
+  leftLabel,
+  rightLabel,
   children,
 }: {
   title?: string;
+  leftLabel?: string;
+  rightLabel?: string;
   children: ReactNode;
 }) {
   return (
@@ -76,11 +80,13 @@ export function NestComparison({
           <ArrowRight className="h-3 w-3 text-accent" />
         </span>
         <p className="text-[12px] font-semibold text-foreground">
-          {title ?? "Framework bridge"}
+          {title ?? "Side by side"}
         </p>
-        <span className="ml-auto rounded border border-border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide text-muted-foreground">
-          NestJS → Laravel
-        </span>
+        {leftLabel && rightLabel ? (
+          <span className="ml-auto rounded border border-border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide text-muted-foreground">
+            {`${leftLabel} → ${rightLabel}`}
+          </span>
+        ) : null}
       </div>
       <div className="grid divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
         {children}
@@ -89,41 +95,25 @@ export function NestComparison({
   );
 }
 
-function FrameworkPanel({
-  framework,
-  tone,
+export function ComparisonPanel({
+  label,
+  tone = "bg-accent",
   children,
 }: {
-  framework: string;
-  tone: string;
+  label: string;
+  tone?: string;
   children: ReactNode;
 }) {
   return (
     <div className="min-w-0 p-4">
       <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
         <span className={cn("h-1.5 w-1.5 rounded-full", tone)} />
-        {framework}
+        {label}
       </p>
       <div className="text-[13px] leading-relaxed text-foreground-muted [&_figure]:my-2 [&_p]:my-1.5 [&_pre]:text-[0.74rem]">
         {children}
       </div>
     </div>
-  );
-}
-
-export function NestPanel({ children }: { children: ReactNode }) {
-  return (
-    <FrameworkPanel framework="NestJS" tone="bg-[#e0234e]" >
-      {children}
-    </FrameworkPanel>
-  );
-}
-
-export function LaravelPanel({ children }: { children: ReactNode }) {
-  return (
-    <FrameworkPanel framework="Laravel" tone="bg-[#ff2d20]">
-      {children}
-    </FrameworkPanel>
   );
 }
 

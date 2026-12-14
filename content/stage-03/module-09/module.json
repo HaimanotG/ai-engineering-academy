@@ -1,0 +1,129 @@
+{
+  "code": "Module 09",
+  "number": 9,
+  "stageSlug": "llm-engineering",
+  "slug": "model-apis",
+  "title": "Model APIs",
+  "summary": "Provider SDKs, streaming, structured outputs, tool calling, prompt caching, retries and fallbacks.",
+  "description": "This module is the working toolkit for talking to models in production: SDK clients with timeouts you control, streaming responses to users, structured outputs you can trust, tool calling that round-trips through your code, prompt caching that cuts cost, and retries/fallbacks that respect the provider's rate limits. The lab puts it together: supplier-invoice extraction that must finish inside a stated cost and latency budget.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 08 — Model Behaviour"
+  ],
+  "objectives": [
+    "Call a provider SDK with explicit timeouts, streaming and error mapping.",
+    "Get structured outputs validated into Pydantic models, with a repair path when parsing fails.",
+    "Implement tool calling as a request/response contract your code owns.",
+    "Apply prompt caching, bounded retries and provider fallback without duplicate side effects."
+  ],
+  "topics": [
+    "Provider SDKs",
+    "Streaming",
+    "Structured outputs",
+    "Tool calling",
+    "Prompt caching",
+    "Retries and timeouts",
+    "Fallbacks and routing"
+  ],
+  "lessons": [
+    {
+      "id": "m09-l01",
+      "slug": "provider-sdks-and-streaming",
+      "title": "Provider SDKs and Streaming",
+      "summary": "Clients, async streaming and turning a token stream into a responsive UI and a cancellable operation.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Stream a completion asynchronously while propagating client disconnects.",
+        "Map provider errors to your own retryable/terminal taxonomy."
+      ],
+      "topics": [
+        "SDK clients",
+        "streaming",
+        "timeouts"
+      ]
+    },
+    {
+      "id": "m09-l02",
+      "slug": "structured-outputs",
+      "title": "Structured Outputs",
+      "summary": "Constraining a model to a schema, validating into Pydantic, and recovering when the payload still misses.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Extract invoice fields into a strict Pydantic model.",
+        "Retry with feedback or fail safely when validation cannot pass."
+      ],
+      "topics": [
+        "structured outputs",
+        "JSON schema",
+        "validation repair"
+      ]
+    },
+    {
+      "id": "m09-l03",
+      "slug": "tool-calling",
+      "title": "Tool Calling",
+      "summary": "The model asks, your code executes, the model continues: tool definitions, argument validation and error returns.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Define tools with schemas the model can fill correctly.",
+        "Return tool errors the model can act on instead of crashing the loop."
+      ],
+      "topics": [
+        "tool calls",
+        "tool results",
+        "argument validation"
+      ]
+    },
+    {
+      "id": "m09-l04",
+      "slug": "prompt-caching",
+      "title": "Prompt Caching",
+      "summary": "Reusing provider-side caches for stable prompt prefixes — where it saves money and where it changes nothing.",
+      "durationMinutes": 35,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Mark stable prompt prefixes for caching and measure hit rates.",
+        "Avoid caching volatile content that poisons the prefix."
+      ],
+      "topics": [
+        "prompt caching",
+        "cache discount",
+        "prefix design"
+      ]
+    },
+    {
+      "id": "m09-l05",
+      "slug": "retries-timeouts-fallbacks-routing",
+      "title": "Retries, Timeouts, Fallbacks and Routing",
+      "summary": "Bounded retries with jitter, per-attempt deadlines, and fallback to another model or provider without double-charging.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Retry only retryable failures, with a total budget across attempts.",
+        "Fall back providers while keeping the caller's contract unchanged."
+      ],
+      "topics": [
+        "jitter",
+        "retry budgets",
+        "provider fallback"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-4"
+  ],
+  "assessmentId": "stage-3-assessment",
+  "milestoneIds": [
+    "invoice-extraction"
+  ]
+}

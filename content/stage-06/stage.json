@@ -1,19 +1,22 @@
 {
   "number": 6,
-  "slug": "final-project",
-  "title": "Final Engineering Project",
-  "shortTitle": "Capstone",
-  "tagline": "Harden RetailOS, survive realistic incidents and defend the architecture you built.",
-  "description": "The final stage is an engineering review disguised as a course. You will harden the platform, respond to production incidents, investigate performance and security issues, and defend your decisions in a structured architecture review.",
+  "slug": "production",
+  "title": "Production and Hiring",
+  "shortTitle": "Production",
+  "tagline": "Evals as CI gates, observability that answers questions, deployment you can defend — and the capstone.",
+  "description": "The final stage turns RetailOS Copilot into a system you can operate and explain. Evals become a gate in CI with calibrated judges. Logs, traces and token accounting answer the questions on-call actually asks. The service ships in Docker through GitHub Actions to Dokploy on Hetzner, with AWS basics for the managed pieces. The capstone — plus ADRs, an eval report and interview practice — is the portfolio artifact.",
   "outcomes": [
-    "Run an architecture review and defend trade-offs with evidence.",
-    "Diagnose and mitigate realistic production incidents under uncertainty.",
-    "Complete a capstone implementation challenge against acceptance criteria.",
-    "Produce a release-readiness assessment for a multi-tenant financial-adjacent system."
+    "Run error analysis, build eval datasets, calibrate LLM judges and gate merges on eval results.",
+    "Instrument logs, traces and cost accounting so production behaviour is explainable.",
+    "Ship with Docker and GitHub Actions to Dokploy on Hetzner; place AWS managed services deliberately.",
+    "Finish, deploy and defend RetailOS Copilot as a portfolio capstone."
   ],
   "estimatedWeeks": 3,
   "moduleSlugs": [
-    "production-hardening",
-    "final-assessment"
+    "evals",
+    "observability",
+    "shipping",
+    "model-layer-literacy",
+    "capstone-and-hiring"
   ]
 }

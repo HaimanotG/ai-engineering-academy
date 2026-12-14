@@ -1,0 +1,111 @@
+{
+  "code": "Module 16",
+  "number": 16,
+  "stageSlug": "agents",
+  "slug": "mcp-and-tool-design",
+  "title": "MCP and Tool Design",
+  "summary": "MCP servers and clients, auth, and tool descriptions and errors a model can actually use.",
+  "description": "Tools are the agent's hands, and badly described tools are the top cause of agent failure. This module covers the Model Context Protocol: building MCP servers that expose RetailOS inventory, connecting clients with authentication, and the unglamorous craft of tool design — names, descriptions, argument schemas and error messages written for a model reader, not a human.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 14 — The Agent Loop from Scratch",
+    "Module 07 — Auth, Tenancy and Background Work"
+  ],
+  "objectives": [
+    "Stand up an MCP server exposing inventory tools over a real transport.",
+    "Authenticate MCP clients and scope tool access per caller.",
+    "Write tool descriptions and schemas a model fills correctly the first time.",
+    "Return errors that tell the model what to do next."
+  ],
+  "topics": [
+    "MCP servers",
+    "MCP clients",
+    "Authentication",
+    "Tool descriptions",
+    "Error messages",
+    "Tool contracts"
+  ],
+  "lessons": [
+    {
+      "id": "m16-l01",
+      "slug": "mcp-servers-and-clients",
+      "title": "MCP Servers and Clients",
+      "summary": "The protocol shape: capabilities, tools/list, tools/call — and a server/client pair over stdio and HTTP.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Implement an MCP server with two inventory tools.",
+        "Connect a client and call the tools end to end."
+      ],
+      "topics": [
+        "MCP",
+        "tools/list",
+        "tools/call"
+      ]
+    },
+    {
+      "id": "m16-l02",
+      "slug": "auth-for-mcp",
+      "title": "Auth for MCP",
+      "summary": "Who the caller is matters: authenticating clients, scoping tokens and auditing tool invocations.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Authenticate MCP calls and scope tools by caller.",
+        "Log every tool invocation with caller and arguments."
+      ],
+      "topics": [
+        "client auth",
+        "token scoping",
+        "audit logs"
+      ]
+    },
+    {
+      "id": "m16-l03",
+      "slug": "designing-tools-models-can-use",
+      "title": "Designing Tools Models Can Use",
+      "summary": "Granularity, naming and argument design: tools shaped for how models actually choose and call them.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Redesign a vague tool into one a model calls correctly unprompted.",
+        "Prefer few, composable tools over a spray of near-duplicates."
+      ],
+      "topics": [
+        "tool granularity",
+        "naming",
+        "argument schemas"
+      ]
+    },
+    {
+      "id": "m16-l04",
+      "slug": "tool-descriptions-and-errors",
+      "title": "Tool Descriptions and Errors",
+      "summary": "The description is documentation for a model; the error is its recovery manual. Write both like it.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Write descriptions with when-to-use and example-shaped guidance.",
+        "Return errors that state the problem and the corrective action."
+      ],
+      "topics": [
+        "descriptions",
+        "error messages",
+        "model recovery"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-8"
+  ],
+  "assessmentId": "stage-5-assessment",
+  "milestoneIds": [
+    "inventory-mcp-server"
+  ]
+}

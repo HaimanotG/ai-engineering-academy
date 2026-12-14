@@ -46,8 +46,8 @@ describe("stripMdx", () => {
 
 <Callout variant="note">A note</Callout>
 
-\`\`\`php
-echo "hi";
+\`\`\`python
+print("hi")
 \`\`\`
 
 A [link](https://example.com) and **bold** text.`;
@@ -67,8 +67,8 @@ A [link](https://example.com) and **bold** text.`;
 });
 
 describe("search index", () => {
-  it("finds authored lessons by content", () => {
-    const results = searchContent("OPcache");
+  it("finds lessons by content", () => {
+    const results = searchContent("pgvector");
 
     expect(results.length).toBeGreaterThan(0);
     expect(results.some((result) => result.type === "lesson" || result.type === "reference")).toBe(
@@ -77,8 +77,8 @@ describe("search index", () => {
   });
 
   it("finds labs and cheat sheets", () => {
-    expect(searchContent("idempotency").some((result) => result.type === "lab")).toBe(true);
-    expect(searchContent("PostgreSQL").some((result) => result.type === "cheatsheet")).toBe(true);
+    expect(searchContent("tenant isolation").some((result) => result.type === "lab")).toBe(true);
+    expect(searchContent("SQLAlchemy").some((result) => result.type === "cheatsheet")).toBe(true);
   });
 
   it("returns nothing for an empty query", () => {

@@ -1,16 +1,15 @@
 import {
   Bookmark,
   BookOpen,
-  Boxes,
+  Bot,
   ClipboardCheck,
-  Database,
   FileCode2,
   FlaskConical,
   Layers,
   LayoutDashboard,
   Map,
-  Network,
   NotebookPen,
+  Rocket,
   TrendingUp,
   Zap,
   type LucideIcon,
@@ -31,10 +30,10 @@ export const learningNav: NavItem[] = [
 ];
 
 export const referenceNav: NavItem[] = [
-  { label: "PHP Handbook", href: "/reference/php", icon: FileCode2 },
-  { label: "Laravel Handbook", href: "/reference/laravel", icon: Boxes },
-  { label: "Database Engineering", href: "/reference/database", icon: Database },
-  { label: "Backend Architecture", href: "/reference/architecture", icon: Network },
+  { label: "Python Handbook", href: "/reference/python", icon: FileCode2 },
+  { label: "FastAPI Handbook", href: "/reference/fastapi", icon: Zap },
+  { label: "LLM & Agents", href: "/reference/llm-agents", icon: Bot },
+  { label: "AI Production", href: "/reference/ai-production", icon: Rocket },
   { label: "Cheat Sheets", href: "/cheatsheets", icon: Zap },
   { label: "Glossary", href: "/glossary", icon: BookOpen },
 ];

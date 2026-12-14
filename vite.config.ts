@@ -48,7 +48,7 @@ function spaFallback404(): Plugin {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Backend Engineering Academy</title>
+    <title>AI Engineering Academy</title>
     <script>
       (function () {
         var base = ${JSON.stringify(basePath)};
@@ -57,7 +57,7 @@ function spaFallback404(): Plugin {
         var route = path.indexOf(baseDir) === 0 ? path.slice(baseDir.length) || "/" : path;
         try {
           sessionStorage.setItem(
-            "bea:redirect",
+            "aiea:redirect",
             route + window.location.search + window.location.hash,
           );
         } catch (error) {}

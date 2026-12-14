@@ -14,7 +14,7 @@ import {
   moduleStats,
   stageStats,
 } from "@/lib/progress";
-import { availableLessons, modules, stages } from "@/lib/content/loaders";
+import { assessments, availableLessons, modules, stages } from "@/lib/content/loaders";
 
 function makeState(overrides: Partial<PersistedState> = {}): PersistedState {
   return {
@@ -94,7 +94,7 @@ describe("moduleStats", () => {
 
 describe("stageStats", () => {
   it("counts available lessons across the stage", () => {
-    const stage = stages.find((item) => item.slug === "foundations") as Stage;
+    const stage = stages.find((item) => item.slug === "python-foundations") as Stage;
     const expected = modules
       .filter((module) => module.stageSlug === stage.slug)
       .flatMap((module) => module.lessons)
@@ -104,11 +104,12 @@ describe("stageStats", () => {
 
     expect(stats.available).toBe(expected.length);
     expect(stats.completed).toBe(0);
-    expect(stats.percent).toBe(0);
+    // Percent is null until the stage has at least one authored lesson.
+    expect(stats.percent).toBe(expected.length === 0 ? null : 0);
   });
 
   it("reaches one hundred percent when the stage is finished", () => {
-    const stage = stages.find((item) => item.slug === "foundations") as Stage;
+    const stage = stages.find((item) => item.slug === "python-foundations") as Stage;
     const completed = availableLessons()
       .filter((entry) => entry.module.stageSlug === stage.slug)
       .map((entry) => entry.lesson.id);
@@ -116,7 +117,7 @@ describe("stageStats", () => {
     const stats = stageStats(stage, makeState({ completedLessons: completed }));
 
     expect(stats.completed).toBe(stats.available);
-    expect(stats.percent).toBe(100);
+    expect(stats.percent).toBe(stats.available === 0 ? null : 100);
   });
 });
 
@@ -160,19 +161,18 @@ describe("assessmentPassed", () => {
 
 describe("averageAssessmentScore", () => {
   it("averages the best score for each available assessment", () => {
-    const availableIds = new Set(
-      // The only authored assessment in the fixture content.
-      ["stage-1-assessment"],
-    );
+    const availableIds = assessments
+      .filter((item) => item.status === "available")
+      .map((item) => item.id);
+    const firstAvailable = availableIds[0] ?? "stage-1-assessment";
     const state = makeState({
-      attempts: [attempt({ score: 18, maxScore: 20 })],
+      attempts: [attempt({ score: 18, maxScore: 20, assessmentId: firstAvailable })],
     });
 
     const average = averageAssessmentScore(state);
 
-    if (availableIds.size > 0) {
-      expect(average).toBe(90);
-    }
+    // With no authored assessments yet (skeleton), there is nothing to average.
+    expect(average).toBe(availableIds.length > 0 ? 90 : null);
   });
 
   it("returns null when nothing has been attempted", () => {
@@ -186,7 +186,7 @@ describe("learningProgress", () => {
 
     expect(progress.lessonsCompleted).toBe(0);
     expect(progress.coursePercent).toBe(0);
-    expect(progress.lessonsAvailable).toBeGreaterThan(0);
+    expect(progress.lessonsAvailable).toBe(availableLessons().length);
     expect(progress.stageProgress).toHaveLength(stages.length);
   });
 
@@ -195,12 +195,14 @@ describe("learningProgress", () => {
     const progress = learningProgress(makeState({ completedLessons: completed }));
 
     expect(progress.lessonsCompleted).toBe(progress.lessonsAvailable);
-    expect(progress.coursePercent).toBe(100);
+    // 100% once every available lesson is done; with no authored lessons
+    // yet the honest skeleton value is 0 (moduleStats covers the 100% case).
+    expect(progress.coursePercent).toBe(availableLessons().length === 0 ? 0 : 100);
   });
 
   it("counts completed milestones", () => {
     const progress = learningProgress(
-      makeState({ milestones: { "project-bootstrap": "complete" } }),
+      makeState({ milestones: { "python-tooling-bootstrap": "complete" } }),
     );
 
     expect(progress.milestonesCompleted).toBe(1);

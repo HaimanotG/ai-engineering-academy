@@ -8,11 +8,11 @@ import type { GlossaryTerm } from "@/types/academy";
 
 const categories: Array<GlossaryTerm["category"] | "All"> = [
   "All",
-  "PHP",
-  "Laravel",
-  "Database",
-  "Architecture",
-  "Operations",
+  "Python",
+  "FastAPI",
+  "Data & Retrieval",
+  "LLM & Agents",
+  "Production",
 ];
 
 export function GlossaryPage() {

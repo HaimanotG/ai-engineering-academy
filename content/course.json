@@ -1,8 +1,8 @@
 {
-  "title": "Laravel Backend Engineering: From Framework Beginner to Production-Ready Engineer",
-  "subtitle": "Master Laravel, PHP and modern backend engineering by building a production-grade inventory and procurement platform.",
-  "description": "A deep, project-based curriculum for engineers who already understand backend fundamentals. Every module connects the underlying computer-science problem, Laravel's implementation, the trade-offs, and the production consequences.",
-  "projectName": "RetailOS",
-  "projectTagline": "Inventory and Procurement Management Platform",
-  "totalEstimatedHours": 260
+  "title": "AI Engineering Academy: Python, FastAPI and Production LLM Systems",
+  "subtitle": "Build production AI systems in Python and FastAPI by shipping RetailOS Copilot: invoice extraction, cited Q&A and an approval-gated purchasing agent.",
+  "description": "A project-based curriculum for an experienced TypeScript engineer moving into AI engineering. It starts with the Python runtime and tooling, builds a production FastAPI service, then covers LLM engineering, retrieval, agents and AI production — every module connected to the RetailOS Copilot system you ship.",
+  "projectName": "RetailOS Copilot",
+  "projectTagline": "AI service for a multi-tenant inventory and procurement platform",
+  "totalEstimatedHours": 190
 }

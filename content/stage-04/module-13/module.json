@@ -1,0 +1,147 @@
+{
+  "code": "Module 13",
+  "number": 13,
+  "stageSlug": "retrieval",
+  "slug": "retrieval-quality",
+  "title": "Retrieval Quality",
+  "summary": "Hybrid search, reranking, query rewriting, citations, recall@k and MRR — measured before/after.",
+  "description": "A vector search that returns plausible-but-wrong chunks is worse than none. This module makes retrieval measurable: hybrid full-text plus vector search, cross-encoder reranking, query rewriting for vocabulary mismatch, citations that let a user verify every claim, and recall@k/MRR evaluated before and after each change. It ends with the judgement call: when RAG is the wrong architecture entirely.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 11 — Embeddings and pgvector",
+    "Module 12 — Ingestion"
+  ],
+  "objectives": [
+    "Combine full-text and vector results with a fusion you can explain.",
+    "Rerank candidates and rewrite queries where measurements say they help.",
+    "Attach citations to answers so claims are verifiable at the source.",
+    "Report recall@k and MRR before/after, and decline RAG when it does not fit."
+  ],
+  "topics": [
+    "Hybrid search",
+    "Reranking",
+    "Query rewriting",
+    "Citations",
+    "Recall@k",
+    "MRR",
+    "When not to use RAG"
+  ],
+  "lessons": [
+    {
+      "id": "m13-l01",
+      "slug": "hybrid-search",
+      "title": "Hybrid Search",
+      "summary": "BM25 plus vectors with reciprocal-rank fusion: exact matches and semantic matches covering each other's blind spots.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Fuse full-text and vector rankings with RRF.",
+        "Find the queries where each half alone fails and hybrid wins."
+      ],
+      "topics": [
+        "BM25",
+        "RRF",
+        "full-text search"
+      ]
+    },
+    {
+      "id": "m13-l02",
+      "slug": "reranking",
+      "title": "Reranking",
+      "summary": "A cross-encoder second opinion over the top candidates — bought with latency, paid for in precision.",
+      "durationMinutes": 40,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Rerank top-k candidates and measure precision change.",
+        "Budget the added latency against the quality gain."
+      ],
+      "topics": [
+        "cross-encoders",
+        "reranking",
+        "precision@k"
+      ]
+    },
+    {
+      "id": "m13-l03",
+      "slug": "query-rewriting",
+      "title": "Query Rewriting",
+      "summary": "Expanding a terse user question into the vocabulary the corpus actually uses — carefully, without inventing facts.",
+      "durationMinutes": 40,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Rewrite queries with expansion that stays grounded in the corpus terms.",
+        "Measure when rewriting helps vs when it drifts."
+      ],
+      "topics": [
+        "query expansion",
+        "vocabulary mismatch"
+      ]
+    },
+    {
+      "id": "m13-l04",
+      "slug": "citations-and-grounding",
+      "title": "Citations and Grounding",
+      "summary": "Answers that show their sources: chunk-level citations, claim-to-source mapping, and refusing when nothing supports an answer.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Attach verifiable citations to every factual claim.",
+        "Abstain with a useful message when retrieval finds no support."
+      ],
+      "topics": [
+        "citations",
+        "grounding",
+        "abstention"
+      ]
+    },
+    {
+      "id": "m13-l05",
+      "slug": "retrieval-metrics-recall-and-mrr",
+      "title": "Recall@k and MRR",
+      "summary": "The two numbers that tell the truth about retrieval, computed over a labelled question set.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Compute recall@k and MRR over your benchmark questions.",
+        "Report before/after metrics for every retrieval change."
+      ],
+      "topics": [
+        "recall@k",
+        "MRR",
+        "benchmark questions"
+      ]
+    },
+    {
+      "id": "m13-l06",
+      "slug": "when-not-to-use-rag",
+      "title": "When Not to Use RAG",
+      "summary": "Exact answers, fresh transactional data and small corpora: the cases where search, SQL or fine-tuning beat retrieval.",
+      "durationMinutes": 40,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "List the signals that RAG is the wrong tool for a feature.",
+        "Choose SQL, structured tools or prompting with an explicit reason."
+      ],
+      "topics": [
+        "RAG decision",
+        "alternatives",
+        "architecture judgement"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-5"
+  ],
+  "assessmentId": "stage-4-assessment",
+  "milestoneIds": [
+    "cited-qa-retrieval"
+  ]
+}

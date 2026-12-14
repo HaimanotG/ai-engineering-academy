@@ -1,5 +1,5 @@
 {
-  "name": "backend-engineering-academy",
+  "name": "ai-engineering-academy",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -11,6 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate": "tsx scripts/validate-content.ts",
+    "test:python": "uv run --project examples pytest",
+    "lint:python": "uv run --project examples ruff check examples",
+    "typecheck:python": "uv run --project examples pyright",
     "smoke:routes": "bash scripts/smoke-routes.sh",
     "smoke:interactions": "node scripts/smoke-interactions.mjs",
     "smoke:a11y": "node scripts/smoke-a11y.mjs",

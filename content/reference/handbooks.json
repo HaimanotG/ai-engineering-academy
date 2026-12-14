@@ -1,30 +1,30 @@
 [
   {
-    "id": "php",
-    "slug": "php",
-    "title": "PHP Engineering Handbook",
-    "description": "The runtime, type system, object semantics and failure model behind every Laravel application.",
+    "id": "python",
+    "slug": "python",
+    "title": "Python Handbook",
+    "description": "The runtime, type system, data model and async model behind every service in this course — written for TypeScript engineers.",
     "order": 1
   },
   {
-    "id": "laravel",
-    "slug": "laravel",
-    "title": "Laravel Internals Handbook",
-    "description": "What the framework actually does: bootstrapping, the container, Eloquent, queues and the testing harness.",
+    "id": "fastapi",
+    "slug": "fastapi",
+    "title": "FastAPI Handbook",
+    "description": "ASGI, dependency injection, async SQLAlchemy and tenant-safe APIs: the production shape of a FastAPI service.",
     "order": 2
   },
   {
-    "id": "database",
-    "slug": "database",
-    "title": "Database Engineering Handbook",
-    "description": "Relational modelling, indexes, isolation, locking and query plans for systems where correctness matters.",
+    "id": "llm-agents",
+    "slug": "llm-agents",
+    "title": "LLM and Agents Handbook",
+    "description": "Tokens, structured outputs, retrieval and the agent loop: the working knowledge behind RetailOS Copilot's AI features.",
     "order": 3
   },
   {
-    "id": "architecture",
-    "slug": "architecture",
-    "title": "Backend Architecture Handbook",
-    "description": "Boundaries, tenancy, idempotency, caching, observability and the discipline of shipping to production.",
+    "id": "ai-production",
+    "slug": "ai-production",
+    "title": "AI Production Handbook",
+    "description": "Evals, observability, security and deployment: running AI systems you can measure, defend and ship.",
     "order": 4
   }
 ]

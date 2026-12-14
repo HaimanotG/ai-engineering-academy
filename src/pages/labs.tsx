@@ -49,7 +49,7 @@ export function LabsPage() {
           Practical engineering labs
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
-          Ten independent, production-shaped challenges. Each lab has a business context, explicit
+          {labs.length} independent, production-shaped challenges. Each lab has a business context, explicit
           constraints, acceptance criteria, testing requirements and progressive hints. You build
           them in your own repository; the academy tracks your submission status locally.
         </p>

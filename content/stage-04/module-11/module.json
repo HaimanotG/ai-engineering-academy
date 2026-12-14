@@ -1,0 +1,111 @@
+{
+  "code": "Module 11",
+  "number": 11,
+  "stageSlug": "retrieval",
+  "slug": "embeddings-and-pgvector",
+  "title": "Embeddings and pgvector",
+  "summary": "Similarity, indexes, metadata filtering and tenant-scoped vector search in Postgres.",
+  "description": "Embeddings turn text into geometry; pgvector stores that geometry next to your relational data, where tenant scoping and transactions already work. This module covers what embeddings capture and what they miss, choosing and comparing embedding models, pgvector index types and their trade-offs, and filtering by metadata so search never crosses a tenant boundary.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 06 — Data with SQLAlchemy 2",
+    "Module 08 — Model Behaviour"
+  ],
+  "objectives": [
+    "Explain similarity search and its failure modes in one paragraph each.",
+    "Choose an embedding model by task benchmark, not leaderboard.",
+    "Create and tune pgvector indexes for the query shapes you actually run.",
+    "Enforce tenant and metadata filters inside the similarity query itself."
+  ],
+  "topics": [
+    "Embeddings",
+    "Cosine similarity",
+    "pgvector",
+    "HNSW and IVFFlat indexes",
+    "Metadata filtering",
+    "Tenant scoping",
+    "Embedding model selection"
+  ],
+  "lessons": [
+    {
+      "id": "m11-l01",
+      "slug": "embeddings-and-similarity",
+      "title": "Embeddings and Similarity",
+      "summary": "Vectors as meaning-adjacent coordinates: distance metrics, and the near-misses similarity quietly returns.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Explain cosine similarity and why chunk wording moves results.",
+        "Recognize when a 'close' vector is still the wrong document."
+      ],
+      "topics": [
+        "embeddings",
+        "cosine similarity",
+        "nearest neighbours"
+      ]
+    },
+    {
+      "id": "m11-l02",
+      "slug": "embedding-model-selection",
+      "title": "Embedding Model Selection",
+      "summary": "Benchmarking embedding models on your corpus and questions, including multilingual and domain fit.",
+      "durationMinutes": 40,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Build a small benchmark set and score two embedding models on it.",
+        "Re-embed costs counted before switching models in production."
+      ],
+      "topics": [
+        "embedding models",
+        "benchmarks",
+        "re-embedding"
+      ]
+    },
+    {
+      "id": "m11-l03",
+      "slug": "pgvector-indexes",
+      "title": "pgvector Indexes",
+      "summary": "HNSW vs IVFFlat, m/efSearch tuning, and when an exact scan is the honest answer.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Create an HNSW index and tune efSearch against recall.",
+        "Know the data sizes where indexes stop paying for themselves."
+      ],
+      "topics": [
+        "HNSW",
+        "IVFFlat",
+        "efSearch",
+        "index tuning"
+      ]
+    },
+    {
+      "id": "m11-l04",
+      "slug": "metadata-filtering-and-tenant-scoping",
+      "title": "Metadata Filtering and Tenant Scoping",
+      "summary": "Filtering inside the vector query — tenant, document type, date — so results cannot leak by construction.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Combine WHERE filters with ORDER BY similarity in one query.",
+        "Prove with tests that another tenant's vectors are unreachable."
+      ],
+      "topics": [
+        "metadata filters",
+        "tenant_id filter",
+        "post-filtering"
+      ]
+    }
+  ],
+  "labIds": [],
+  "assessmentId": "stage-4-assessment",
+  "milestoneIds": [
+    "cited-qa-retrieval"
+  ]
+}

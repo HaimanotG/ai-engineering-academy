@@ -57,7 +57,7 @@ export function BookmarksPage() {
           description="Use the bookmark button on any lesson, lab, reference entry or cheat sheet. Saved items appear here."
           action={
             <Button size="sm" asChild>
-              <Link to="/learn/foundations/modern-php/php-execution-model">
+              <Link to="/learn/python-foundations/execution-model-and-tooling/interpreter-and-bytecode">
                 Start with Module 01 <ArrowRight />
               </Link>
             </Button>

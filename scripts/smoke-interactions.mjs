@@ -146,12 +146,12 @@ await send("Log.enable");
 
 await navigate("/");
 const themeBefore = await evaluate(
-  "({ dark: document.documentElement.classList.contains('dark'), stored: JSON.parse(localStorage.getItem('bea:state:v1') ?? '{}').theme ?? null })",
+  "({ dark: document.documentElement.classList.contains('dark'), stored: JSON.parse(localStorage.getItem('aiea:state:v1') ?? '{}').theme ?? null })",
 );
 await evaluate("document.querySelector('[aria-label=\"Toggle theme\"]').click()");
 await sleep(600);
 const themeAfter = await evaluate(
-  "({ dark: document.documentElement.classList.contains('dark'), stored: JSON.parse(localStorage.getItem('bea:state:v1') ?? '{}').theme ?? null })",
+  "({ dark: document.documentElement.classList.contains('dark'), stored: JSON.parse(localStorage.getItem('aiea:state:v1') ?? '{}').theme ?? null })",
 );
 assert(
   "theme toggle flips the document theme",
@@ -178,7 +178,7 @@ if (dialogOpen) {
     (() => {
       const input = document.querySelector('[role="dialog"] input');
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-      setter.call(input, 'opcache');
+      setter.call(input, 'pgvector');
       input.dispatchEvent(new Event('input', { bubbles: true }));
     })();
   `);
@@ -189,15 +189,15 @@ if (dialogOpen) {
   })`);
   assert("search returns result items", searchState.items > 0, JSON.stringify(searchState));
   assert(
-    "search finds the execution-model lesson",
-    /execution model|Zend|OPcache/i.test(searchState.text),
+    "search finds a pgvector result",
+    /pgvector|embedding/i.test(searchState.text),
     searchState.text,
   );
 }
 
 /* ---------------------------- Lesson completion ---------------------------- */
 
-await navigate("/learn/foundations/modern-php/type-system");
+await navigate("/learn/python-foundations/execution-model-and-tooling/imports-and-packaging");
 const lessonLoaded = await waitFor(
   "[...document.querySelectorAll('button')].some((item) => item.textContent.trim() === 'Mark complete')",
 );
@@ -212,7 +212,7 @@ await evaluate(`
 await sleep(700);
 const completion = await evaluate(`({
   button: [...document.querySelectorAll('button')].some((item) => item.textContent.trim() === 'Completed'),
-  completed: JSON.parse(localStorage.getItem('bea:state:v1') ?? '{}').completedLessons ?? [],
+  completed: JSON.parse(localStorage.getItem('aiea:state:v1') ?? '{}').completedLessons ?? [],
 })`);
 assert("marking a lesson complete updates the button", completion.button);
 assert(
@@ -224,60 +224,30 @@ assert(
 await send("Page.reload");
 await sleep(2800);
 const afterReload = await evaluate(`({
-  completed: JSON.parse(localStorage.getItem('bea:state:v1') ?? '{}').completedLessons ?? [],
+  completed: JSON.parse(localStorage.getItem('aiea:state:v1') ?? '{}').completedLessons ?? [],
   button: [...document.querySelectorAll('button')].some((item) => item.textContent.trim() === 'Completed'),
 })`);
 assert("completion survives a reload", afterReload.button, JSON.stringify(afterReload.completed));
 
 /* ---------------------------- Assessment flow ------------------------------ */
 
-await navigate("/assessments/stage-1-foundations");
-const started = await waitFor(`
-  [...document.querySelectorAll('button')].some((item) => item.textContent.trim() === 'Start assessment')
-`);
-assert("assessment start control is present", started);
-await evaluate(`
-  (() => {
-    const button = [...document.querySelectorAll('button')].find((item) => item.textContent.trim() === 'Start assessment');
-    button?.click();
-  })();
-`);
-await sleep(900);
+// Skeleton state: stage assessments are blueprints (status "planned"), so
+// the page must present the blueprint instead of a start control. When the
+// first assessment is authored, extend this section to run the full
+// start -> answer -> submit -> persisted-attempt flow again.
 
-const answered = await evaluate(`
-  (() => {
-    const radio = document.querySelector('input[type="radio"]');
-    radio?.click();
-    return Boolean(radio);
-  })();
-`);
-assert("assessment renders answer controls", answered);
-await sleep(400);
-
-const submitted = await evaluate(`
-  (() => {
-    const button = [...document.querySelectorAll('button')].find((item) => item.textContent.trim() === 'Submit assessment');
-    button?.click();
-    return Boolean(button);
-  })();
-`);
-assert("assessment submit control is present", submitted);
-await sleep(900);
-
-const result = await evaluate(`({
-  text: document.body.innerText,
-  attempts: JSON.parse(localStorage.getItem('bea:state:v1') ?? '{}').attempts ?? [],
-})`);
-assert(
-  "submitting the assessment shows a result",
-  /Passed|Below pass mark|points/.test(result.text),
-  result.text.slice(0, 160),
+await navigate("/assessments/stage-1-python-foundations");
+const blueprintShown = await waitFor(
+  "document.body.innerText.includes('Assessment in development')",
 );
+assert("planned assessment page shows its in-development note", blueprintShown);
+
+const blueprintText = await evaluate("document.body.innerText");
 assert(
-  "the attempt is persisted",
-  Array.isArray(result.attempts) &&
-    result.attempts.some((attempt) => attempt.assessmentId === "stage-1-assessment"),
-  JSON.stringify(result.attempts?.length ?? 0),
+  "planned assessment page lists its blueprint areas",
+  blueprintText.includes("CPython execution model and imports") &&
+    /what will be assessed/i.test(blueprintText),
+  blueprintText.slice(0, 300),
 );
 
 /* --------------------------------- Summary -------------------------------- */

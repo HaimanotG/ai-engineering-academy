@@ -1,0 +1,128 @@
+{
+  "code": "Module 18",
+  "number": 18,
+  "stageSlug": "production",
+  "slug": "evals",
+  "title": "Evals",
+  "summary": "Error analysis, datasets, code checks, LLM judges and calibrating them, trajectories, online evals.",
+  "description": "Evals are how AI systems get better on purpose instead of by anecdote. This module goes past the golden set: systematic error analysis, dataset design that covers the tail, deterministic code checks first and LLM judges second — calibrated against human labels so their scores mean something — plus trajectory evals for agents and online evals after deployment. The lab wires an eval gate into CI so regressions cannot merge.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 10 — Context Engineering and First Evals",
+    "Module 13 — Retrieval Quality"
+  ],
+  "objectives": [
+    "Mine failures into error classes before writing a single new test.",
+    "Layer deterministic checks under LLM judges, and calibrate judges against human ratings.",
+    "Evaluate agent trajectories, not just final answers.",
+    "Gate merges in CI on eval scores with regression thresholds."
+  ],
+  "topics": [
+    "Error analysis",
+    "Eval datasets",
+    "Code checks",
+    "LLM judges",
+    "Judge calibration",
+    "Trajectories",
+    "Online evals"
+  ],
+  "lessons": [
+    {
+      "id": "m18-l01",
+      "slug": "error-analysis",
+      "title": "Error Analysis",
+      "summary": "Reading failures until they form classes: retrieval misses, format breaks, reasoning slips — each with a different fix.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Cluster sampled failures into named error classes with counts.",
+        "Attach a fix strategy and a metric to each class."
+      ],
+      "topics": [
+        "error taxonomy",
+        "failure sampling"
+      ]
+    },
+    {
+      "id": "m18-l02",
+      "slug": "eval-datasets",
+      "title": "Eval Datasets",
+      "summary": "Datasets that represent production: stratified sampling, hard cases, and leakage discipline between train/dev insight.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Build a dataset spanning error classes and difficulty tiers.",
+        "Keep a held-out slice nothing was tuned against."
+      ],
+      "topics": [
+        "dataset design",
+        "held-out sets",
+        "hard cases"
+      ]
+    },
+    {
+      "id": "m18-l03",
+      "slug": "code-checks-and-llm-judges",
+      "title": "Code Checks and LLM Judges",
+      "summary": "Deterministic assertions where possible; judged criteria where not — with rubrics a judge can apply consistently.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Write code checks for format, citation and field accuracy.",
+        "Write a judge rubric with anchored score levels."
+      ],
+      "topics": [
+        "deterministic checks",
+        "judge rubrics"
+      ]
+    },
+    {
+      "id": "m18-l04",
+      "slug": "calibrating-llm-judges",
+      "title": "Calibrating LLM Judges",
+      "summary": "Agreement with humans, position/order bias and drift: a judge is a measurement instrument, so calibrate it like one.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Measure judge-human agreement on a labelled sample.",
+        "Fix bias (verbosity, order, self-preference) before trusting scores."
+      ],
+      "topics": [
+        "calibration",
+        "agreement",
+        "judge bias"
+      ]
+    },
+    {
+      "id": "m18-l05",
+      "slug": "trajectory-and-online-evals",
+      "title": "Trajectory and Online Evals",
+      "summary": "Scoring the steps an agent took, and evaluating production traffic after launch with sampled human review.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Score tool choices and step efficiency, not just final output.",
+        "Sample live traffic for evals without blocking users."
+      ],
+      "topics": [
+        "trajectories",
+        "online evals",
+        "sampling"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-10"
+  ],
+  "assessmentId": "stage-6-assessment",
+  "milestoneIds": [
+    "eval-gate"
+  ]
+}

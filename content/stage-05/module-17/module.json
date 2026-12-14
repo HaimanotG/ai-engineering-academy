@@ -1,0 +1,109 @@
+{
+  "code": "Module 17",
+  "number": 17,
+  "stageSlug": "agents",
+  "slug": "agent-security",
+  "title": "Agent Security",
+  "summary": "Prompt injection direct and indirect, least privilege, sandboxing and data leaks — red-teamed.",
+  "description": "An agent that reads untrusted documents and calls real tools is an attack surface with a credential. This module covers direct prompt injection from user input, indirect injection planted in retrieved documents and tool outputs, data exfiltration through tool calls, and the defences that actually work: least-privilege tools, sandboxing, approval gates and output scrutiny. The lab is a red-team exercise against your own Module 15 agent.",
+  "level": "advanced",
+  "estimatedHours": 7,
+  "status": "outline",
+  "prerequisites": [
+    "Module 15 — Frameworks and Durability",
+    "Module 16 — MCP and Tool Design"
+  ],
+  "objectives": [
+    "Distinguish direct from indirect prompt injection and demo both safely.",
+    "Apply least privilege to tools: scope, credentials and irreversible-action gates.",
+    "Sandbox tool execution and scrutinize outputs before they re-enter context.",
+    "Red-team your agent, document findings, and fix the exploitable paths."
+  ],
+  "topics": [
+    "Prompt injection",
+    "Indirect injection",
+    "Least privilege",
+    "Sandboxing",
+    "Data exfiltration",
+    "Approval gates"
+  ],
+  "lessons": [
+    {
+      "id": "m17-l01",
+      "slug": "prompt-injection",
+      "title": "Prompt Injection",
+      "summary": "Instructions arriving through the user channel: how models conflate data with commands, and boundary defences.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Demonstrate a direct injection against a toy agent safely.",
+        "Separate instructions from data with explicit channel discipline."
+      ],
+      "topics": [
+        "direct injection",
+        "instruction hierarchy"
+      ]
+    },
+    {
+      "id": "m17-l02",
+      "slug": "indirect-injection-and-data-leaks",
+      "title": "Indirect Injection and Data Leaks",
+      "summary": "Malicious text in documents and tool outputs, and exfiltration paths through legitimate-looking tool calls.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Plant an indirect injection in a document and watch the agent's behaviour.",
+        "Trace where sensitive data could leave through tool arguments."
+      ],
+      "topics": [
+        "indirect injection",
+        "exfiltration",
+        "untrusted tool output"
+      ]
+    },
+    {
+      "id": "m17-l03",
+      "slug": "least-privilege-and-sandboxing",
+      "title": "Least Privilege and Sandboxing",
+      "summary": "Tools with the smallest authority that does the job, executed in sandboxes with no ambient credentials.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Scope each tool's credentials to one capability and one tenant.",
+        "Run untrusted-input tools sandboxed with approvals for irreversible actions."
+      ],
+      "topics": [
+        "least privilege",
+        "sandboxing",
+        "credential scoping"
+      ]
+    },
+    {
+      "id": "m17-l04",
+      "slug": "securing-the-agent-loop",
+      "title": "Securing the Agent Loop",
+      "summary": "Defence in depth around the loop: input/output scrutiny, budgets as security controls, and audit trails that survive incidents.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Add scrutiny points where untrusted content enters and leaves the loop.",
+        "Keep an audit trail that reconstructs a compromised run."
+      ],
+      "topics": [
+        "defence in depth",
+        "audit trails"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-9"
+  ],
+  "assessmentId": "stage-5-assessment",
+  "milestoneIds": [
+    "agent-security-review"
+  ]
+}

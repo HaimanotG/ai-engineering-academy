@@ -1,0 +1,109 @@
+{
+  "code": "Module 08",
+  "number": 8,
+  "stageSlug": "llm-engineering",
+  "slug": "model-behaviour",
+  "title": "Model Behaviour",
+  "summary": "Tokens, context windows, sampling, reasoning models — and what they cost in latency and money.",
+  "description": "Before calling any provider SDK, you need a precise model of the thing on the other side of the wire. This module covers tokenization and context windows as budgets, sampling parameters as production dials, reasoning models and why their latency profile breaks naive timeouts, and how to choose a model by measured cost-per-successful-task rather than headline price.",
+  "level": "intermediate",
+  "estimatedHours": 7,
+  "status": "outline",
+  "prerequisites": [
+    "Module 07 — Auth, Tenancy and Background Work"
+  ],
+  "objectives": [
+    "Budget tokens and context explicitly for every feature.",
+    "Set sampling parameters deliberately per task, and know when temperature is the wrong dial.",
+    "Handle reasoning models' latency and output-shape differences in design.",
+    "Choose models by measured cost per successful outcome, not sticker price."
+  ],
+  "topics": [
+    "Tokens and tokenizers",
+    "Context windows",
+    "Sampling",
+    "Reasoning models",
+    "Latency",
+    "Cost accounting",
+    "Model selection"
+  ],
+  "lessons": [
+    {
+      "id": "m08-l01",
+      "slug": "tokens-and-context-windows",
+      "title": "Tokens and Context Windows",
+      "summary": "Tokens are the unit of cost and the hard wall of the context window; learn to count and budget them.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Estimate token counts and costs before a request runs.",
+        "Design what goes into the window and what deliberately stays out."
+      ],
+      "topics": [
+        "tokens",
+        "context window",
+        "token counting"
+      ]
+    },
+    {
+      "id": "m08-l02",
+      "slug": "sampling-parameters",
+      "title": "Sampling Parameters",
+      "summary": "Temperature, top_p and friends: what they change in the distribution, per task type, with numbers.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Pick sampling settings for extraction vs generation tasks and justify them.",
+        "Explain why temperature 0 is still not fully deterministic."
+      ],
+      "topics": [
+        "temperature",
+        "top_p",
+        "sampling"
+      ]
+    },
+    {
+      "id": "m08-l03",
+      "slug": "reasoning-models",
+      "title": "Reasoning Models",
+      "summary": "Models that think before answering: latency, hidden tokens, and the API differences that break naive clients.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Anticipate reasoning-token cost and long first-token latency.",
+        "Set timeouts and UX streaming around reasoning latency."
+      ],
+      "topics": [
+        "reasoning tokens",
+        "latency",
+        "streaming"
+      ]
+    },
+    {
+      "id": "m08-l04",
+      "slug": "latency-cost-and-model-selection",
+      "title": "Latency, Cost and Model Selection",
+      "summary": "Picking a model is an engineering decision with measurements: quality per dollar per second, per task.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Benchmark candidate models on your task with cost and latency recorded.",
+        "Route cheap-to-expensive by task difficulty with a fallback path."
+      ],
+      "topics": [
+        "model selection",
+        "routing",
+        "cost per task"
+      ]
+    }
+  ],
+  "labIds": [],
+  "assessmentId": "stage-3-assessment",
+  "milestoneIds": [
+    "invoice-extraction"
+  ]
+}

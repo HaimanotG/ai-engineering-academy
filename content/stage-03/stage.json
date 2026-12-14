@@ -1,22 +1,20 @@
 {
   "number": 3,
-  "slug": "advanced-architecture",
-  "title": "Advanced Backend Architecture",
-  "shortTitle": "Architecture",
-  "tagline": "Structure complex domains and make correctness explicit when requests, jobs and money collide.",
-  "description": "This stage moves from framework usage to engineering judgment: SOLID boundaries, domain modelling, transaction design, locking, events, queues, caching and external integrations. RetailOS becomes a system with real invariants under concurrency.",
+  "slug": "llm-engineering",
+  "title": "LLM Engineering",
+  "shortTitle": "LLM Engineering",
+  "tagline": "Tokens, sampling, streaming, structured outputs — and a prompt you can version, test and cost.",
+  "description": "Stage 3 is where models enter the system. You learn what a token costs in latency and money, why sampling is a production parameter rather than a vibe, how to get structured data out of a model reliably, and how to treat a prompt as versioned code with a golden-set test suite. The stage ends with supplier-invoice extraction running inside an explicit cost and latency budget.",
   "outcomes": [
-    "Choose between actions, services, repositories and domain events with explicit trade-offs.",
-    "Reason about isolation levels, locks, deadlocks and transactional boundaries.",
-    "Design event-driven workflows that remain safe when handlers fail or run twice.",
-    "Operate queues, Redis and outbound integrations without hiding failure modes."
+    "Reason about tokens, context windows, sampling and reasoning models in terms of latency, cost and risk.",
+    "Call model providers with streaming, structured outputs, tool calling, caching, retries and fallbacks.",
+    "Assemble context deliberately: instructions, examples and retrieved data, each with a job to do.",
+    "Version prompts and measure changes against a 30-example golden set before they ship."
   ],
-  "estimatedWeeks": 4,
+  "estimatedWeeks": 2,
   "moduleSlugs": [
-    "domain-architecture",
-    "transactions-concurrency",
-    "events",
-    "queues",
-    "caching-integrations"
+    "model-behaviour",
+    "model-apis",
+    "context-engineering-and-first-evals"
   ]
 }

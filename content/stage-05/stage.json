@@ -1,21 +1,21 @@
 {
   "number": 5,
-  "slug": "distributed-systems",
-  "title": "Distributed Systems and Advanced Engineering",
-  "shortTitle": "Distributed",
-  "tagline": "Operate multi-tenant, asynchronous systems that fail partially and still behave correctly.",
-  "description": "RetailOS now serves many organizations with asynchronous workflows. This stage covers tenant isolation, idempotency, the transactional outbox, eventual consistency, PostgreSQL replication and partitioning, and the operational telemetry required to run it all.",
+  "slug": "agents",
+  "title": "Agents",
+  "shortTitle": "Agents",
+  "tagline": "Build the loop by hand first, then earn the framework. Ship agents that stop, fail safely, and ask permission.",
+  "description": "An agent is a loop with tools, state and a budget — not magic. This stage builds that loop from scratch, then introduces Pydantic AI and LangGraph for durable, resumable execution with human approval. You will expose RetailOS inventory as MCP tools, and then red-team your own agent: prompt injection, indirect injection through documents, and least-privilege tool design.",
   "outcomes": [
-    "Enforce tenant isolation at every layer, including background jobs and reports.",
-    "Make retried and duplicated messages safe with idempotency and outbox patterns.",
-    "Scale PostgreSQL with partitioning, pooling and read models without breaking invariants.",
-    "Observe production behavior with logs, metrics, traces, health checks and alerts."
+    "Implement an agent loop with explicit state, stop conditions and budgets.",
+    "Use an agent framework for persistence and resumability, and gate irreversible actions behind human approval.",
+    "Design MCP tools with descriptions and error messages a model can act on.",
+    "Red-team the agent against direct and indirect prompt injection and fix what you find."
   ],
-  "estimatedWeeks": 4,
+  "estimatedWeeks": 2,
   "moduleSlugs": [
-    "multi-tenancy",
-    "distributed-reliability",
-    "advanced-postgres",
-    "observability"
+    "agent-loop-from-scratch",
+    "frameworks-and-durability",
+    "mcp-and-tool-design",
+    "agent-security"
   ]
 }

@@ -117,7 +117,7 @@ export function NotesPage() {
           description="Open any lesson and use “Add note” to capture the mental model, an API you want to remember, or a question worth revisiting."
           action={
             <Button size="sm" asChild>
-              <Link to="/learn/foundations/modern-php/php-execution-model">
+              <Link to="/learn/python-foundations/execution-model-and-tooling/interpreter-and-bytecode">
                 Open a lesson <ArrowRight />
               </Link>
             </Button>

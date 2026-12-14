@@ -1,0 +1,112 @@
+{
+  "code": "Module 20",
+  "number": 20,
+  "stageSlug": "production",
+  "slug": "shipping",
+  "title": "Shipping",
+  "summary": "Docker for Python, GitHub Actions CI, Dokploy on Hetzner, and AWS basics placed deliberately.",
+  "description": "A course project you cannot deploy is a demo. This module containerizes the Python service, builds the CI pipeline in GitHub Actions (lint, types, tests, evals, image), and ships it with Dokploy on a Hetzner host — then places the AWS pieces (IAM, containers, object storage, managed Postgres, secrets) where they genuinely belong, so you can reason about both worlds in an interview and in production.",
+  "level": "intermediate",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 19 — Observability"
+  ],
+  "objectives": [
+    "Build a small, layered Docker image for a Python service with uv.",
+    "Wire GitHub Actions: checks, tests, eval gate and image publish.",
+    "Deploy and operate the service on Dokploy/Hetzner with HTTPS and rollback.",
+    "Place AWS services (IAM, ECS/containers, S3, RDS, Secrets Manager) by need, not fashion."
+  ],
+  "topics": [
+    "Docker",
+    "GitHub Actions",
+    "Dokploy",
+    "Hetzner",
+    "AWS IAM",
+    "Object storage",
+    "Managed Postgres",
+    "Secrets"
+  ],
+  "lessons": [
+    {
+      "id": "m20-l01",
+      "slug": "docker-for-python-services",
+      "title": "Docker for Python Services",
+      "summary": "Multi-stage builds with uv, non-root users, layer caching and images that start fast and stay small.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Build a multi-stage image that installs from the lockfile only.",
+        "Run the service as non-root with a healthcheck."
+      ],
+      "topics": [
+        "Dockerfiles",
+        "uv in Docker",
+        "image layers"
+      ]
+    },
+    {
+      "id": "m20-l02",
+      "slug": "github-actions-ci",
+      "title": "GitHub Actions CI",
+      "summary": "The pipeline as definition of done: ruff, pyright, pytest, eval gate, image build — cached and parallel where it helps.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Configure CI that fails merges on lint, type, test or eval regressions.",
+        "Cache uv and layer caches so runs stay minutes, not tens of minutes."
+      ],
+      "topics": [
+        "GitHub Actions",
+        "caching",
+        "quality gates"
+      ]
+    },
+    {
+      "id": "m20-l03",
+      "slug": "dokploy-on-hetzner",
+      "title": "Dokploy on Hetzner",
+      "summary": "A single-host PaaS done right: provisioning, HTTPS, environment secrets, logs and rollback on a cheap VPS.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Deploy the service to Dokploy on Hetzner with TLS terminated correctly.",
+        "Roll back a bad deploy from the UI and via CLI."
+      ],
+      "topics": [
+        "Dokploy",
+        "Hetzner",
+        "zero-downtime basics"
+      ]
+    },
+    {
+      "id": "m20-l04",
+      "slug": "aws-basics",
+      "title": "AWS Basics for AI Services",
+      "summary": "IAM least privilege, containers (ECS/Fargate), S3, RDS Postgres with pgvector, and Secrets Manager — placed by need.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Sketch the AWS shape of RetailOS Copilot with IAM boundaries drawn.",
+        "Decide which workloads stay on Hetzner and which earn managed AWS."
+      ],
+      "topics": [
+        "IAM",
+        "ECS/Fargate",
+        "S3",
+        "RDS",
+        "Secrets Manager"
+      ]
+    }
+  ],
+  "labIds": [],
+  "assessmentId": "stage-6-assessment",
+  "milestoneIds": [
+    "production-deployment"
+  ]
+}

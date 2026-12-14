@@ -1,0 +1,110 @@
+{
+  "code": "Module 14",
+  "number": 14,
+  "stageSlug": "agents",
+  "slug": "agent-loop-from-scratch",
+  "title": "The Agent Loop from Scratch",
+  "summary": "Tool loop, state, stop conditions, budgets and failure handling — an agent with no framework.",
+  "description": "Frameworks hide the loop; this module builds it in the open. You implement the message/tool cycle yourself: model proposes a tool call, your code executes it, the result goes back as a message, repeat — bounded by explicit stop conditions and budgets, with failure handling that does not spin forever. The lab is the point: a working agent for RetailOS with no framework between you and the loop.",
+  "level": "advanced",
+  "estimatedHours": 9,
+  "status": "outline",
+  "prerequisites": [
+    "Module 09 — Model APIs"
+  ],
+  "objectives": [
+    "Implement the model/tool loop with typed messages.",
+    "Carry state explicitly: transcript, tool results and step metadata.",
+    "Enforce stop conditions and budgets that end runaway loops cheaply.",
+    "Handle tool failures so the model can recover or the run ends honestly."
+  ],
+  "topics": [
+    "Agent loop",
+    "Tool calling",
+    "State and transcripts",
+    "Stop conditions",
+    "Budgets",
+    "Failure handling"
+  ],
+  "lessons": [
+    {
+      "id": "m14-l01",
+      "slug": "the-tool-loop",
+      "title": "The Tool Loop",
+      "summary": "Messages in, tool calls out, results back in: the four-step cycle every agent framework is built on.",
+      "durationMinutes": 55,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Run a two-tool loop by hand and trace every message.",
+        "Validate tool arguments before execution, every time."
+      ],
+      "topics": [
+        "tool loop",
+        "messages",
+        "tool execution"
+      ]
+    },
+    {
+      "id": "m14-l02",
+      "slug": "state-and-transcripts",
+      "title": "State and Transcripts",
+      "summary": "What the loop remembers between steps: full transcript vs summaries, and where state lives outside the model.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Persist the transcript and tool results as explicit state.",
+        "Summarize long transcripts without losing decisions."
+      ],
+      "topics": [
+        "transcript",
+        "state",
+        "context growth"
+      ]
+    },
+    {
+      "id": "m14-l03",
+      "slug": "stop-conditions-and-budgets",
+      "title": "Stop Conditions and Budgets",
+      "summary": "Max steps, token/tool budgets, wall-clock deadlines and 'done' detection that terminate runs deterministically.",
+      "durationMinutes": 45,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Enforce step, token and time budgets with distinct exit reasons.",
+        "Detect loops that repeat a tool call without progress."
+      ],
+      "topics": [
+        "budgets",
+        "stop conditions",
+        "loop detection"
+      ]
+    },
+    {
+      "id": "m14-l04",
+      "slug": "failure-handling-in-agents",
+      "title": "Failure Handling in Agents",
+      "summary": "Tool errors as messages, provider failures as retries, and hard stops where recovery would be guessing.",
+      "durationMinutes": 50,
+      "status": "outline",
+      "type": "lesson",
+      "objectives": [
+        "Return structured tool errors the model can reason about.",
+        "End runs with a diagnosable reason instead of a timeout pile-up."
+      ],
+      "topics": [
+        "tool errors",
+        "retries",
+        "run termination"
+      ]
+    }
+  ],
+  "labIds": [
+    "lab-6"
+  ],
+  "assessmentId": "stage-5-assessment",
+  "milestoneIds": [
+    "agent-from-scratch"
+  ]
+}

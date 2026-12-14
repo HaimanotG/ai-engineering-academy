@@ -1,238 +1,134 @@
 {
   "code": "Module 02",
   "number": 2,
-  "stageSlug": "foundations",
-  "slug": "composer-ecosystem",
-  "title": "Composer and the PHP Ecosystem",
-  "summary": "Autoloading, dependency management and the tooling that keeps a Laravel codebase honest as it grows.",
-  "description": "Composer is the substrate under every Laravel project. This module covers PSR-4 autoloading, version constraints, lockfiles, transitive dependency risk, internal packages, static analysis and the testing toolchain.",
+  "stageSlug": "python-foundations",
+  "slug": "types-and-data-model",
+  "title": "Types and Data Model",
+  "summary": "Type hints, Protocol, dataclasses and Pydantic v2 — what each enforces, and what it cannot.",
+  "description": "Python's type system is a design tool enforced by a checker, not by the runtime. This module separates the layers: annotations and generics for pyright, Protocol for structural contracts, dataclasses for data-holding classes, dunder methods for the data model protocol, and Pydantic v2 — the one layer that validates at runtime because your API boundary needs it. You finish by porting the RetailOS inventory domain into typed Python.",
   "level": "intermediate",
-  "estimatedHours": 6,
-  "status": "available",
+  "estimatedHours": 9,
+  "status": "outline",
   "prerequisites": [
-    "Module 01 — Modern PHP for Laravel Engineers"
+    "Module 01 — Execution Model and Tooling"
   ],
   "objectives": [
-    "Explain PSR-4 autoloading and diagnose class-not-found failures.",
-    "Choose dependency constraints that are reproducible without freezing security updates.",
-    "Configure PHPStan and Laravel Pint as part of a repeatable quality gate.",
-    "Publish an internal package with its own tests and versioning strategy."
+    "Use type hints, generics and Protocol to express contracts pyright can verify.",
+    "Implement the data-model protocols (repr, eq, iteration, context managers) deliberately.",
+    "Distinguish dataclasses, TypedDict, NamedTuple and Pydantic models by enforcement, not habit.",
+    "Port a typed inventory domain to Python with tests."
   ],
   "topics": [
-    "Composer architecture",
-    "PSR-4 autoloading",
-    "Semantic versioning and constraints",
-    "Lockfiles and reproducible installs",
-    "Dependency audits",
-    "Monorepo and path repositories",
-    "PHPStan and Pint",
-    "PHPUnit and Pest tooling"
+    "Type hints and generics",
+    "Protocol and structural typing",
+    "dataclasses",
+    "Dunder methods",
+    "Iterators and generators",
+    "Context managers",
+    "Exceptions",
+    "Pydantic v2"
   ],
   "lessons": [
     {
       "id": "m02-l01",
-      "slug": "autoloading-and-psr",
-      "title": "Autoloading, Namespaces and PSR-4",
-      "summary": "How Composer turns namespace paths into loaded classes, and how to debug it when it does not.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "type-hints-and-generics",
+      "title": "Type Hints and Generics",
+      "summary": "Annotations pyright can check, generic functions and classes, and variance without the ceremony.",
+      "durationMinutes": 50,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Trace an autoload call through Composer's generated maps.",
-        "Apply PSR-4 rules to application and package namespaces.",
-        "Diagnose duplicate, stale and case-sensitive autoload failures."
+        "Write generic functions whose types survive to call sites.",
+        "Explain what annotations do at runtime: almost nothing, on purpose."
       ],
-      "file": "lesson-01.mdx",
-      "relatedConcepts": [
-        "PSR-4",
-        "ClassLoader",
-        "classmap authority",
-        "autoload-dev",
-        "OPcache"
-      ],
-      "references": [
-        {
-          "label": "Composer — Autoloading",
-          "url": "https://getcomposer.org/doc/04-schema.md#autoload"
-        },
-        {
-          "label": "PSR-4 autoloader specification",
-          "url": "https://www.php-fig.org/psr/psr-4/"
-        },
-        {
-          "label": "Composer — Autoloader optimization",
-          "url": "https://getcomposer.org/doc/articles/autoloader-optimization.md"
-        },
-        {
-          "label": "PHP Manual — Autoloading classes",
-          "url": "https://www.php.net/manual/en/language.oop5.autoload.php"
-        }
+      "topics": [
+        "annotations",
+        "generics",
+        "TypeVar",
+        "pyright"
       ]
     },
     {
       "id": "m02-l02",
-      "slug": "dependency-management",
-      "title": "Dependency Management and Semantic Versioning",
-      "summary": "Make installs reproducible while keeping a credible upgrade and security path.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "protocol-and-structural-typing",
+      "title": "Protocol and Structural Typing",
+      "summary": "Duck typing made explicit: define contracts by shape, from repositories to model-provider clients.",
+      "durationMinutes": 45,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Interpret caret, tilde and exact constraints in real upgrade scenarios.",
-        "Decide when to commit a lockfile and how to audit transitive risk.",
-        "Plan framework upgrades with a staging branch and automated tests."
+        "Define a Protocol and satisfy it implicitly with an unrelated class.",
+        "Choose Protocol over a base class for cross-cutting contracts."
       ],
-      "file": "lesson-02.mdx",
-      "relatedConcepts": [
-        "semantic versioning",
-        "composer.lock",
-        "dependency resolution",
-        "composer audit",
-        "supply chain"
-      ],
-      "references": [
-        {
-          "label": "Composer — Versions and constraints",
-          "url": "https://getcomposer.org/doc/articles/versions.md"
-        },
-        {
-          "label": "Composer — Command-line interface",
-          "url": "https://getcomposer.org/doc/03-cli.md"
-        },
-        {
-          "label": "Composer — The lock file",
-          "url": "https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control"
-        },
-        {
-          "label": "Semantic Versioning 2.0.0",
-          "url": "https://semver.org/"
-        }
+      "topics": [
+        "Protocol",
+        "structural typing",
+        "runtime_checkable"
       ]
     },
     {
       "id": "m02-l03",
-      "slug": "static-analysis",
-      "title": "Static Analysis with PHPStan",
-      "summary": "Turn implicit assumptions into machine-checked contracts without drowning in noise.",
-      "durationMinutes": 35,
-      "status": "available",
+      "slug": "dataclasses-and-dunder-methods",
+      "title": "Dataclasses and Dunder Methods",
+      "summary": "Data-holding classes with generated boilerplate, plus the dunder methods that make objects behave.",
+      "durationMinutes": 50,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Configure a PHPStan baseline and ratchet levels safely.",
-        "Use generic annotations, array shapes and custom rules.",
-        "Integrate analysis into editor feedback and CI."
+        "Model immutable domain values with frozen dataclasses.",
+        "Implement __eq__, __repr__ and ordering only where semantics demand them."
       ],
-      "file": "lesson-03.mdx",
-      "relatedConcepts": [
-        "PHPStan levels",
-        "generics",
-        "array shapes",
-        "error identifiers",
-        "Larastan"
-      ],
-      "references": [
-        {
-          "label": "PHPStan — Getting started",
-          "url": "https://phpstan.org/user-guide/getting-started"
-        },
-        {
-          "label": "PHPStan — Rule levels",
-          "url": "https://phpstan.org/user-guide/rule-levels"
-        },
-        {
-          "label": "PHPStan — Custom rules",
-          "url": "https://phpstan.org/developing-extensions/rules"
-        },
-        {
-          "label": "Larastan",
-          "url": "https://github.com/larastan/larastan"
-        }
+      "topics": [
+        "dataclasses",
+        "frozen",
+        "__eq__",
+        "__repr__"
       ]
     },
     {
       "id": "m02-l04",
-      "slug": "testing-toolchain",
-      "title": "The PHP Testing Toolchain",
-      "summary": "Understand PHPUnit, Pest and Laravel's testing helpers as one coherent toolchain.",
-      "durationMinutes": 35,
-      "status": "available",
+      "slug": "iterators-generators-context-managers",
+      "title": "Iterators, Generators and Context Managers",
+      "summary": "Lazy iteration, generator pipelines, and with-blocks that guarantee cleanup in async and sync code.",
+      "durationMinutes": 45,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Compare PHPUnit and Pest execution models and output.",
-        "Organise tests by risk rather than by file type.",
-        "Run focused, parallel and coverage-aware test commands."
+        "Build a lazy generator pipeline that does not materialize a whole supplier feed.",
+        "Write a context manager (sync and async) with correct __exit__ semantics."
       ],
-      "file": "lesson-04.mdx",
-      "relatedConcepts": [
-        "PHPUnit lifecycle",
-        "Pest",
-        "RefreshDatabase",
-        "test doubles",
-        "mutation testing"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Testing",
-          "url": "https://laravel.com/docs/testing"
-        },
-        {
-          "label": "PHPUnit documentation",
-          "url": "https://docs.phpunit.de/en/11.5/"
-        },
-        {
-          "label": "Pest documentation",
-          "url": "https://pestphp.com/docs"
-        },
-        {
-          "label": "Infection — Mutation testing",
-          "url": "https://infection.github.io/"
-        }
+      "topics": [
+        "iterators",
+        "generators",
+        "yield",
+        "context managers"
       ]
     },
     {
       "id": "m02-l05",
-      "slug": "package-architecture",
-      "title": "Packaging and Internal Libraries",
-      "summary": "Extract shared code without creating a distributed monolith.",
-      "durationMinutes": 40,
-      "status": "available",
+      "slug": "pydantic-v2-models",
+      "title": "Pydantic v2 Models",
+      "summary": "Runtime validation where you actually need it: API boundaries, provider responses and tool arguments.",
+      "durationMinutes": 55,
+      "status": "outline",
       "type": "lesson",
       "objectives": [
-        "Decide when an internal package is justified.",
-        "Set up a path repository with local development and CI installs.",
-        "Version and deprecate internal packages responsibly."
+        "Model request/response payloads with strict, explicit Pydantic models.",
+        "Map validation failures to stable API error responses."
       ],
-      "file": "lesson-05.mdx",
-      "relatedConcepts": [
-        "path repositories",
-        "Laravel package discovery",
-        "semantic versioning",
-        "backwards compatibility",
-        "distributed monolith"
-      ],
-      "references": [
-        {
-          "label": "Laravel — Package development",
-          "url": "https://laravel.com/docs/packages"
-        },
-        {
-          "label": "Composer — The composer.json schema",
-          "url": "https://getcomposer.org/doc/04-schema.md"
-        },
-        {
-          "label": "Composer — Repositories",
-          "url": "https://getcomposer.org/doc/05-repositories.md"
-        },
-        {
-          "label": "Orchestra Testbench",
-          "url": "https://packages.tools/testbench"
-        }
+      "topics": [
+        "BaseModel",
+        "validation",
+        "strict mode",
+        "field validators"
       ]
     }
   ],
-  "labIds": [],
+  "labIds": [
+    "lab-1"
+  ],
   "assessmentId": "stage-1-assessment",
   "milestoneIds": [
-    "project-bootstrap"
+    "typed-inventory-domain"
   ]
 }
